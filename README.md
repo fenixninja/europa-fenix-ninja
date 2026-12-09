@@ -5,7 +5,7 @@ Web estática de marca personal (**fenix.ninja**) desplegable en **GitHub Pages*
 $$\text{europa.fenix.ninja} = \text{IA} \triangleright (K_{\text{seguridad}} \oplus K_{\text{datos}} \oplus K_{\text{apariencia}} \oplus K_{\text{estatico}})(d) \implies (\text{App} \models R) \land \text{Traza}(\text{App})$$
 
 ## Qué incluye
-- **16 Guías interactivas** de AESIA/SEDIA con selector instantáneo de perfil (**Dirección / Legal / Compliance** vs. **Ingeniería / ML / DevOps**), barra de progreso de lectura, secciones colapsables, **48 Flashcards 3D de auditoría AESIA** y **48 preguntas de test práctico** con progreso local (`0 / 16 guías dominadas`).
+- **16 Módulos interactivos** (Cockpit reutilizable sin scroll largo) con selector dual (**Legal / Dirección** vs. **Ingeniería / ML**), **HUD Táctico de Foco** (cronómetro por sección + contador total `FOCUS` con pausa automática), **48 Flashcards 3D**, **48 preguntas de test práctico** y **Radar de Cumplimiento** interactivo con Test Express de 60 s (`localStorage`).
 - **18 Audios con voz clonada `Fenix` (ElevenLabs `eleven_v4`)** integrados en Home, Puntos Ciegos y las 16 guías, con reproductor a 60 fps y **subtítulos estilo Reel en vivo** (`CC`).
 - **Suite interactiva 100% client-side (0 datos enviados a terceros):**
   - **Clasificador de Riesgo y Rol RIA** (exclusiones Art. 2, trampa de reclasificación Art. 25, EIDF/FRIA, Anexo VI/VII + exportación `.md`).
