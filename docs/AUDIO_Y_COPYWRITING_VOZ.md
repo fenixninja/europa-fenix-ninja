@@ -60,8 +60,8 @@ ElevenLabs `eleven_v4` interpreta etiquetas entre corchetes `[ ]` como instrucci
   - `puntos-ciegos.mp3` — Manifiesto en `/puntos-ciegos` ([src/pages/puntos-ciegos.astro](../src/pages/puntos-ciegos.astro))
   - `herramientas.mp3` — Arsenal interactivo en `/herramientas` ([src/pages/herramientas/index.astro](../src/pages/herramientas/index.astro))
   - `descargas.mp3` — Copiloto del paquete oficial en `/descargas` ([src/pages/descargas.astro](../src/pages/descargas.astro))
-  - `tool-clasificador.mp3`, `tool-checklists.mp3`, `tool-matriz.mp3`, `tool-plazos.mp3` — Cápsulas de escaparate (*porqué* y entregable) en la Consola de Inspección de `/herramientas` ([src/components/ToolsCommandCenter.tsx](../src/components/ToolsCommandCenter.tsx))
-  - `tool-clasificador-uso.mp3`, `tool-checklists-uso.mp3`, `tool-matriz-uso.mp3`, `tool-plazos-uso.mp3` — Cápsulas **Modo Copiloto** (*cómo usar la pantalla paso a paso*) dentro de `/herramientas/*`
+  - `tool-clasificador.mp3`, `tool-checklists.mp3`, `tool-matriz.mp3`, `tool-plazos.mp3`, `tool-notificacion.mp3` — Cápsulas de escaparate (*porqué* y entregable) en la Consola de Inspección de `/herramientas` ([src/components/ToolsCommandCenter.tsx](../src/components/ToolsCommandCenter.tsx))
+  - `tool-clasificador-uso.mp3`, `tool-checklists-uso.mp3`, `tool-matriz-uso.mp3`, `tool-plazos-uso.mp3`, `tool-notificacion-uso.mp3` — Cápsulas **Modo Copiloto** (*cómo usar la pantalla paso a paso*) dentro de `/herramientas/*`
   - `guia-01.mp3` … `guia-16.mp3` — Cápsulas interactivas en `/guias/[slug]` ([src/components/GuideViewer.tsx](../src/components/GuideViewer.tsx))
 - **`public/audiolatam/` (16 archivos archivados):**
   - Copia de respaldo de la primera tanda de audios generados en español neutro/LATAM (`guia-01.mp3` … `guia-16.mp3`) para futura versión regional.
@@ -105,7 +105,7 @@ ElevenLabs `eleven_v4` interpreta etiquetas entre corchetes `[ ]` como instrucci
    # Generar solo los que falten (no sobreescribe existentes)
    python3 scripts/generate_audio.py
    ```
-4. Verifica el build, todos los checks del Kernel y la **suite automatizada de audio E2E en navegador real (25 páginas + 28 MP3s + cambio de tarjeta en `/herramientas`)**:
+4. Verifica el build, todos los checks del Kernel y la **suite automatizada de audio E2E en navegador real (26 páginas + 30 MP3s + cambio de tarjeta en `/herramientas`)**:
    ```bash
    python3 kernel/engine.py verify-all
    npm run test:audio

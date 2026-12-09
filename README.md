@@ -6,12 +6,13 @@ $$\text{europa.fenix.ninja} = \text{IA} \triangleright (K_{\text{seguridad}} \op
 
 ## Qué incluye
 - **16 Módulos interactivos** (Cockpit reutilizable sin scroll largo) con selector dual (**Legal / Dirección** vs. **Ingeniería / ML**), **HUD Táctico de Foco** (cronómetro por sección + contador total `FOCUS` con pausa automática), **48 Flashcards 3D**, **48 preguntas de test práctico** y **Radar de Cumplimiento** interactivo con Test Express de 60 s (`localStorage`).
-- **18 Audios con voz clonada `Fenix` (ElevenLabs `eleven_v4`)** integrados en Home, Puntos Ciegos y las 16 guías, con reproductor a 60 fps y **subtítulos estilo Reel en vivo** (`CC`).
+- **30 Audios con voz clonada `Fenix` (ElevenLabs `eleven_v4`)** integrados en Home, Puntos Ciegos, `/herramientas` (general + 5 cápsulas de escaparate + 5 cápsulas Modo Copiloto), Descargas y las 16 guías, con reproductor a 60 fps y **subtítulos estilo Reel en vivo** (`CC`).
 - **Suite interactiva 100% client-side (0 datos enviados a terceros):**
-  - **Clasificador de Riesgo y Rol RIA** (exclusiones Art. 2, trampa de reclasificación Art. 25, EIDF/FRIA, Anexo VI/VII + exportación `.md`).
+  - **Clasificador de Riesgo y Rol RIA** (exclusiones Art. 2, trampa de reclasificación Art. 25, EIDF/FRIA, Anexo VI/VII + exportación `.md` y persistencia en `localStorage`).
   - **Autoevaluador Web de los 12 Checklists** (`508` filas `Autoeval MG`, escala `L1–L9`, cuestiones orientativas oficiales, `localStorage` y exportación `.md`).
   - **Simulador de Matriz de Riesgos 5×5 (Art. 9)** precargado con los 2 casos completos del Excel `05.01` (*Promoción de empleados* y *Bomba de insulina*).
   - **Calculadora de Plazos Art. 73 e Incidentes** (`2 / 10 / 15 días`, `6 meses` logs, `10 años` documentación técnica).
+  - **Asistente de Notificación y Registro (AESIA · SEDIA · Registro UE)** (`/herramientas/notificacion`): filtro *hecho con IA* vs. *con IA en producción*, importación en 1 clic desde el Clasificador, directorio oficial verificado (AESIA, REG, Sandbox SEDIA, EU AI Office y Organismos Notificados), 5 ejemplos/plantillas con inyector en vivo de *placeholders* (Anexo IV, Art. 14, Declaración UE + CE digital, Incidente Art. 73 y *Sandbox Plan*), descarga/copia en `.md`, `.xlsx` e Imprimir/PDF.
 - **Puntos Ciegos del EU AI Act** (LLMs, RAG, APIs de terceros, falta de `prEN`, choques con RGPD) y **5 Casos Patrón**.
 - **Centro de Descargas (29 archivos oficiales CC-BY 4.0)** centralizado en `<DownloadGate />` listo para activar registro previo (`PUBLIC_DOWNLOAD_GATE_MODE=auth`) en la fase final.
 

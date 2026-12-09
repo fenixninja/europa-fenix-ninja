@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Clock, ShieldCheck, Sparkles, CheckCircle2, FileDown, Crosshair, ClipboardCheck, Flame } from "lucide-react";
+import { ArrowRight, Clock, ShieldCheck, Sparkles, CheckCircle2, FileDown, Crosshair, ClipboardCheck, Flame, Send } from "lucide-react";
 import { CHECKLIST_STORAGE_KEY } from "../lib/radarProgress";
 import { formatFocusTime, getAllFocusBreakdown, useFocusTimer } from "../lib/useFocusTimer";
 import { downloadExecutiveReportMd } from "../lib/executiveReport";
@@ -8,7 +8,7 @@ import GuideAudioPlayer from "./GuideAudioPlayer";
 import { SITE_AUDIO_BRIEFS } from "../data/guideInteractions";
 
 interface ToolSpec {
-  id: "clasificador" | "checklists" | "matriz" | "plazos";
+  id: "clasificador" | "checklists" | "matriz" | "plazos" | "notificacion";
   num: string;
   href: string;
   scopeKey: string;
@@ -90,10 +90,28 @@ const TOOLS: ToolSpec[] = [
     ],
     painId: "crisis",
   },
+  {
+    id: "notificacion",
+    num: "05",
+    href: "/herramientas/notificacion",
+    scopeKey: "tool-notification",
+    impactTag: "AESIA · SEDIA · REGISTRO UE",
+    title: "Asistente de Notificación y Registro",
+    hook: "Comprueba si tu producto hecho con IA o con IA requiere envío oficial, accede a enlaces verificados y descarga 5 plantillas .MD.",
+    estTime: "2 min",
+    deliverable: "Dossier de notificación + 5 ejemplos/plantillas .MD",
+    steps: [
+      "Separa en 10 segundos productos hechos CON IA de sistemas CON IA en producción.",
+      "Obtén enlaces oficiales verificados (AESIA, REG, Sandbox SEDIA, Registro UE y ON).",
+      "Inyecta tus datos y copia o descarga 5 plantillas clave (Anexo IV, Art. 14, CE, Art. 73 y Sandbox).",
+    ],
+    painId: "notify",
+  },
 ];
 
 const PAINS = [
   { id: "risk", label: "¿Mi IA es Alto Riesgo?", Icon: Crosshair, targetTool: "clasificador" as const },
+  { id: "notify", label: "¿Notificar a AESIA / UE?", Icon: Send, targetTool: "notificacion" as const },
   { id: "audit", label: "Auditar mis 508 medidas", Icon: ClipboardCheck, targetTool: "checklists" as const },
   { id: "crisis", label: "Simular riesgos / plazos 2-10-15d", Icon: Flame, targetTool: "matriz" as const },
 ];
@@ -103,6 +121,7 @@ const VIZ_MAP: Record<ToolSpec["id"], MicroVizVariant> = {
   checklists: "ring",
   matriz: "heatmap",
   plazos: "bars",
+  notificacion: "ce-seal",
 };
 
 const AUDIO_MAP: Record<
@@ -113,6 +132,7 @@ const AUDIO_MAP: Record<
   checklists: SITE_AUDIO_BRIEFS.toolChecklists,
   matriz: SITE_AUDIO_BRIEFS.toolMatriz,
   plazos: SITE_AUDIO_BRIEFS.toolPlazos,
+  notificacion: SITE_AUDIO_BRIEFS.toolNotificacion,
 };
 
 export default function ToolsCommandCenter() {

@@ -24,6 +24,7 @@ function prettifyScope(key: string): string {
   if (key === "tool-checklists" || key === "page:/herramientas/checklists") return "Autoevaluador L1–L9";
   if (key === "tool-risk-matrix" || key === "page:/herramientas/matriz-riesgos") return "Matriz Riesgos 5×5";
   if (key === "tool-deadlines" || key === "page:/herramientas/plazos") return "Calculadora Plazos";
+  if (key === "tool-notification" || key === "page:/herramientas/notificacion") return "Notificador AESIA/UE";
   if (key.startsWith("guia-")) return `Módulo ${key.replace("guia-", "")}`;
   if (key.startsWith("page:/guias/")) {
     const m = key.match(/\/guias\/(\d{2})/);

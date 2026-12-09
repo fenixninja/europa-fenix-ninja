@@ -43,6 +43,19 @@ export function downloadExecutiveReportMd(): void {
     // Ignore
   }
 
+  let notificationNote = "Sin evaluar todavía (/herramientas/notificacion)";
+  try {
+    const rawNotif = localStorage.getItem("fenix_ria_notification_v1");
+    if (rawNotif) {
+      const parsedNotif = JSON.parse(rawNotif) as { badge?: string; deadline?: string };
+      if (parsedNotif?.badge) {
+        notificationNote = `${parsedNotif.badge}${parsedNotif.deadline ? ` (${parsedNotif.deadline})` : ""}`;
+      }
+    }
+  } catch {
+    // Ignore
+  }
+
   const focus = getAllFocusBreakdown();
   const pageFocusTotal = focus.scopes
     .filter((s) => s.scopeKey.startsWith("page:"))
@@ -71,6 +84,7 @@ export function downloadExecutiveReportMd(): void {
     `- **Módulos dominados:** ${masteredGuides.length} / 16${masteredGuides.length ? ` (${masteredGuides.join(", ")})` : ""}`,
     `- **Medidas evaluadas (Checklists L1–L9):** ${checklistCount} / 508`,
     `- **Puntos ciegos marcados como "Me afecta":** ${affectedAlerts}`,
+    `- **Estado de Notificación / Registro (AESIA · UE):** ${notificationNote}`,
     `- **Tiempo total de foco registrado:** ${formatFocusTime(pageFocusTotal)}`,
     ``,
     `## Desglose por Pilar del Radar RIA`,

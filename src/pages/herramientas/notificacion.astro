@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NotificationAssistant from "../../components/tools/NotificationAssistant";
+import GuideAudioPlayer from "../../components/GuideAudioPlayer";
+import { SITE_AUDIO_BRIEFS } from "../../data/guideInteractions";
+---
+
+<BaseLayout
+  title="Asistente de Notificación y Registro IA (AESIA · SEDIA · Registro UE)"
+  description="Descubre en 2 minutos si debes notificar o registrar tu producto o servicio con IA ante AESIA, SEDIA (Sandbox) o el Registro UE (Art. 49), con enlaces oficiales y 5 plantillas descargables en Markdown."
+>
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+    <header class="max-w-3xl">
+      <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">
+        Arts. 27, 47, 48, 49, 57 y 73 // AESIA · SEDIA · EU AI Office
+      </span>
+      <h1 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-tight mt-2">
+        Asistente de <span class="text-gradient-crimson">Notificación y Registro</span>
+      </h1>
+      <p class="text-sm text-neutral-400 mt-2">
+        Comprueba si tu producto hecho con IA o con IA en producción requiere envío o registro oficial, accede a los
+        canales verificados y descarga 5 plantillas listas en Markdown.
+      </p>
+    </header>
+    <GuideAudioPlayer
+      client:load
+      eyebrow="COPILOTO FENIX // CÓMO USAR ESTA PANTALLA"
+      audioUrl={SITE_AUDIO_BRIEFS.toolNotificacionUso.audioUrl}
+      title={SITE_AUDIO_BRIEFS.toolNotificacionUso.audioTitle}
+      script={SITE_AUDIO_BRIEFS.toolNotificacionUso.audioScript}
+    />
+    <NotificationAssistant client:load />
+  </section>
+</BaseLayout>

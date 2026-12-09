@@ -41,7 +41,7 @@ export const SITE_AUDIO_BRIEFS = {
     audioUrl: "/audio/herramientas.mp3",
     audioTitle: "Arsenal Interactivo // De la teoría a la acción 100% privada",
     audioScript:
-      "[warmly] Si ya entiendes las reglas del juego, aquí es donde pasas de la teoría a la acción real en tu empresa. [confident] He diseñado cuatro herramientas que funcionan cien por cien en tu navegador, sin enviar ni un solo dato confidencial a ningún servidor externo. [curious] ¿No tienes claro si tu producto entra en alto riesgo o si el artículo 25 te convierte en fabricante? En dos minutos el clasificador te da el veredicto. [dramatic] ¿Te abruma abrir doce hojas de Excel? Aquí evalúas las quinientas ocho medidas con tu plan de adaptación automático, simulas matrices de riesgo cinco por cinco y calculas plazos críticos de incidentes en segundos. [softly] Elige la herramienta que necesitas hoy... y llévate un informe listo para dirección o auditoría.",
+      "[warmly] Si ya entiendes las reglas del juego, aquí es donde pasas de la teoría a la acción real en tu empresa. [confident] He diseñado cinco herramientas que funcionan cien por cien en tu navegador, sin enviar ni un solo dato confidencial a ningún servidor externo. [curious] ¿No tienes claro si tu producto entra en alto riesgo, si el artículo 25 te convierte en fabricante o si tienes que notificar a AESIA o al Registro Europeo? En dos minutos lo despejas con enlaces oficiales y plantillas listas en Markdown. [dramatic] ¿Te abruma abrir doce hojas de Excel? Aquí evalúas las quinientas ocho medidas con tu plan de adaptación automático, simulas matrices de riesgo cinco por cinco y calculas plazos críticos de incidentes en segundos. [softly] Elige la herramienta que necesitas hoy... y llévate un informe listo para dirección o auditoría.",
   },
   toolClasificador: {
     id: "tool-clasificador",
@@ -98,6 +98,20 @@ export const SITE_AUDIO_BRIEFS = {
     audioTitle: "Cómo usar la Calculadora en crisis (Art. 73) y retención",
     audioScript:
       "[serious] Esta pantalla está pensada para dos momentos muy distintos: apagar un fuego real o preparar tu calendario antes de lanzar. [confident] En la columna izquierda, mete la fecha en la que detectaste el incidente y elige si afecta a infraestructuras críticas, fallecimiento o el resto... la fecha roja es tu límite legal innegociable ante AESIA y ENISA. [dramatic] Y grábate esta regla: nunca toques ni reentrenes el modelo tras un incidente grave sin avisar antes a la autoridad, o podrías destruir evidencia forense. [softly] En la columna derecha fija tu fecha de lanzamiento para calcular los seis meses mínimos de logs y los diez años del Anexo 4, y llévate todo al runbook de tu equipo técnico.",
+  },
+  toolNotificacion: {
+    id: "tool-notificacion",
+    audioUrl: "/audio/tool-notificacion.mp3",
+    audioTitle: "05 // Asistente de Notificación (AESIA · SEDIA · UE)",
+    audioScript:
+      "[curious] ¿Has creado un producto con IA y no sabes si tienes que enviarlo a AESIA, registrarlo en Europa o si no hace falta presentar nada? [confident] En dos minutos este asistente separa lo que está hecho con IA de lo que ejecuta IA en producción, te dice a qué agencia exacta toca notificar y te da los enlaces oficiales verificados. [dramatic] Te evita el error más común: enviar por error tu documentación técnica cuando la ley solo te pide custodiarla diez años. [softly] Al terminar te descargas en Markdown tu hoja de ruta con ejemplos listos de documentación técnica, supervisión humana, declaración europea y escrito de incidentes.",
+  },
+  toolNotificacionUso: {
+    id: "tool-notificacion-uso",
+    audioUrl: "/audio/tool-notificacion-uso.mp3",
+    audioTitle: "Cómo saber si debes notificar y qué enviar a cada agencia",
+    audioScript:
+      "[warmly] Aquí vamos a quitarte el miedo a los trámites oficiales... paso a paso y sin papeleo innecesario. [confident] Si ya hiciste el clasificador, pulsa arriba para importar tu diagnóstico en un clic; si no, responde primero si tu producto solo fue creado con IA o si lleva un modelo funcionando en producción. [serious] Recuerda esta regla de oro: los checklists y la documentación técnica del Anexo 4 no se envían a AESIA de oficio, se guardan diez años... solo notificas el registro europeo en alto riesgo, la evaluación de derechos fundamentales o un incidente grave. [softly] Rellena arriba el nombre de tu sistema, alterna entre ejemplo real y plantilla limpia, y copia o descarga todo en Markdown para tu repositorio o para legal.",
   },
   descargas: {
     id: "descargas",

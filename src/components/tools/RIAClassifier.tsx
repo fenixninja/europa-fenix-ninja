@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ShieldAlert, CheckCircle2, RotateCcw, Download, AlertTriangle, ArrowRight } from "lucide-react";
 import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 import ComplianceRadar from "../ComplianceRadar";
@@ -34,6 +34,18 @@ export default function RIAClassifier() {
     a.excluded === "yes" ||
     a.prohibited === "yes" ||
     step >= 7;
+
+  useEffect(() => {
+    if (!isComplete) return;
+    try {
+      localStorage.setItem(
+        "fenix_ria_classifier_v1",
+        JSON.stringify({ ...a, savedAt: new Date().toISOString() })
+      );
+    } catch {
+      // Ignore storage errors
+    }
+  }, [isComplete, a]);
 
   const stepBucket = isComplete ? "result" : `step-${step + 1}`;
   const stepBuckets = useMemo(() => ["step-1", "step-2", "step-3", "step-4", "step-5", "step-6", "step-7", "result"], []);
