@@ -74,14 +74,14 @@ export default function GlobalFocusHud({ currentPath }: Props) {
     window.location.reload();
   };
 
-  const formatted = formatFocusTime(pageSeconds).replace(":", isLive && !colonVisible ? " " : ":");
+  const [minsStr, secsStr] = formatFocusTime(pageSeconds).split(":");
 
   return (
-    <div className="relative">
+    <div className="relative shrink-0">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className={`flex items-center gap-2 border px-2.5 py-1.5 transition-colors cursor-pointer select-none ${
+        className={`flex items-center gap-1.5 border px-2.5 py-1.5 transition-colors cursor-pointer select-none whitespace-nowrap shrink-0 ${
           open
             ? "border-crimson-600 bg-crimson-600/15 text-white"
             : "border-neutral-800 bg-void-800 hover:border-crimson-600/70 text-neutral-300"
@@ -89,11 +89,13 @@ export default function GlobalFocusHud({ currentPath }: Props) {
         title={`Tiempo en foco en ${label} (clic para ver telemetría global)`}
       >
         <span className={`w-1.5 h-1.5 shrink-0 ${isLive ? "bg-crimson-500 animate-pulse" : "bg-neutral-600"}`} />
-        <span className="text-[9px] font-mono uppercase tracking-widest text-neutral-500 hidden xl:inline">
+        <span className="text-[9px] font-mono uppercase tracking-widest text-neutral-500 hidden 2xl:inline">
           {isLive ? "FOCUS" : "PAUSA"}
         </span>
-        <span className="text-[11px] font-mono font-bold tabular-nums text-white tracking-wider">
-          {formatted}
+        <span className="text-[11px] font-mono font-bold tabular-nums text-white tracking-wider whitespace-nowrap">
+          {minsStr}
+          <span className={`transition-opacity duration-150 ${isLive && !colonVisible ? "opacity-25" : "opacity-100"}`}>:</span>
+          {secsStr}
         </span>
       </button>
 

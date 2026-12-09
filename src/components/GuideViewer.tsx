@@ -426,17 +426,19 @@ export default function GuideViewer({ guide, allGuides = [], impactTag, missions
           <div className="flex items-center gap-2">
             {/* Total Focus Telemetry Capsule */}
             <div
-              className="flex items-center gap-2 border border-neutral-800 bg-void-900 px-2.5 py-1.5 select-none"
+              className="flex items-center gap-2 border border-neutral-800 bg-void-900 px-2.5 py-1.5 select-none whitespace-nowrap shrink-0"
               title={isLive ? "Tiempo total de foco real en este módulo (se pausa al salir de la pestaña)" : "Cronómetro en pausa"}
             >
               <span
-                className={`w-1.5 h-1.5 ${isLive ? "bg-crimson-500 animate-pulse" : "bg-neutral-600"}`}
+                className={`w-1.5 h-1.5 shrink-0 ${isLive ? "bg-crimson-500 animate-pulse" : "bg-neutral-600"}`}
               />
               <span className="text-[9px] font-mono uppercase tracking-widest text-neutral-500 hidden sm:inline">
                 {isLive ? "FOCUS" : "PAUSA"}
               </span>
-              <span className="text-xs font-mono font-bold tabular-nums text-white tracking-wider">
-                {formatFocusTime(totalSeconds).replace(":", isLive && !colonVisible ? " " : ":")}
+              <span className="text-xs font-mono font-bold tabular-nums text-white tracking-wider whitespace-nowrap">
+                {formatFocusTime(totalSeconds).split(":")[0]}
+                <span className={`transition-opacity duration-150 ${isLive && !colonVisible ? "opacity-25" : "opacity-100"}`}>:</span>
+                {formatFocusTime(totalSeconds).split(":")[1]}
               </span>
             </div>
 
