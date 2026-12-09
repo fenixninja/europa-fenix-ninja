@@ -10,7 +10,7 @@ $$\text{App} = \text{IA} \triangleright (K_{\text{seguridad}} \oplus K_{\text{da
 | :--- | :---: | :--- | :--- |
 | `K_seguridad` | 1 | Privacidad client-side, `<DownloadGate />`, CC-BY 4.0, cero secretos | `R-SEC-01` .. `R-SEC-04` |
 | `K_datos` | 2 | Ingesta íntegra de 16 `.md`, 12 `.xlsx` (`Autoeval MG`), ejemplo `05.01` | `R-DAT-01` .. `R-DAT-04` |
-| `K_apariencia` | 3 | Tokens exactos `unicorns_tamers`, fuentes locales, responsive, glitch CTA | `R-UI-01` .. `R-UI-04` |
+| `K_apariencia` | 3 | Sistema visual real `unicornstamers.com` (`#050505`, `#DC2626`, `Orbitron`/`Rajdhani`, `cyber-grid`, anti-legacy) | `R-UI-01` .. `R-UI-04` |
 | `K_estatico` | 4 | Build Astro `dist/`, `CNAME`, GitHub Actions, 0 enlaces internos rotos | `R-STA-01` .. `R-STA-04` |
 
 ## 2. Red de Petri (`kernel/petri_net.json`)

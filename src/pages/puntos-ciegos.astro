@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import GuideAudioPlayer from "../components/GuideAudioPlayer";
+import { SITE_AUDIO_BRIEFS } from "../data/guideInteractions";
 import masterGuide from "../data/generated/master_guide.json";
 ---
 
@@ -9,30 +11,38 @@ import masterGuide from "../data/generated/master_guide.json";
 >
   <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 space-y-14">
     <header class="max-w-3xl">
-      <span class="text-xs font-mono uppercase tracking-widest text-[#EF4444]">
-        Criterio técnico-legal · Valor diferencial
+      <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">
+        Criterio técnico-legal // Valor diferencial
       </span>
-      <h1 class="font-brand text-2xl sm:text-4xl text-[#F2F2F0] mt-2">
-        Puntos Ciegos del <span class="text-[#F25C1F]">EU AI Act</span>
+      <h1 class="font-display font-bold text-2xl sm:text-4xl text-white uppercase tracking-tight mt-2">
+        Puntos Ciegos del <span class="text-gradient-crimson">EU AI Act</span>
       </h1>
-      <p class="text-sm sm:text-base text-[#F2F2F0]/80 mt-3 leading-relaxed">
-        Rellenar los 12 Excel oficiales es un gran punto de partida, pero <strong class="text-[#F2F2F0]">no garantiza el cumplimiento real</strong>.
+      <p class="text-sm sm:text-base text-neutral-400 mt-3 leading-relaxed">
+        Rellenar los 12 Excel oficiales es un gran punto de partida, pero <strong class="text-white">no garantiza el cumplimiento real</strong>.
         Aquí resumo las obligaciones críticas que están en las guías pero faltan en los checklists, y las lagunas
         reales que ni las guías ni los Excel resuelven todavía.
       </p>
     </header>
 
+    <!-- Audio Manifiesto Puntos Ciegos (ElevenLabs v4) -->
+    <GuideAudioPlayer
+      client:load
+      audioUrl={SITE_AUDIO_BRIEFS.puntosCiegos.audioUrl}
+      title={SITE_AUDIO_BRIEFS.puntosCiegos.audioTitle}
+      script={SITE_AUDIO_BRIEFS.puntosCiegos.audioScript}
+    />
+
     <!-- Bloque 1: En guías pero NO en checklists -->
     <div>
-      <h2 class="font-brand text-lg sm:text-xl text-[#F25C1F] mb-5">
-        1. Lo que SÍ está en las guías y NO aparece en los 12 checklists
+      <h2 class="font-display font-bold text-lg sm:text-xl text-white uppercase tracking-tight mb-5 border-b border-neutral-800 pb-2">
+        1. Lo que SÍ está en las guías y <span class="text-crimson-500">NO aparece en los 12 checklists</span>
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         {masterGuide.not_in_checklists.map((item, idx) => (
           <div class="card-cyber p-6">
-            <div class="text-xs font-mono text-[#F25C1F] mb-2">OMISIÓN 0{idx + 1}</div>
-            <h3 class="text-base font-bold text-[#F2F2F0] mb-2">{item.title}</h3>
-            <p class="text-sm text-[#F2F2F0]/75 leading-relaxed">{item.detail}</p>
+            <div class="text-xs font-mono text-crimson-500 mb-2">OMISIÓN 0{idx + 1}</div>
+            <h3 class="text-base font-bold text-white mb-2">{item.title}</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">{item.detail}</p>
           </div>
         ))}
       </div>
@@ -40,44 +50,41 @@ import masterGuide from "../data/generated/master_guide.json";
 
     <!-- Bloque 2: Puntos ciegos reales -->
     <div>
-      <h2 class="font-brand text-lg sm:text-xl text-[#EF4444] mb-5">
+      <h2 class="font-display font-bold text-lg sm:text-xl text-crimson-500 uppercase tracking-tight mb-5 border-b border-neutral-800 pb-2">
         2. Lagunas y riesgos ocultos (lo que NO resuelven las guías)
       </h2>
       <div class="space-y-4">
         {masterGuide.blind_spots.map((item, idx) => (
-          <div class="rounded-2xl border border-[#C0392B]/40 bg-gradient-to-r from-[#C0392B]/12 to-[#141414] p-6">
+          <div class="border border-crimson-900/70 hover:border-crimson-600 bg-gradient-to-r from-crimson-900/20 to-void-800 p-6 transition-colors">
             <div class="flex flex-wrap items-center gap-3 mb-2">
-              <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-[#C0392B]/25 text-[#EF4444] font-bold">
+              <span class="font-mono text-xs px-2.5 py-0.5 bg-crimson-600/20 border border-crimson-600/40 text-crimson-500 font-bold">
                 LAGUNA 0{idx + 1}
               </span>
-              <h3 class="text-base sm:text-lg font-bold text-[#F2F2F0]">{item.title}</h3>
+              <h3 class="text-base sm:text-lg font-bold text-white">{item.title}</h3>
             </div>
-            <p class="text-sm text-[#F2F2F0]/80 leading-relaxed">{item.detail}</p>
+            <p class="text-sm text-neutral-300 leading-relaxed">{item.detail}</p>
           </div>
         ))}
       </div>
     </div>
 
     <!-- CTA contextual -->
-    <div class="card-turquoise p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div class="card-cyber p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="max-w-2xl">
-        <h3 class="font-brand text-lg text-[#F2F2F0]">
+        <h3 class="font-display font-bold text-lg text-white uppercase">
           ¿Tu sistema usa LLMs, RAG o APIs de terceros?
         </h3>
-        <p class="text-sm text-[#F2F2F0]/75 mt-2">
+        <p class="text-sm text-neutral-400 mt-2">
           Empieza clasificando tu rol legal y nivel de riesgo en nuestro wizard interactivo, y después revisa cómo
           abordar el control determinista de sistemas de IA generativa.
         </p>
       </div>
-      <div class="flex flex-wrap gap-3 shrink-0">
-        <a href="/herramientas/clasificador" class="glitch-btn px-5 py-3 text-xs uppercase">
+      <div class="flex flex-wrap gap-4 shrink-0 pl-2">
+        <a href="/herramientas/clasificador" class="glitch-btn px-5 py-3 text-xs">
           <span class="glitch-label">Abrir Clasificador RIA</span>
         </a>
-        <a
-          href="/sobre-mi"
-          class="rounded-lg border border-[#32C6C0]/50 px-5 py-3 text-xs font-semibold uppercase text-[#32C6C0] hover:bg-[#32C6C0] hover:text-[#0F0F0F] transition-colors"
-        >
-          Hablar con fenix.ninja
+        <a href="/sobre-mi" class="glitch-btn-outline px-5 py-3 text-xs">
+          <span class="glitch-label">Hablar con fenix.ninja</span>
         </a>
       </div>
     </div>

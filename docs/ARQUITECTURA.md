@@ -6,7 +6,7 @@
 ## 2. Stack Tecnológico
 - **Framework:** Astro 5 (`output: "static"`) — compila HTML, CSS y JS estático en `dist/`, ideal para GitHub Pages y SEO técnico.
 - **Islas interactivas:** React 19 (`client:load` / `client:visible`) únicamente en las herramientas que requieren estado en cliente (Clasificador RIA, Autoevaluador de los 12 Checklists, Simulador de Matriz de Riesgos Art. 9, Calculadora de Plazos, Selector de Perfil Legal/Tech).
-- **Estilos:** Tailwind CSS v4 + sistema de tokens extraído de `unicorns_tamers-privado` (`#0F0F0F`, `#F25C1F`, `#C0392B`, `#32C6C0`, `#F2F2F0`, fuentes locales `Ethnocentric` y `Cinderblock`).
+- **Estilos:** Tailwind CSS v4 + sistema visual oficial de `https://unicornstamers.com/` documentado en [docs/SISTEMA_VISUAL.md](./SISTEMA_VISUAL.md) (`void-900 #050505`, `void-800 #0A0A0A`, `crimson-600 #DC2626`, `crimson-500 #EF4444`, `bg-cyber-grid`, geometría afilada/inclinada `-skew-x-12` y fuentes `Orbitron` + `Rajdhani` + `font-mono`).
 - **Pipeline de datos:** `scripts/sync_content.py` (Python + `openpyxl`) lee la carpeta fuente (`Checklists y ejemplos`) y genera JSON tipado y validado en `src/data/generated/`.
 
 ## 3. Estrategia de Descargas con Registro Previo (`<DownloadGate />`)

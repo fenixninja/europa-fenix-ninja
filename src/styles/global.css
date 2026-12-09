@@ -4,119 +4,200 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-background);
-    color: var(--color-text);
+    background-color: var(--color-void-900);
+    color: var(--color-text-body);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background: radial-gradient(circle at 15% 0%, rgba(242, 92, 31, 0.08), transparent 45%),
-      radial-gradient(circle at 85% 20%, rgba(50, 198, 192, 0.05), transparent 40%),
-      var(--color-background);
+    background-color: var(--color-void-900);
+    color: var(--color-text-body);
     min-height: 100vh;
     overflow-x: clip;
   }
+
+  ::selection {
+    background-color: var(--color-crimson-600);
+    color: #ffffff;
+  }
 }
 
-.font-brand {
-  font-family: var(--font-brand);
+/* ===== TEXTURAS DE FONDO UNICORNSTAMERS.COM ===== */
+.bg-cyber-grid {
+  background-image:
+    linear-gradient(to right, #1a1a1a 1px, transparent 1px),
+    linear-gradient(to bottom, #1a1a1a 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
+.bg-vignette {
+  background-image: radial-gradient(circle at center, transparent 0%, #000000 100%);
+}
+
+.bg-scanlines {
+  background-image:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 2px, 3px 100%;
+}
+
+/* ===== TIPOGRAFÍA Y GRADIENTES CARMESÍ ===== */
 .font-display {
   font-family: var(--font-display);
 }
 
-.text-gradient-fire {
-  background: linear-gradient(45deg, #f25c1f, #f2f2f0);
+.font-body {
+  font-family: var(--font-body);
+}
+
+.text-gradient-crimson {
+  background: linear-gradient(90deg, #dc2626, #7f1d1d);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.bg-gradient-fire {
-  background: linear-gradient(45deg, #f25c1f, #c0392b);
+.bg-gradient-crimson {
+  background: linear-gradient(90deg, #dc2626, #7f1d1d);
 }
 
+/* ===== TARJETAS CYBER-INDUSTRIALES AFILADAS ===== */
 .card-cyber {
-  background: linear-gradient(145deg, rgba(26, 26, 26, 0.92), rgba(15, 15, 15, 0.96));
-  border: 1px solid rgba(242, 92, 31, 0.22);
-  border-radius: var(--radius-md);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  background: linear-gradient(145deg, #0a0a0a, #050505);
+  border: 1px solid #262626;
+  border-radius: 0;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
 .card-cyber:hover {
-  border-color: rgba(242, 92, 31, 0.6);
-  box-shadow: var(--shadow-glow-sm);
-  transform: translateY(-2px);
+  border-color: #dc2626;
+  background: linear-gradient(145deg, #121212, #0a0a0a);
+  box-shadow: var(--shadow-crimson-sm);
 }
 
-.card-turquoise {
-  background: linear-gradient(145deg, rgba(26, 26, 26, 0.92), rgba(15, 15, 15, 0.96));
-  border: 1px solid rgba(50, 198, 192, 0.25);
-  border-radius: var(--radius-md);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+.card-cyber-skew {
+  background: linear-gradient(135deg, #0a0a0a, #050505);
+  border: 1px solid #262626;
+  border-radius: 0;
+  transform: skewX(-6deg);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
-.card-turquoise:hover {
-  border-color: rgba(50, 198, 192, 0.65);
-  box-shadow: 0 10px 25px rgba(50, 198, 192, 0.16);
+.card-cyber-skew > .unskew {
+  transform: skewX(6deg);
 }
 
-/* Botón Glitch CTA heredado de unicorns_tamers */
+.card-cyber-skew:hover {
+  border-color: #dc2626;
+  background: linear-gradient(135deg, #121212, #0a0a0a);
+  box-shadow: var(--shadow-crimson-sm);
+}
+
+/* ===== BOTONES CTA GLITCH CARMESÍ (UNICORNSTAMERS.COM) ===== */
 .glitch-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: linear-gradient(45deg, #f25c1f, #c0392b);
-  color: #f2f2f0;
+  background-color: #dc2626;
+  color: #050505;
+  font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: 0.04em;
-  border-radius: var(--radius-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 0;
+  transform: skewX(-12deg);
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.glitch-btn > .glitch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transform: skewX(12deg);
 }
 
 .glitch-btn:hover {
-  filter: brightness(1.1);
-  box-shadow: var(--shadow-glow-sm);
-  transform: translateY(-1px);
+  background-color: #ffffff;
+  color: #050505;
+  box-shadow: 0 0 28px rgba(220, 38, 38, 0.65);
 }
 
 .glitch-btn:hover .glitch-label {
   animation: glitch-jitter 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
 
-@keyframes glitch-jitter {
-  0% { transform: translate(0); text-shadow: none; }
-  25% { transform: translate(-1.5px, 1px); text-shadow: 2px 0 #32c6c0, -2px 0 #c0392b; }
-  50% { transform: translate(1.5px, -1px); text-shadow: -2px 0 #32c6c0, 2px 0 #f25c1f; }
-  75% { transform: translate(-1px, -1px); text-shadow: 1px 0 #32c6c0; }
-  100% { transform: translate(0); text-shadow: none; }
+.glitch-btn-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  border: 1px solid #dc2626;
+  color: #ef4444;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 0;
+  transform: skewX(-12deg);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Prose oscura legible AAA para las 16 guías */
+.glitch-btn-outline > .glitch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transform: skewX(12deg);
+}
+
+.glitch-btn-outline:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+}
+
+@keyframes glitch-jitter {
+  0% { transform: skewX(12deg) translate(0); text-shadow: none; }
+  25% { transform: skewX(12deg) translate(-1.5px, 1px); text-shadow: 2px 0 #dc2626, -2px 0 #2563eb; }
+  50% { transform: skewX(12deg) translate(1.5px, -1px); text-shadow: -2px 0 #dc2626, 2px 0 #2563eb; }
+  75% { transform: skewX(12deg) translate(-1px, -1px); text-shadow: 1px 0 #ef4444; }
+  100% { transform: skewX(12deg) translate(0); text-shadow: none; }
+}
+
+/* ===== PROSE OSCURA LEGIBLE AAA PARA LAS 16 GUÍAS (RECTA SKEW-0) ===== */
 .prose-ria {
-  color: rgba(242, 242, 240, 0.88);
+  color: #d4d4d4;
   line-height: 1.75;
-  font-size: 1rem;
+  font-size: 1.05rem;
+  font-family: var(--font-body);
 }
 
 .prose-ria h2 {
-  font-size: 1.35rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
   font-weight: 700;
-  color: #f2f2f0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ffffff;
   margin-top: 2rem;
   margin-bottom: 0.85rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid rgba(242, 92, 31, 0.25);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(220, 38, 38, 0.4);
 }
 
 .prose-ria h3 {
-  font-size: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-weight: 700;
-  color: #f25c1f;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ef4444;
   margin-top: 1.5rem;
   margin-bottom: 0.6rem;
 }
@@ -143,47 +224,104 @@
 }
 
 .prose-ria strong {
-  color: #f2f2f0;
+  color: #ffffff;
   font-weight: 600;
 }
 
 .prose-ria code {
   font-family: var(--font-mono);
-  font-size: 0.88em;
-  background: rgba(242, 92, 31, 0.12);
-  color: #ff9c73;
+  font-size: 0.85em;
+  background: rgba(220, 38, 38, 0.14);
+  color: #f87171;
   padding: 0.12rem 0.38rem;
-  border-radius: 4px;
+  border: 1px solid rgba(220, 38, 38, 0.28);
 }
 
 .prose-ria table {
   width: 100%;
   border-collapse: collapse;
   margin: 1.25rem 0;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   display: block;
   overflow-x: auto;
 }
 
 .prose-ria th {
-  background: rgba(242, 92, 31, 0.14);
-  color: #f2f2f0;
+  background: rgba(220, 38, 38, 0.14);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   text-align: left;
   padding: 0.65rem 0.85rem;
-  border: 1px solid rgba(242, 92, 31, 0.28);
-  font-weight: 600;
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  font-weight: 700;
 }
 
 .prose-ria td {
   padding: 0.6rem 0.85rem;
-  border: 1px solid rgba(242, 242, 240, 0.12);
+  border: 1px solid #262626;
   vertical-align: top;
 }
 
 .prose-ria blockquote {
-  border-left: 3px solid #f25c1f;
-  background: rgba(242, 92, 31, 0.08);
+  border-left: 3px solid #dc2626;
+  background: rgba(220, 38, 38, 0.08);
   padding: 0.75rem 1rem;
   margin: 1rem 0;
-  border-radius: 0 8px 8px 0;
+}
+
+/* ===== ANIMACIONES INTERACTIVAS (AUDIO, FLASHCARDS 3D, LECTURA) ===== */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes eq-bounce {
+  0%, 100% { height: 25%; }
+  50% { height: 100%; }
+}
+
+.eq-bar {
+  height: 100%;
+  animation: eq-bounce 0.65s ease-in-out infinite;
+}
+
+.flip-card {
+  perspective: 1100px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 210px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
 }

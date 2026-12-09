@@ -3,32 +3,32 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const tools = [
   {
+    num: "01",
     href: "/herramientas/clasificador",
-    badge: "WIZARD · 7 PASOS",
+    badge: "WIZARD // 7 PASOS",
     title: "Clasificador de Riesgo y Rol RIA",
     desc: "Determina exclusiones Art. 2, rol legal (detectando reclasificación automática a Proveedor Art. 25), nivel de riesgo, EIDF/FRIA y vía de conformidad Anexo VI/VII.",
-    accent: "cyber",
   },
   {
+    num: "02",
     href: "/herramientas/checklists",
-    badge: "12 CHECKLISTS · 508 MEDIDAS",
+    badge: "12 CHECKLISTS // 508 MEDIDAS",
     title: "Autoevaluador Web de Madurez (L1–L9)",
     desc: "Rellena cualquiera de los 12 checklists oficiales directamente en el navegador con cuestiones orientativas, cálculo automático del Plan de Adaptación y exportación a Markdown.",
-    accent: "turquoise",
   },
   {
+    num: "03",
     href: "/herramientas/matriz-riesgos",
-    badge: "ART. 9 · EJEMPLO 05.01",
+    badge: "ART. 9 // EJEMPLO 05.01",
     title: "Simulador de Matriz de Riesgos 5×5",
     desc: "Explora y modifica los 11 riesgos oficiales de Promoción de empleados y Bomba de insulina inteligente frente al apetito al riesgo (inherente vs. residual).",
-    accent: "cyber",
   },
   {
+    num: "04",
     href: "/herramientas/plazos",
     badge: "ARTS. 12, 18 Y 73",
     title: "Calculadora de Plazos e Incidentes",
     desc: "Calcula plazos exactos de notificación de incidentes graves (2, 10 o 15 días) y fechas mínimas de retención de logs (6 meses) y documentación técnica (10 años).",
-    accent: "turquoise",
   },
 ];
 ---
@@ -39,27 +39,34 @@ const tools = [
 >
   <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
     <header class="max-w-3xl">
-      <span class="text-xs font-mono uppercase tracking-widest text-[#2ECC71]">
-        100% Client-Side · Tus datos nunca salen de tu navegador
+      <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">
+        100% Client-Side // Tus datos nunca salen de tu navegador
       </span>
-      <h1 class="font-brand text-2xl sm:text-4xl text-[#F2F2F0] mt-2">
-        Suite Interactiva <span class="text-[#F25C1F]">EU AI Act</span>
+      <h1 class="font-display font-bold text-2xl sm:text-4xl text-white uppercase tracking-tight mt-2">
+        Suite Interactiva <span class="text-gradient-crimson">EU AI Act</span>
       </h1>
-      <p class="text-sm sm:text-base text-[#F2F2F0]/75 mt-3 leading-relaxed">
+      <p class="text-sm sm:text-base text-neutral-400 mt-3 leading-relaxed">
         Cuatro herramientas prácticas diseñadas para equipos de ingeniería, seguridad y cumplimiento. Todo el cálculo y
-        el guardado ocurren en local (<code>localStorage</code>).
+        el guardado ocurren en local (<code class="text-crimson-400 font-mono">localStorage</code>).
       </p>
     </header>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 px-1 sm:px-2">
       {tools.map((t) => (
-        <a href={t.href} class={`${t.accent === "cyber" ? "card-cyber" : "card-turquoise"} p-6 block group`}>
-          <div class="text-[11px] font-mono uppercase text-[#F25C1F] mb-2">{t.badge}</div>
-          <h2 class="text-xl font-bold text-[#F2F2F0] group-hover:text-[#F25C1F] transition-colors mb-2">
-            {t.title}
-          </h2>
-          <p class="text-sm text-[#F2F2F0]/75 leading-relaxed mb-4">{t.desc}</p>
-          <span class="text-xs font-semibold text-[#32C6C0]">Abrir herramienta →</span>
+        <a href={t.href} class="card-cyber-skew p-6 block group">
+          <div class="unskew">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="text-[11px] font-mono uppercase text-crimson-500">{t.badge}</div>
+              <span class="font-display font-bold text-2xl text-neutral-800 group-hover:text-crimson-600 transition-colors">
+                {t.num}
+              </span>
+            </div>
+            <h2 class="font-display font-bold text-lg text-white uppercase tracking-tight group-hover:text-crimson-400 transition-colors mb-2">
+              {t.title}
+            </h2>
+            <p class="text-sm text-neutral-400 leading-relaxed mb-4">{t.desc}</p>
+            <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">Abrir herramienta →</span>
+          </div>
         </a>
       ))}
     </div>

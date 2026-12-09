@@ -17,9 +17,9 @@ interface RiskItem {
 }
 
 function cellColor(score: number, threshold: number): string {
-  if (score <= threshold) return "rgba(46, 204, 113, 0.28)";
-  if (score <= 12) return "rgba(242, 92, 31, 0.35)";
-  return "rgba(192, 57, 43, 0.55)";
+  if (score <= threshold) return "rgba(34, 197, 94, 0.22)";
+  if (score <= 12) return "rgba(245, 158, 11, 0.28)";
+  return "rgba(220, 38, 38, 0.45)";
 }
 
 export default function RiskMatrixSimulator() {
@@ -80,13 +80,13 @@ export default function RiskMatrixSimulator() {
               key={c.id}
               type="button"
               onClick={() => setCaseIdx(idx)}
-              className={`px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all text-left ${
+              className={`px-4 py-2.5 text-xs font-semibold border transition-all text-left ${
                 idx === caseIdx
-                  ? "border-[#F25C1F] bg-[#F25C1F]/15 text-[#F2F2F0]"
-                  : "border-white/10 bg-[#141414] text-[#F2F2F0]/70 hover:border-white/30"
+                  ? "border-crimson-600 bg-crimson-600/15 text-white"
+                  : "border-neutral-800 bg-void-800 text-neutral-400 hover:border-neutral-600 hover:text-white"
               }`}
             >
-              <div className="font-mono text-[10px] text-[#32C6C0]">{c.ria_classification}</div>
+              <div className="font-mono text-[10px] text-crimson-500 uppercase">{c.ria_classification}</div>
               <div className="mt-0.5">{c.name}</div>
             </button>
           ))}
@@ -96,7 +96,7 @@ export default function RiskMatrixSimulator() {
           <button
             type="button"
             onClick={resetCase}
-            className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-3 py-1.5 text-xs text-[#F2F2F0]/70 hover:border-[#F25C1F]"
+            className="inline-flex items-center gap-1 border border-neutral-800 px-3 py-1.5 text-xs font-mono uppercase text-neutral-400 hover:border-crimson-600 hover:text-white transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Reset
           </button>
@@ -108,49 +108,49 @@ export default function RiskMatrixSimulator() {
         <div className="lg:col-span-7 card-cyber p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h2 className="font-brand text-sm uppercase text-[#F2F2F0]">
+              <h2 className="font-display font-bold text-sm uppercase tracking-wider text-white">
                 Matriz 5×5 (Impacto × Probabilidad)
               </h2>
-              <p className="text-xs text-[#F2F2F0]/65">
+              <p className="text-xs text-neutral-400">
                 Apetito al riesgo máximo aceptable:{" "}
-                <strong className="text-[#2ECC71]">≤ {activeCase.appetite_threshold}</strong>
+                <strong className="text-green-500">≤ {activeCase.appetite_threshold}</strong>
               </p>
             </div>
-            <div className="inline-flex rounded-lg border border-white/15 p-0.5 bg-[#0F0F0F]">
+            <div className="inline-flex border border-neutral-800 p-0.5 bg-void-900">
               <button
                 type="button"
                 onClick={() => setMode("inherent")}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold ${
-                  mode === "inherent" ? "bg-[#F25C1F] text-white" : "text-[#F2F2F0]/70"
+                className={`px-3 py-1.5 text-xs font-mono uppercase font-semibold transition-colors ${
+                  mode === "inherent" ? "bg-crimson-600 text-white" : "text-neutral-400 hover:text-white"
                 }`}
               >
-                Riesgo Inherente
+                Inherente
               </button>
               <button
                 type="button"
                 onClick={() => setMode("residual")}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold ${
-                  mode === "residual" ? "bg-[#32C6C0] text-[#0F0F0F]" : "text-[#F2F2F0]/70"
+                className={`px-3 py-1.5 text-xs font-mono uppercase font-semibold transition-colors ${
+                  mode === "residual" ? "bg-white text-void-900" : "text-neutral-400 hover:text-white"
                 }`}
               >
-                Riesgo Residual
+                Residual
               </button>
             </div>
           </div>
 
           <div className="grid grid-cols-6 gap-1.5 text-center text-xs">
-            <div className="text-[10px] font-mono text-[#F2F2F0]/50 flex items-end justify-center pb-1">
+            <div className="text-[10px] font-mono text-neutral-500 flex items-end justify-center pb-1">
               Imp \ Prob
             </div>
             {[1, 2, 3, 4, 5].map((p) => (
-              <div key={p} className="text-[10px] font-mono text-[#F2F2F0]/70 pb-1">
+              <div key={p} className="text-[10px] font-mono text-neutral-400 pb-1">
                 P{p}
               </div>
             ))}
 
             {[5, 4, 3, 2, 1].map((imp) => (
               <React.Fragment key={imp}>
-                <div className="text-[10px] font-mono text-[#F2F2F0]/70 flex items-center justify-center">
+                <div className="text-[10px] font-mono text-neutral-400 flex items-center justify-center">
                   I{imp}
                 </div>
                 {[1, 2, 3, 4, 5].map((prob) => {
@@ -163,16 +163,16 @@ export default function RiskMatrixSimulator() {
                   return (
                     <div
                       key={`${imp}-${prob}`}
-                      className="min-h-[54px] rounded-lg border border-white/10 p-1 flex flex-col items-center justify-center gap-1"
+                      className="min-h-[54px] border border-neutral-800 p-1 flex flex-col items-center justify-center gap-1"
                       style={{ background: cellColor(score, activeCase.appetite_threshold) }}
                     >
-                      <span className="text-[10px] font-mono opacity-75">{score}</span>
+                      <span className="text-[10px] font-mono text-white/80">{score}</span>
                       {hits.length > 0 && (
                         <div className="flex flex-wrap justify-center gap-1">
                           {hits.map((h) => (
                             <span
                               key={h.id}
-                              className="px-1.5 py-0.5 rounded bg-[#0F0F0F] text-[#F2F2F0] font-mono text-[9px] font-bold border border-white/25"
+                              className="px-1.5 py-0.5 bg-void-900 text-white font-mono text-[9px] font-bold border border-neutral-600"
                               title={`${h.id}: ${h.threat}`}
                             >
                               {h.id}
@@ -190,34 +190,34 @@ export default function RiskMatrixSimulator() {
 
         {/* Status & Scales */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="rounded-2xl border border-white/15 bg-[#141414] p-5">
+          <div className="border border-neutral-800 bg-void-800 p-5">
             <div className="flex items-center gap-2 mb-2">
               {overThreshold === 0 ? (
-                <ShieldCheck className="w-5 h-5 text-[#2ECC71]" />
+                <ShieldCheck className="w-5 h-5 text-green-500" />
               ) : (
-                <AlertTriangle className="w-5 h-5 text-[#F25C1F]" />
+                <AlertTriangle className="w-5 h-5 text-crimson-500" />
               )}
-              <h3 className="font-brand text-xs uppercase text-[#F2F2F0]">
+              <h3 className="font-display font-bold text-xs uppercase tracking-wider text-white">
                 Estado frente al apetito al riesgo
               </h3>
             </div>
-            <p className="text-sm text-[#F2F2F0]/80">
-              En vista <strong className="text-[#F25C1F]">{mode === "inherent" ? "Inherente" : "Residual"}</strong>,{" "}
-              <strong className={overThreshold === 0 ? "text-[#2ECC71]" : "text-[#EF4444]"}>
+            <p className="text-sm text-neutral-300">
+              En vista <strong className="text-crimson-500">{mode === "inherent" ? "Inherente" : "Residual"}</strong>,{" "}
+              <strong className={overThreshold === 0 ? "text-green-500" : "text-crimson-500"}>
                 {overThreshold} de {activeCase.risks.length}
               </strong>{" "}
               riesgos superan el umbral aceptable ({activeCase.appetite_threshold}).
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#141414] p-5 space-y-2.5">
-            <div className="font-brand text-xs uppercase text-[#32C6C0]">
-              Escala oficial de Impacto (Pestaña Leyenda 05.01)
+          <div className="border border-neutral-800 bg-void-800 p-5 space-y-2.5">
+            <div className="font-display font-bold text-xs uppercase tracking-wider text-crimson-500">
+              Escala oficial de Impacto (Leyenda 05.01)
             </div>
             {riskData.impact_scales.map((sc) => (
-              <div key={sc.score} className="text-xs border-b border-white/5 pb-2 last:border-0 last:pb-0">
-                <span className="font-mono font-bold text-[#F25C1F]">I{sc.score} · {sc.level}:</span>{" "}
-                <span className="text-[#F2F2F0]/75">{sc.fundamental_rights}</span>
+              <div key={sc.score} className="text-xs border-b border-neutral-900 pb-2 last:border-0 last:pb-0">
+                <span className="font-mono font-bold text-white">I{sc.score} // {sc.level}:</span>{" "}
+                <span className="text-neutral-400">{sc.fundamental_rights}</span>
               </div>
             ))}
           </div>
@@ -226,76 +226,76 @@ export default function RiskMatrixSimulator() {
 
       {/* Editable Risks List */}
       <div className="space-y-3">
-        <h3 className="font-brand text-sm uppercase text-[#F2F2F0]">
+        <h3 className="font-display font-bold text-sm uppercase tracking-wider text-white">
           Riesgos identificados ({activeCase.risks.length}) — Ajusta controles y puntuación
         </h3>
         {activeCase.risks.map((r) => {
           const inh = r.inherent_impact * r.inherent_prob;
           const res = r.residual_impact * r.residual_prob;
           return (
-            <div key={r.id} className="rounded-xl border border-white/10 bg-[#141414] p-5 space-y-3">
+            <div key={r.id} className="border border-neutral-800 hover:border-crimson-600/60 bg-void-800 p-5 space-y-3 transition-colors">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#F25C1F]/20 text-[#F25C1F]">
+                  <span className="font-mono text-xs font-bold px-2 py-0.5 bg-crimson-600/20 border border-crimson-600/40 text-crimson-500">
                     {r.id}
                   </span>
-                  <span className="text-xs font-mono text-[#32C6C0]">{r.component} ({r.category})</span>
+                  <span className="text-xs font-mono text-white">{r.component} ({r.category})</span>
                 </div>
                 <div className="flex items-center gap-3 text-xs font-mono">
-                  <span className="text-[#F25C1F]">Inherente: {inh}</span>
-                  <span>→</span>
-                  <span className={res <= activeCase.appetite_threshold ? "text-[#2ECC71]" : "text-[#EF4444]"}>
+                  <span className="text-crimson-500">Inherente: {inh}</span>
+                  <span className="text-neutral-600">→</span>
+                  <span className={res <= activeCase.appetite_threshold ? "text-green-500" : "text-crimson-500"}>
                     Residual: {res}
                   </span>
                 </div>
               </div>
 
-              <h4 className="text-sm font-bold text-[#F2F2F0]">{r.threat}</h4>
-              <p className="text-xs text-[#F2F2F0]/75 leading-relaxed">{r.description}</p>
+              <h4 className="text-sm font-bold text-white">{r.threat}</h4>
+              <p className="text-xs text-neutral-400 leading-relaxed">{r.description}</p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-white/10 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-neutral-900 text-xs">
                 <label className="space-y-1">
-                  <span className="text-[#F2F2F0]/60 block">Impacto Inherente ({r.inherent_impact})</span>
+                  <span className="font-mono text-neutral-500 block">Impacto Inherente ({r.inherent_impact})</span>
                   <input
                     type="range"
                     min={1}
                     max={5}
                     value={r.inherent_impact}
                     onChange={(e) => updateRisk(r.id, { inherent_impact: Number(e.target.value) })}
-                    className="w-full accent-[#F25C1F]"
+                    className="w-full accent-crimson-600"
                   />
                 </label>
                 <label className="space-y-1">
-                  <span className="text-[#F2F2F0]/60 block">Prob. Inherente ({r.inherent_prob})</span>
+                  <span className="font-mono text-neutral-500 block">Prob. Inherente ({r.inherent_prob})</span>
                   <input
                     type="range"
                     min={1}
                     max={5}
                     value={r.inherent_prob}
                     onChange={(e) => updateRisk(r.id, { inherent_prob: Number(e.target.value) })}
-                    className="w-full accent-[#F25C1F]"
+                    className="w-full accent-crimson-600"
                   />
                 </label>
                 <label className="space-y-1">
-                  <span className="text-[#F2F2F0]/60 block">Impacto Residual ({r.residual_impact})</span>
+                  <span className="font-mono text-neutral-500 block">Impacto Residual ({r.residual_impact})</span>
                   <input
                     type="range"
                     min={1}
                     max={5}
                     value={r.residual_impact}
                     onChange={(e) => updateRisk(r.id, { residual_impact: Number(e.target.value) })}
-                    className="w-full accent-[#32C6C0]"
+                    className="w-full accent-white"
                   />
                 </label>
                 <label className="space-y-1">
-                  <span className="text-[#F2F2F0]/60 block">Prob. Residual ({r.residual_prob})</span>
+                  <span className="font-mono text-neutral-500 block">Prob. Residual ({r.residual_prob})</span>
                   <input
                     type="range"
                     min={1}
                     max={5}
                     value={r.residual_prob}
                     onChange={(e) => updateRisk(r.id, { residual_prob: Number(e.target.value) })}
-                    className="w-full accent-[#32C6C0]"
+                    className="w-full accent-white"
                   />
                 </label>
               </div>

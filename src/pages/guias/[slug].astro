@@ -22,24 +22,24 @@ const { guide, prev, next } = Astro.props;
   description={`Análisis dual (Legal/Compliance e Ingeniería/ML) y puntos ciegos de la Guía ${guide.number} de AESIA sobre el Reglamento de IA (EU AI Act).`}
 >
   <article class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10">
-    <nav class="text-xs text-[#F2F2F0]/60 mb-6 flex items-center gap-2">
-      <a href="/" class="hover:text-[#F25C1F]">Inicio</a>
+    <nav class="text-xs font-mono uppercase text-neutral-500 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-crimson-500 transition-colors">Inicio</a>
       <span>/</span>
-      <a href="/guias" class="hover:text-[#F25C1F]">Guías</a>
+      <a href="/guias" class="hover:text-crimson-500 transition-colors">Guías</a>
       <span>/</span>
-      <span class="text-[#F2F2F0]">Guía {guide.number}</span>
+      <span class="text-white">Guía {guide.number}</span>
     </nav>
 
     <header class="mb-8">
       <div class="flex flex-wrap items-center gap-2 mb-3">
-        <span class="font-brand text-xs px-3 py-1 rounded bg-[#F25C1F]/15 text-[#F25C1F] border border-[#F25C1F]/35">
+        <span class="font-display font-bold text-xs px-3 py-1 bg-crimson-600/15 text-crimson-500 border border-crimson-600/40">
           GUÍA {guide.number}
         </span>
-        <span class="text-xs font-mono px-2.5 py-1 rounded bg-white/5 text-[#32C6C0]">
+        <span class="text-xs font-mono uppercase px-2.5 py-1 bg-void-800 border border-neutral-800 text-neutral-300">
           {guide.category}
         </span>
       </div>
-      <h1 class="font-brand text-2xl sm:text-3xl lg:text-4xl text-[#F2F2F0] leading-snug">
+      <h1 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight leading-snug">
         {guide.title}
       </h1>
     </header>
@@ -47,19 +47,19 @@ const { guide, prev, next } = Astro.props;
     <GuideViewer client:load guide={guide} />
 
     <!-- Prev / Next Navigation -->
-    <div class="mt-12 pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="mt-12 pt-6 border-t border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
       {prev ? (
         <a href={`/guias/${prev.slug}`} class="card-cyber p-4 block">
-          <div class="text-[11px] font-mono text-[#F2F2F0]/55">← GUÍA ANTERIOR</div>
-          <div class="text-sm font-bold text-[#F2F2F0] mt-1">
+          <div class="text-[11px] font-mono text-crimson-500">← GUÍA ANTERIOR</div>
+          <div class="text-sm font-bold text-white mt-1">
             {prev.number}. {prev.title}
           </div>
         </a>
       ) : <div />}
       {next ? (
         <a href={`/guias/${next.slug}`} class="card-cyber p-4 block text-right">
-          <div class="text-[11px] font-mono text-[#F2F2F0]/55">SIGUIENTE GUÍA →</div>
-          <div class="text-sm font-bold text-[#F2F2F0] mt-1">
+          <div class="text-[11px] font-mono text-crimson-500">SIGUIENTE GUÍA →</div>
+          <div class="text-sm font-bold text-white mt-1">
             {next.number}. {next.title}
           </div>
         </a>

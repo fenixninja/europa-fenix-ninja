@@ -54,10 +54,22 @@ function isActive(href: string, path: string): boolean {
     <meta name="twitter:description" content={description} />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Fonts oficiales unicornstamers.com: Orbitron (Display) & Rajdhani (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="min-h-screen flex flex-col text-[#F2F2F0]">
-    <!-- Navbar fija con blur heredada de unicorns_tamers -->
-    <header class="sticky top-0 z-40 border-b border-[#F25C1F]/25 bg-[#0F0F0F]/92 backdrop-blur-md">
+  <body class="min-h-screen flex flex-col bg-void-900 text-neutral-400 font-body antialiased selection:bg-crimson-600 selection:text-white overflow-x-hidden relative">
+    <!-- Capas de fondo oficiales unicornstamers.com -->
+    <div class="fixed inset-0 z-0 opacity-10 pointer-events-none bg-cyber-grid"></div>
+    <div class="fixed inset-0 z-0 bg-gradient-to-b from-void-900 via-transparent to-void-900 pointer-events-none"></div>
+
+    <!-- Navbar fija estilo cyber-industrial -->
+    <header class="sticky top-0 z-40 border-b border-neutral-800 bg-void-900/95 backdrop-blur-md">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex h-16 items-center justify-between gap-4">
           <a href="/" class="flex items-center gap-3 group">
@@ -67,11 +79,11 @@ function isActive(href: string, path: string): boolean {
               class="h-9 w-9 object-contain transition-transform group-hover:scale-110"
             />
             <div class="leading-tight">
-              <span class="font-brand text-xs sm:text-sm tracking-wider text-[#F2F2F0] block">
-                EUROPA.<span class="text-[#F25C1F]">FENIX</span>.NINJA
+              <span class="font-display font-bold text-xs sm:text-sm tracking-widest text-white uppercase block">
+                EUROPA.<span class="text-crimson-600">FENIX</span>.NINJA
               </span>
-              <span class="text-[10px] uppercase tracking-widest text-[#32C6C0] block">
-                EU AI Act · Ingeniería & Compliance
+              <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-400 block">
+                EU AI Act // Ingeniería & Compliance
               </span>
             </div>
           </a>
@@ -83,10 +95,10 @@ function isActive(href: string, path: string): boolean {
               return (
                 <a
                   href={link.href}
-                  class={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  class={`px-3 py-2 text-xs font-mono uppercase tracking-wider transition-colors border ${
                     active
-                      ? "bg-[#F25C1F]/15 text-[#F25C1F] border border-[#F25C1F]/35"
-                      : "text-[#F2F2F0]/80 hover:text-[#F2F2F0] hover:bg-white/5"
+                      ? "bg-crimson-600/15 text-crimson-500 border-crimson-600"
+                      : "border-transparent text-neutral-400 hover:text-white hover:border-neutral-800 hover:bg-void-800"
                   }`}
                 >
                   {link.label}
@@ -96,7 +108,7 @@ function isActive(href: string, path: string): boolean {
           </nav>
 
           <div class="hidden sm:flex items-center gap-3">
-            <a href="/herramientas/clasificador" class="glitch-btn px-4 py-2 text-xs uppercase">
+            <a href="/herramientas/clasificador" class="glitch-btn px-4 py-2 text-[11px]">
               <span class="glitch-label">Diagnosticar IA</span>
             </a>
           </div>
@@ -105,7 +117,7 @@ function isActive(href: string, path: string): boolean {
           <button
             id="mobile-menu-btn"
             type="button"
-            class="lg:hidden inline-flex items-center justify-center rounded-lg border border-[#F25C1F]/35 p-2 text-[#F2F2F0] hover:bg-[#F25C1F]/15"
+            class="lg:hidden inline-flex items-center justify-center border border-neutral-800 hover:border-crimson-600 p-2 text-white hover:bg-crimson-600/15 transition-colors"
             aria-label="Abrir menú"
             aria-expanded="false"
           >
@@ -117,69 +129,74 @@ function isActive(href: string, path: string): boolean {
       </div>
 
       <!-- Mobile Nav Drawer -->
-      <div id="mobile-menu" class="hidden lg:hidden border-t border-[#F25C1F]/20 bg-[#0F0F0F] px-4 py-3 space-y-1">
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-neutral-800 bg-void-900 px-4 py-3 space-y-1">
         {navLinks.map((link) => {
           const active = isActive(link.href, currentPath);
           return (
             <a
               href={link.href}
-              class={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
-                active ? "bg-[#F25C1F]/15 text-[#F25C1F]" : "text-[#F2F2F0]/85 hover:bg-white/5"
+              class={`block px-3 py-2.5 text-xs font-mono uppercase tracking-wider border ${
+                active
+                  ? "bg-crimson-600/15 text-crimson-500 border-crimson-600"
+                  : "border-transparent text-neutral-300 hover:bg-void-800 hover:text-white"
               }`}
             >
               {link.label}
             </a>
           );
         })}
-        <a href="/herramientas/clasificador" class="glitch-btn w-full py-2.5 mt-2 text-xs uppercase">
-          <span class="glitch-label">Diagnosticar mi sistema de IA</span>
-        </a>
+        <div class="pt-2 px-1">
+          <a href="/herramientas/clasificador" class="glitch-btn w-full py-2.5 text-xs">
+            <span class="glitch-label">Diagnosticar mi sistema de IA</span>
+          </a>
+        </div>
       </div>
     </header>
 
-    <main class="flex-1">
+    <main class="flex-1 relative z-10">
       <slot />
     </main>
 
-    <footer class="mt-20 border-t border-[#F25C1F]/25 bg-[#0A0A0A]">
+    <footer class="mt-20 border-t border-neutral-900 bg-void-900 relative z-10">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <div class="flex items-center gap-3 mb-3">
               <img src="/images/fenix_poligon_color.png" alt="fenix.ninja" class="h-8 w-8" />
-              <span class="font-brand text-sm text-[#F2F2F0]">
-                EUROPA.<span class="text-[#F25C1F]">FENIX</span>.NINJA
+              <span class="font-display font-bold text-sm tracking-widest text-white uppercase">
+                EUROPA.<span class="text-crimson-600">FENIX</span>.NINJA
               </span>
             </div>
-            <p class="text-sm text-[#F2F2F0]/70 leading-relaxed">
+            <p class="text-sm text-neutral-400 leading-relaxed">
               Guía práctica, autodiagnóstico interactivo y análisis crítico del Reglamento de IA de la UE (RIA / EU AI Act).
               Herramientas 100% privadas en tu navegador.
             </p>
           </div>
 
           <div>
-            <h3 class="font-brand text-xs uppercase tracking-wider text-[#F25C1F] mb-3">Navegación</h3>
-            <ul class="space-y-2 text-sm text-[#F2F2F0]/75">
-              <li><a href="/guias" class="hover:text-[#F25C1F] transition-colors">Las 16 Guías (Vista Legal / Tech)</a></li>
-              <li><a href="/herramientas/clasificador" class="hover:text-[#F25C1F] transition-colors">Clasificador de Riesgo y Rol RIA</a></li>
-              <li><a href="/herramientas/checklists" class="hover:text-[#F25C1F] transition-colors">Autoevaluador de los 12 Checklists</a></li>
-              <li><a href="/herramientas/matriz-riesgos" class="hover:text-[#F25C1F] transition-colors">Simulador de Matriz de Riesgos Art. 9</a></li>
-              <li><a href="/puntos-ciegos" class="hover:text-[#F25C1F] transition-colors">Puntos Ciegos: LLMs, RAG y RGPD</a></li>
-              <li><a href="/descargas" class="hover:text-[#F25C1F] transition-colors">Centro de Descargas (PDF + Excel)</a></li>
+            <h3 class="font-display font-bold text-xs uppercase tracking-widest text-crimson-500 mb-3">Navegación</h3>
+            <ul class="space-y-2 text-sm text-neutral-400">
+              <li><a href="/guias" class="hover:text-crimson-500 transition-colors">Las 16 Guías (Vista Legal / Tech)</a></li>
+              <li><a href="/herramientas/clasificador" class="hover:text-crimson-500 transition-colors">Clasificador de Riesgo y Rol RIA</a></li>
+              <li><a href="/herramientas/checklists" class="hover:text-crimson-500 transition-colors">Autoevaluador de los 12 Checklists</a></li>
+              <li><a href="/herramientas/matriz-riesgos" class="hover:text-crimson-500 transition-colors">Simulador de Matriz de Riesgos Art. 9</a></li>
+              <li><a href="/puntos-ciegos" class="hover:text-crimson-500 transition-colors">Puntos Ciegos: LLMs, RAG y RGPD</a></li>
+              <li><a href="/descargas" class="hover:text-crimson-500 transition-colors">Centro de Descargas (PDF + Excel)</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 class="font-brand text-xs uppercase tracking-wider text-[#32C6C0] mb-3">Licencia y Atribución</h3>
-            <p class="text-xs text-[#F2F2F0]/65 leading-relaxed mb-3">
+            <h3 class="font-display font-bold text-xs uppercase tracking-widest text-white mb-3">Licencia y Atribución</h3>
+            <p class="text-xs text-neutral-400 leading-relaxed mb-3">
               Las 16 guías oficiales, los 12 checklists Excel y el ejemplo 05.01 son obra de la
-              <strong class="text-[#F2F2F0]">AESIA / SEDIA (Ministerio para la Transformación Digital y de la Función Pública)</strong>,
-              publicados bajo licencia <strong class="text-[#F2F2F0]">Creative Commons Atribución 4.0 Internacional (CC-BY 4.0)</strong>.
+              <strong class="text-white">AESIA / SEDIA (Ministerio para la Transformación Digital y de la Función Pública)</strong>,
+              publicados bajo licencia <strong class="text-white">Creative Commons Atribución 4.0 Internacional (CC-BY 4.0)</strong>.
               El análisis crítico, la síntesis dual Legal/Ingeniería y las herramientas interactivas son elaboración propia de
-              <a href="https://fenix.ninja" target="_blank" rel="noopener noreferrer" class="text-[#F25C1F] hover:underline">fenix.ninja</a>.
+              <a href="https://fenix.ninja" target="_blank" rel="noopener noreferrer" class="text-crimson-500 hover:underline">fenix.ninja</a>.
             </p>
-            <p class="text-[11px] font-mono text-[#F2F2F0]/45">
-              Construido bajo arquitectura determinista Kernel Engine · 100% estático.
+            <p class="text-[11px] font-mono text-neutral-500 flex items-center gap-2">
+              <span class="inline-block w-1.5 h-1.5 bg-crimson-600 animate-pulse"></span>
+              KERNEL ENGINE // 100% STATIC
             </p>
           </div>
         </div>

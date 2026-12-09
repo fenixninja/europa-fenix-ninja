@@ -41,7 +41,7 @@ export default function RIAClassifier() {
     if (a.excluded === "yes") {
       return {
         level: "EXCLUIDO DEL ÁMBITO DEL RIA (Art. 2)",
-        color: "#2ECC71",
+        color: "#22C55E",
         deadline: "No aplica (salvo cambio de uso)",
         conformity: "Exento mientras mantenga condiciones de exclusión",
         fria: "No requerida",
@@ -69,7 +69,7 @@ export default function RIAClassifier() {
     if (a.highRiskType === "annex3_bio") {
       return {
         level: "ALTO RIESGO — ANEXO III.1 (Biometría 1:N)",
-        color: "#F25C1F",
+        color: "#DC2626",
         deadline: "Diciembre 2027",
         conformity: "Organismo Notificado OBLIGATORIO (Anexo VII) mientras no existan normas armonizadas prEN aplicadas al 100%",
         fria: a.needsFria === "yes" ? "OBLIGATORIA antes del despliegue (notificar a AESIA)" : "Recomendable por impacto en derechos fundamentales",
@@ -83,7 +83,7 @@ export default function RIAClassifier() {
     if (a.highRiskType === "annex3_other") {
       return {
         level: "ALTO RIESGO — ANEXO III (Puntos 2–8)",
-        color: "#F25C1F",
+        color: "#DC2626",
         deadline: "Diciembre 2027 (Ago. 2030 si es sistema público heredado)",
         conformity: "Control interno / Autoevaluación (Anexo VI) + Declaración UE (10 años) + Marcado CE + Registro UE",
         fria: a.needsFria === "yes" ? "OBLIGATORIA antes del despliegue (notificar a AESIA)" : "No obligatoria salvo prestación de servicio público / crédito / seguros",
@@ -97,7 +97,7 @@ export default function RIAClassifier() {
     if (a.highRiskType === "annex1a") {
       return {
         level: "ALTO RIESGO — ANEXO I.A (Producto con legislación armonizada)",
-        color: "#F25C1F",
+        color: "#DC2626",
         deadline: "Agosto 2028",
         conformity: "Evaluación de conformidad sectorial integrada (ej. MDR productos sanitarios, maquinaria, automoción)",
         fria: a.needsFria === "yes" ? "Evaluar encaje sectorial / servicio público" : "No requerida con carácter general",
@@ -111,7 +111,7 @@ export default function RIAClassifier() {
     if (a.art50OrLLM === "yes") {
       return {
         level: "RIESGO DE TRANSPARENCIA (Art. 50) / IA GENERATIVA",
-        color: "#32C6C0",
+        color: "#F59E0B",
         deadline: "Agosto / Diciembre 2026",
         conformity: "Obligaciones directas de transparencia (sin marcado CE salvo que pase a Alto Riesgo)",
         fria: "No obligatoria",
@@ -124,7 +124,7 @@ export default function RIAClassifier() {
     }
     return {
       level: "RIESGO MÍNIMO / LIBRE",
-      color: "#2ECC71",
+      color: "#22C55E",
       deadline: "Sin obligaciones obligatorias de alto riesgo",
       conformity: "Códigos de conducta voluntarios y alfabetización en IA (Art. 4)",
       fria: "No requerida",
@@ -190,7 +190,7 @@ export default function RIAClassifier() {
       ],
     },
     {
-      title: "3. Trampa de reclasificación (Art. 25): ¿modificas o rebrandear el sistema?",
+      title: "3. Trampa de reclasificación (Art. 25): ¿modificas o rebrandeas el sistema?",
       help: "Si pones tu nombre/marca, realizas una modificación sustancial o cambias la finalidad prevista de un sistema (incluso GPAI o bajo riesgo) hacia un uso de alto riesgo, te conviertes legalmente en Proveedor con todas sus obligaciones.",
       options: [
         { label: "No, lo uso estrictamente según las instrucciones del proveedor original", onClick: () => { setA({ ...a, reclassified: "no" }); setStep(3); } },
@@ -236,13 +236,13 @@ export default function RIAClassifier() {
   return (
     <div className="space-y-6">
       {/* Progress */}
-      <div className="flex items-center justify-between text-xs font-mono text-[#F2F2F0]/60">
+      <div className="flex items-center justify-between text-xs font-mono text-neutral-500">
         <span>PROGRESO DEL DIAGNÓSTICO</span>
-        <span>{isComplete ? "COMPLETADO" : `PASO ${Math.min(step + 1, 7)} / 7`}</span>
+        <span className="text-crimson-500">{isComplete ? "COMPLETADO" : `PASO ${Math.min(step + 1, 7)} / 7`}</span>
       </div>
-      <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+      <div className="h-1.5 w-full bg-neutral-900 border border-neutral-800 overflow-hidden">
         <div
-          className="h-full bg-gradient-to-r from-[#F25C1F] to-[#32C6C0] transition-all duration-300"
+          className="h-full bg-gradient-to-r from-crimson-600 to-crimson-500 transition-all duration-300"
           style={{ width: `${isComplete ? 100 : Math.round(((step + 1) / 7) * 100)}%` }}
         />
       </div>
@@ -250,8 +250,10 @@ export default function RIAClassifier() {
       {!isComplete ? (
         <div className="card-cyber p-6 sm:p-8 space-y-6">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#F2F2F0]">{questions[step].title}</h2>
-            <p className="text-sm text-[#F2F2F0]/75 mt-2 leading-relaxed">{questions[step].help}</p>
+            <h2 className="font-display font-bold text-lg sm:text-xl text-white uppercase tracking-tight">
+              {questions[step].title}
+            </h2>
+            <p className="text-sm text-neutral-400 mt-2 leading-relaxed">{questions[step].help}</p>
           </div>
           <div className="space-y-3">
             {questions[step].options.map((opt) => (
@@ -259,10 +261,10 @@ export default function RIAClassifier() {
                 key={opt.label}
                 type="button"
                 onClick={opt.onClick}
-                className="w-full text-left rounded-xl border border-white/15 bg-[#0F0F0F] px-5 py-4 text-sm font-medium text-[#F2F2F0] hover:border-[#F25C1F] hover:bg-[#F25C1F]/10 transition-all flex items-center justify-between gap-4"
+                className="w-full text-left border border-neutral-800 bg-void-900 px-5 py-4 text-sm font-medium text-neutral-200 hover:border-crimson-600 hover:bg-crimson-600/10 hover:text-white transition-all flex items-center justify-between gap-4"
               >
                 <span>{opt.label}</span>
-                <ArrowRight className="w-4 h-4 text-[#F25C1F] shrink-0" />
+                <ArrowRight className="w-4 h-4 text-crimson-500 shrink-0" />
               </button>
             ))}
           </div>
@@ -270,7 +272,7 @@ export default function RIAClassifier() {
             <button
               type="button"
               onClick={reset}
-              className="inline-flex items-center gap-1.5 text-xs text-[#F2F2F0]/60 hover:text-[#F2F2F0]"
+              className="inline-flex items-center gap-1.5 text-xs font-mono uppercase text-neutral-500 hover:text-white"
             >
               <RotateCcw className="w-3.5 h-3.5" /> Reiniciar diagnóstico
             </button>
@@ -279,91 +281,92 @@ export default function RIAClassifier() {
       ) : (
         <div className="space-y-6">
           <div
-            className="rounded-2xl border p-6 sm:p-8 bg-[#141414]"
-            style={{ borderColor: `${summary.color}66` }}
+            className="border p-6 sm:p-8 bg-void-800"
+            style={{ borderColor: `${summary.color}88` }}
           >
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <span
-                className="inline-flex items-center gap-2 font-brand text-xs px-3 py-1.5 rounded-lg"
-                style={{ background: `${summary.color}22`, color: summary.color }}
+                className="inline-flex items-center gap-2 font-display font-bold text-xs px-3 py-1.5 uppercase"
+                style={{ background: `${summary.color}22`, color: summary.color, border: `1px solid ${summary.color}55` }}
               >
-                {summary.color === "#2ECC71" ? <CheckCircle2 className="w-4 h-4" /> : <ShieldAlert className="w-4 h-4" />}
+                {summary.color === "#22C55E" ? <CheckCircle2 className="w-4 h-4" /> : <ShieldAlert className="w-4 h-4" />}
                 RESULTADO DEL DIAGNÓSTICO
               </span>
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={exportMarkdown}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#32C6C0]/50 bg-[#32C6C0]/10 px-3.5 py-2 text-xs font-semibold text-[#32C6C0] hover:bg-[#32C6C0] hover:text-[#0F0F0F]"
+                  className="inline-flex items-center gap-1.5 border border-crimson-600/60 bg-crimson-600/10 px-3.5 py-2 text-xs font-mono uppercase text-crimson-500 hover:bg-crimson-600 hover:text-white transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" /> Exportar .MD
                 </button>
                 <button
                   type="button"
                   onClick={reset}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3.5 py-2 text-xs font-semibold text-[#F2F2F0]/80 hover:border-[#F25C1F]"
+                  className="inline-flex items-center gap-1.5 border border-neutral-800 px-3.5 py-2 text-xs font-mono uppercase text-neutral-400 hover:border-crimson-600 hover:text-white transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" /> Repetir
                 </button>
               </div>
             </div>
 
-            <h2 className="font-brand text-xl sm:text-2xl text-[#F2F2F0] mb-6">{summary.level}</h2>
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-white uppercase tracking-tight mb-6">
+              {summary.level}
+            </h2>
 
             {a.reclassified === "yes" && (
-              <div className="mb-6 rounded-xl border border-[#EF4444]/50 bg-[#EF4444]/10 p-4 flex items-start gap-3">
-                <AlertTriangle className="w-5 h-5 text-[#EF4444] shrink-0 mt-0.5" />
-                <div className="text-xs text-[#F2F2F0]/90 leading-relaxed">
-                  <strong className="text-[#EF4444]">ALERTA DE RECLASIFICACIÓN (Art. 25):</strong> Aunque empezaste
+              <div className="mb-6 border border-crimson-500/60 bg-crimson-600/15 p-4 flex items-start gap-3">
+                <AlertTriangle className="w-5 h-5 text-crimson-500 shrink-0 mt-0.5" />
+                <div className="text-xs text-neutral-200 leading-relaxed">
+                  <strong className="text-crimson-400 font-mono uppercase">ALERTA DE RECLASIFICACIÓN (Art. 25):</strong> Aunque empezaste
                   como desplegador/distribuidor, al poner tu marca, hacer una modificación sustancial o cambiar la
-                  finalidad prevista pasas a asumir <strong>todas las obligaciones legales de Proveedor (Art. 16)</strong>.
+                  finalidad prevista pasas a asumir <strong className="text-white">todas las obligaciones legales de Proveedor (Art. 16)</strong>.
                 </div>
               </div>
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-              <div className="rounded-xl bg-[#0F0F0F] border border-white/10 p-4">
-                <div className="text-[11px] font-mono text-[#F25C1F] uppercase mb-1">Rol legal efectivo</div>
-                <div className="text-sm font-semibold text-[#F2F2F0]">{effectiveRole}</div>
+              <div className="bg-void-900 border border-neutral-800 p-4">
+                <div className="text-[11px] font-mono text-crimson-500 uppercase mb-1">Rol legal efectivo</div>
+                <div className="text-sm font-semibold text-white">{effectiveRole}</div>
               </div>
-              <div className="rounded-xl bg-[#0F0F0F] border border-white/10 p-4">
-                <div className="text-[11px] font-mono text-[#F25C1F] uppercase mb-1">Plazo de aplicación</div>
-                <div className="text-sm font-semibold text-[#F2F2F0]">{summary.deadline}</div>
+              <div className="bg-void-900 border border-neutral-800 p-4">
+                <div className="text-[11px] font-mono text-crimson-500 uppercase mb-1">Plazo de aplicación</div>
+                <div className="text-sm font-semibold text-white">{summary.deadline}</div>
               </div>
-              <div className="rounded-xl bg-[#0F0F0F] border border-white/10 p-4">
-                <div className="text-[11px] font-mono text-[#32C6C0] uppercase mb-1">Evaluación de conformidad</div>
-                <div className="text-sm text-[#F2F2F0]/90">{summary.conformity}</div>
+              <div className="bg-void-900 border border-neutral-800 p-4">
+                <div className="text-[11px] font-mono text-neutral-400 uppercase mb-1">Evaluación de conformidad</div>
+                <div className="text-sm text-neutral-200">{summary.conformity}</div>
               </div>
-              <div className="rounded-xl bg-[#0F0F0F] border border-white/10 p-4">
-                <div className="text-[11px] font-mono text-[#32C6C0] uppercase mb-1">EIDF / FRIA (Art. 27)</div>
-                <div className="text-sm text-[#F2F2F0]/90">{summary.fria}</div>
+              <div className="bg-void-900 border border-neutral-800 p-4">
+                <div className="text-[11px] font-mono text-neutral-400 uppercase mb-1">EIDF / FRIA (Art. 27)</div>
+                <div className="text-sm text-neutral-200">{summary.fria}</div>
               </div>
             </div>
 
             <div>
-              <h3 className="font-brand text-xs uppercase text-[#F25C1F] mb-3">Hoja de ruta inmediata</h3>
-              <ul className="space-y-2 text-sm text-[#F2F2F0]/85 list-disc pl-5">
+              <h3 className="font-display font-bold text-xs uppercase tracking-wider text-crimson-500 mb-3">
+                Hoja de ruta inmediata
+              </h3>
+              <ul className="space-y-2 text-sm text-neutral-300 list-disc pl-5">
                 {summary.actions.map((act) => (
                   <li key={act}>{act}</li>
                 ))}
                 {a.art50OrLLM === "yes" && a.highRiskType !== "none" && (
                   <li>
-                    <strong>Doble capa (LLM / Art. 50):</strong> Además de Alto Riesgo, debes cubrir transparencia
+                    <strong className="text-white">Doble capa (LLM / Art. 50):</strong> Además de Alto Riesgo, debes cubrir transparencia
                     sintética y controles de seguridad específicos (prompt injection, RAG, cambios de API de terceros).
                   </li>
                 )}
               </ul>
             </div>
 
-            <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-3">
-              <a href="/herramientas/checklists" class="glitch-btn px-5 py-2.5 text-xs uppercase">
+            <div className="mt-6 pt-5 border-t border-neutral-800 flex flex-wrap gap-4 pl-2">
+              <a href="/herramientas/checklists" className="glitch-btn px-5 py-2.5 text-xs">
                 <span className="glitch-label">Evaluar los 12 Checklists</span>
               </a>
-              <a
-                href="/puntos-ciegos"
-                className="rounded-lg border border-white/20 px-4 py-2.5 text-xs font-semibold hover:border-[#F25C1F]"
-              >
-                Revisar Puntos Ciegos
+              <a href="/puntos-ciegos" className="glitch-btn-outline px-5 py-2.5 text-xs">
+                <span className="glitch-label">Revisar Puntos Ciegos</span>
               </a>
             </div>
           </div>

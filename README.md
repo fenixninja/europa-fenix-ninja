@@ -31,6 +31,7 @@ python3 kernel/engine.py verify-all
 ```
 
 ## Documentación
+- [docs/SISTEMA_VISUAL.md](./docs/SISTEMA_VISUAL.md) *(especificación oficial de colores, fuentes y estilo `unicornstamers.com`)*
 - [docs/ARQUITECTURA.md](./docs/ARQUITECTURA.md)
 - [docs/DESPLIEGUE_GITHUB_PAGES.md](./docs/DESPLIEGUE_GITHUB_PAGES.md)
 - [docs/KERNEL_Y_TRAZABILIDAD.md](./docs/KERNEL_Y_TRAZABILIDAD.md)

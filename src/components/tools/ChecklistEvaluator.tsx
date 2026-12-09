@@ -11,12 +11,12 @@ interface RowState {
 const STORAGE_KEY = "europa_fenix_checklists_v1";
 
 const PLAN_COLORS: Record<string, string> = {
-  "00": "#6B7280",
+  "00": "#737373",
   "01": "#EF4444",
-  "02": "#F25C1F",
-  "03": "#2ECC71",
-  "04": "#32C6C0",
-  "05": "#9CA3AF",
+  "02": "#F59E0B",
+  "03": "#22C55E",
+  "04": "#E5E5E5",
+  "05": "#A3A3A3",
 };
 
 export default function ChecklistEvaluator() {
@@ -184,21 +184,21 @@ export default function ChecklistEvaluator() {
                 setSearch("");
                 setPlanFilter("all");
               }}
-              className={`text-left rounded-xl border p-3 transition-all ${
+              className={`text-left border p-3 transition-all ${
                 active
-                  ? "border-[#F25C1F] bg-[#F25C1F]/15 shadow-lg shadow-[#F25C1F]/10"
-                  : "border-white/10 bg-[#141414] hover:border-white/30"
+                  ? "border-crimson-600 bg-crimson-600/15 shadow-[0_0_15px_rgba(220,38,38,0.2)]"
+                  : "border-neutral-800 bg-void-800 hover:border-neutral-600"
               }`}
             >
               <div className="flex items-center justify-between text-[10px] font-mono">
-                <span className={active ? "text-[#F25C1F]" : "text-[#32C6C0]"}>
-                  {String(c.order).padStart(2, "0")} · {c.article}
+                <span className={active ? "text-crimson-500" : "text-neutral-400"}>
+                  {String(c.order).padStart(2, "0")} // {c.article}
                 </span>
-                <span className="text-[#F2F2F0]/60">
+                <span className="text-neutral-500">
                   {doneCount}/{c.rows_count}
                 </span>
               </div>
-              <div className="text-xs font-bold text-[#F2F2F0] mt-1 truncate">{c.title}</div>
+              <div className="text-xs font-bold text-white mt-1 truncate">{c.title}</div>
             </button>
           );
         })}
@@ -208,16 +208,18 @@ export default function ChecklistEvaluator() {
       <div className="card-cyber p-5 sm:p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <div className="text-xs font-mono text-[#32C6C0]">
-              {current.article} · Guía {current.guide_num} · {current.rows_count} cruces Apartado × MG
+            <div className="text-xs font-mono text-crimson-500 uppercase">
+              {current.article} // Guía {current.guide_num} // {current.rows_count} cruces Apartado × MG
             </div>
-            <h2 className="font-brand text-lg sm:text-xl text-[#F2F2F0] mt-1">{current.title}</h2>
+            <h2 className="font-display font-bold text-lg sm:text-xl text-white uppercase tracking-tight mt-1">
+              {current.title}
+            </h2>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={exportMarkdown}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#32C6C0]/50 bg-[#32C6C0]/10 px-3.5 py-2 text-xs font-semibold text-[#32C6C0] hover:bg-[#32C6C0] hover:text-[#0F0F0F]"
+              className="inline-flex items-center gap-1.5 border border-crimson-600/60 bg-crimson-600/10 px-3.5 py-2 text-xs font-mono uppercase text-crimson-500 hover:bg-crimson-600 hover:text-white transition-colors"
             >
               <Download className="w-3.5 h-3.5" /> Exportar Informe (.md)
             </button>
@@ -225,7 +227,7 @@ export default function ChecklistEvaluator() {
             <button
               type="button"
               onClick={resetCurrent}
-              className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-3 py-2 text-xs text-[#F2F2F0]/70 hover:border-[#EF4444] hover:text-[#EF4444]"
+              className="inline-flex items-center gap-1 border border-neutral-800 px-3 py-2 text-xs font-mono uppercase text-neutral-400 hover:border-crimson-500 hover:text-crimson-500 transition-colors"
               title="Limpiar respuestas de este checklist"
             >
               <RotateCcw className="w-3.5 h-3.5" /> Limpiar
@@ -235,48 +237,48 @@ export default function ChecklistEvaluator() {
 
         {/* Metrics & Adaptation Plan Bar */}
         <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 text-center">
-          <div className="rounded-xl bg-[#0F0F0F] border border-white/10 p-3">
-            <div className="font-brand text-lg text-[#F2F2F0]">{stats.pct}%</div>
-            <div className="text-[11px] text-[#F2F2F0]/60">Evaluado</div>
+          <div className="bg-void-900 border border-neutral-800 p-3">
+            <div className="font-display font-bold text-lg text-white">{stats.pct}%</div>
+            <div className="text-[11px] font-mono text-neutral-500">Evaluado</div>
           </div>
-          <div className="rounded-xl bg-[#0F0F0F] border border-white/10 p-3">
-            <div className="font-brand text-lg text-[#32C6C0]">{stats.avgScore}%</div>
-            <div className="text-[11px] text-[#F2F2F0]/60">Madurez media</div>
+          <div className="bg-void-900 border border-neutral-800 p-3">
+            <div className="font-display font-bold text-lg text-crimson-500">{stats.avgScore}%</div>
+            <div className="text-[11px] font-mono text-neutral-500">Madurez media</div>
           </div>
-          <div className="rounded-xl bg-[#0F0F0F] border border-[#EF4444]/30 p-3">
-            <div className="font-brand text-lg text-[#EF4444]">{stats.buckets["01"]}</div>
-            <div className="text-[11px] text-[#F2F2F0]/60">Doc. + Impl.</div>
+          <div className="bg-void-900 border border-crimson-600/40 p-3">
+            <div className="font-display font-bold text-lg text-crimson-500">{stats.buckets["01"]}</div>
+            <div className="text-[11px] font-mono text-neutral-500">Doc. + Impl.</div>
           </div>
-          <div className="rounded-xl bg-[#0F0F0F] border border-[#F25C1F]/30 p-3">
-            <div className="font-brand text-lg text-[#F25C1F]">{stats.buckets["02"]}</div>
-            <div className="text-[11px] text-[#F2F2F0]/60">Implementar</div>
+          <div className="bg-void-900 border border-amber-500/40 p-3">
+            <div className="font-display font-bold text-lg text-amber-500">{stats.buckets["02"]}</div>
+            <div className="text-[11px] font-mono text-neutral-500">Implementar</div>
           </div>
-          <div className="rounded-xl bg-[#0F0F0F] border border-[#32C6C0]/30 p-3">
-            <div className="font-brand text-lg text-[#32C6C0]">{stats.buckets["04"]}</div>
-            <div className="text-[11px] text-[#F2F2F0]/60">Documentar</div>
+          <div className="bg-void-900 border border-neutral-700 p-3">
+            <div className="font-display font-bold text-lg text-white">{stats.buckets["04"]}</div>
+            <div className="text-[11px] font-mono text-neutral-500">Documentar</div>
           </div>
-          <div className="rounded-xl bg-[#0F0F0F] border border-[#2ECC71]/30 p-3">
-            <div className="font-brand text-lg text-[#2ECC71]">{stats.buckets["03"]}</div>
-            <div className="text-[11px] text-[#F2F2F0]/60">Completas</div>
+          <div className="bg-void-900 border border-green-500/40 p-3">
+            <div className="font-display font-bold text-lg text-green-500">{stats.buckets["03"]}</div>
+            <div className="text-[11px] font-mono text-neutral-500">Completas</div>
           </div>
         </div>
 
         {/* Filters */}
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#F2F2F0]/45 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Filtrar por apartado, código MG o texto..."
-              className="w-full rounded-lg border border-white/15 bg-[#0F0F0F] pl-9 pr-3 py-2 text-xs text-[#F2F2F0] focus:border-[#F25C1F] focus:outline-none"
+              className="w-full border border-neutral-800 bg-void-900 pl-9 pr-3 py-2 text-xs text-white focus:border-crimson-600 focus:outline-none"
             />
           </div>
           <select
             value={planFilter}
             onChange={(e) => setPlanFilter(e.target.value)}
-            className="rounded-lg border border-white/15 bg-[#0F0F0F] px-3 py-2 text-xs text-[#F2F2F0] focus:border-[#F25C1F] focus:outline-none"
+            className="border border-neutral-800 bg-void-900 px-3 py-2 text-xs text-white focus:border-crimson-600 focus:outline-none"
           >
             <option value="all">Todos los planes ({current.rows_count})</option>
             <option value="00">00. Pendiente diagnóstico ({stats.buckets["00"]})</option>
@@ -299,21 +301,21 @@ export default function ChecklistEvaluator() {
           const isOpen = openRow === row.row_id;
 
           return (
-            <div key={row.row_id} className="rounded-xl border border-white/10 bg-[#141414] p-4 space-y-3">
+            <div key={row.row_id} className="border border-neutral-800 hover:border-neutral-700 bg-void-800 p-4 space-y-3 transition-colors">
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                 <div className="space-y-1 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F25C1F]/15 text-[#F25C1F] font-bold">
+                    <span className="text-[11px] font-mono px-2 py-0.5 bg-crimson-600/15 border border-crimson-600/40 text-crimson-500 font-bold">
                       {row.mg_id}
                     </span>
-                    <span className="text-[11px] font-mono text-[#32C6C0]">
+                    <span className="text-[11px] font-mono text-white">
                       Apartado {row.apartado}
                     </span>
                     {row.apartado_desc && (
-                      <span className="text-xs text-[#F2F2F0]/55">— {row.apartado_desc}</span>
+                      <span className="text-xs text-neutral-500">— {row.apartado_desc}</span>
                     )}
                   </div>
-                  <p className="text-sm font-medium text-[#F2F2F0]">{row.mg_desc}</p>
+                  <p className="text-sm font-medium text-neutral-200">{row.mg_desc}</p>
                 </div>
 
                 {/* Controls */}
@@ -322,7 +324,7 @@ export default function ChecklistEvaluator() {
                     aria-label={`Dificultad ${row.mg_id}`}
                     value={st.difficulty}
                     onChange={(e) => updateRow(row.row_id, { difficulty: e.target.value })}
-                    className="rounded-lg border border-white/15 bg-[#0F0F0F] px-2.5 py-2 text-xs text-[#F2F2F0] focus:border-[#F25C1F] focus:outline-none"
+                    className="border border-neutral-800 bg-void-900 px-2.5 py-2 text-xs text-white focus:border-crimson-600 focus:outline-none"
                   >
                     <option value="">Dificultad...</option>
                     {difficultyLevels.map((d) => (
@@ -336,7 +338,7 @@ export default function ChecklistEvaluator() {
                     aria-label={`Madurez ${row.mg_id}`}
                     value={st.maturity}
                     onChange={(e) => updateRow(row.row_id, { maturity: e.target.value })}
-                    className="rounded-lg border border-white/15 bg-[#0F0F0F] px-2.5 py-2 text-xs text-[#F2F2F0] max-w-[230px] focus:border-[#32C6C0] focus:outline-none"
+                    className="border border-neutral-800 bg-void-900 px-2.5 py-2 text-xs text-white max-w-[230px] focus:border-crimson-600 focus:outline-none"
                   >
                     <option value="">Nivel madurez (L1–L9)...</option>
                     {maturityLevels.map((m) => (
@@ -348,11 +350,11 @@ export default function ChecklistEvaluator() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/5">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-neutral-900">
                 <span
-                  className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md"
+                  className="text-[11px] font-mono font-semibold px-2.5 py-1"
                   style={{
-                    background: `${PLAN_COLORS[planCode]}22`,
+                    background: `${PLAN_COLORS[planCode]}1a`,
                     color: PLAN_COLORS[planCode],
                     border: `1px solid ${PLAN_COLORS[planCode]}55`,
                   }}
@@ -364,7 +366,7 @@ export default function ChecklistEvaluator() {
                   <button
                     type="button"
                     onClick={() => setOpenRow(isOpen ? null : row.row_id)}
-                    className="inline-flex items-center gap-1 text-xs text-[#32C6C0] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-mono uppercase text-crimson-500 hover:text-white transition-colors"
                   >
                     <HelpCircle className="w-3.5 h-3.5" />
                     Cuestiones orientativas ({row.questions.length})
@@ -374,8 +376,8 @@ export default function ChecklistEvaluator() {
               </div>
 
               {isOpen && row.questions.length > 0 && (
-                <div className="rounded-lg bg-[#0F0F0F] border border-[#32C6C0]/25 p-3.5 text-xs text-[#F2F2F0]/80 space-y-1.5">
-                  <div className="font-mono text-[10px] uppercase text-[#32C6C0]">
+                <div className="bg-void-900 border border-crimson-600/30 p-3.5 text-xs text-neutral-300 space-y-1.5">
+                  <div className="font-mono text-[10px] uppercase text-crimson-500">
                     Cuestiones orientativas oficiales ({row.mg_id})
                   </div>
                   <ul className="list-disc pl-4 space-y-1">

@@ -1,18 +1,18 @@
 {
   "id": "K_apariencia",
   "priority": 3,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "I": [
-    "Replicar la paleta de unicorns_tamers-privado (#0F0F0F, #F25C1F, #C0392B, #32C6C0, #F2F2F0) y fuentes Ethnocentric + Cinderblock.",
-    "Usar tipografía sans-serif limpia en texto largo de guías para mantener legibilidad AAA.",
-    "Incluir efectos glitch en CTA principal, glow naranja en tarjetas y estética cyber-industrial coherente con fenix.ninja."
+    "Replicar la identidad visual REAL de https://unicornstamers.com/ (index.html): negro profundo void (#050505, #0A0A0A, #121212), rojo carmesí (#DC2626, #EF4444, #B91C1C, #7F1D1D), blanco puro en titulares y neutral-400 en cuerpo.",
+    "Usar fuentes Orbitron (font-display), Rajdhani (font-body) y font-mono para etiquetas técnicas; eliminar definitivamente las fuentes y colores legacy (Ethnocentric, Cinderblock, #F25C1F, #32C6C0).",
+    "Aplicar estética cyber-industrial afilada: fondo bg-cyber-grid 40px + viñeta, esquinas rectas, tarjetas y CTA inclinados (-skew-x-12 / -skew-x-6) con contenido contra-inclinado, manteniendo sin inclinación el texto largo de las 16 guías y tablas."
   ],
   "R": [
-    { "id": "R-UI-01", "description": "tokens.css con paleta exacta y @font-face Ethnocentric y Cinderblock" },
-    { "id": "R-UI-02", "description": "Fuentes locales y logos fenix presentes en public/fonts y public/images" },
+    { "id": "R-UI-01", "description": "tokens.css + global.css con paleta crimson/void, fuentes Orbitron/Rajdhani, bg-cyber-grid y CERO residuos legacy (#F25C1F, #32C6C0, Ethnocentric, Cinderblock)" },
+    { "id": "R-UI-02", "description": "Google Fonts Orbitron/Rajdhani cargadas en BaseLayout, logos fenix activos en public/images y carpeta legacy public/fonts eliminada" },
     { "id": "R-UI-03", "description": "Páginas core (Home, Guías duales, Puntos Ciegos, Casos, Descargas, Sobre Mí)" },
     { "id": "R-UI-04", "description": "Suite interactiva completa (Clasificador, 12 Checklists, Matriz Art. 9, Plazos)" }
   ],
-  "P": ["src/styles/tokens.css", "src/layouts/BaseLayout.astro", "public/fonts/", "public/images/"],
-  "E": ["unicorns_tamers-privado/colors.md", "unicorns_tamers-privado/styles.css"]
+  "P": ["src/styles/tokens.css", "src/styles/global.css", "src/layouts/BaseLayout.astro", "public/images/", "docs/SISTEMA_VISUAL.md"],
+  "E": ["https://unicornstamers.com/ (index.html tailwind.config)", "docs/SISTEMA_VISUAL.md"]
 }

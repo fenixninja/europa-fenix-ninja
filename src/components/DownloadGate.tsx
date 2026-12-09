@@ -48,48 +48,48 @@ export default function DownloadGate({ assetId, label, compact = false, classNam
         href={res.allowed ? res.url : "#"}
         download={res.allowed ? asset.filename : undefined}
         onClick={handleClick}
-        className={`inline-flex items-center gap-2 rounded-lg border transition-all ${
+        className={`inline-flex items-center gap-2 border transition-all font-mono uppercase tracking-wider ${
           compact
-            ? "px-3 py-1.5 text-xs font-semibold border-[#F25C1F]/40 bg-[#F25C1F]/10 text-[#F2F2F0] hover:bg-[#F25C1F] hover:text-white"
-            : "px-4 py-2.5 text-sm font-semibold border-[#F25C1F]/40 bg-[#1A1A1A] text-[#F2F2F0] hover:border-[#F25C1F] hover:bg-[#F25C1F]/15"
+            ? "px-3 py-1.5 text-[11px] font-semibold border-crimson-600/50 bg-crimson-600/10 text-white hover:bg-crimson-600 hover:text-white"
+            : "px-4 py-2.5 text-xs font-semibold border-neutral-800 bg-void-900 text-white hover:border-crimson-600 hover:bg-crimson-600/15"
         } ${className}`}
         title={`${asset.title} (${sizeLabel} · ${asset.license})`}
       >
         {isPdf ? (
-          <FileText className="w-4 h-4 text-[#F25C1F] shrink-0" />
+          <FileText className="w-4 h-4 text-crimson-500 shrink-0" />
         ) : (
-          <FileSpreadsheet className="w-4 h-4 text-[#32C6C0] shrink-0" />
+          <FileSpreadsheet className="w-4 h-4 text-white shrink-0" />
         )}
         <span className="truncate">{label || `Descargar ${extLabel}`}</span>
-        <span className="text-[11px] opacity-65 shrink-0">({sizeLabel})</span>
+        <span className="text-[11px] text-neutral-400 shrink-0">({sizeLabel})</span>
         {DOWNLOAD_GATE_MODE === "auth" ? (
-          <Lock className="w-3.5 h-3.5 text-[#F25C1F] shrink-0" />
+          <Lock className="w-3.5 h-3.5 text-crimson-500 shrink-0" />
         ) : (
-          <Download className="w-3.5 h-3.5 opacity-80 shrink-0" />
+          <Download className="w-3.5 h-3.5 text-crimson-500 shrink-0" />
         )}
       </a>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#F25C1F]/40 bg-[#141414] p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+          <div className="w-full max-w-md border border-crimson-600/60 bg-void-800 p-6 shadow-[0_0_30px_rgba(220,38,38,0.25)]">
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#F25C1F]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest text-crimson-500">
                   <ShieldCheck className="w-4 h-4" /> Acceso con registro
                 </span>
-                <h3 className="text-lg font-bold text-[#F2F2F0] mt-1">{asset.title}</h3>
+                <h3 className="font-display font-bold text-base uppercase text-white mt-1">{asset.title}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="text-[#F2F2F0]/60 hover:text-white"
+                className="text-neutral-400 hover:text-white"
                 aria-label="Cerrar"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-sm text-[#F2F2F0]/75 mb-4">
-              Introduce tu correo profesional para desbloquear la descarga directa ({extLabel} · {sizeLabel}).
+            <p className="text-sm text-neutral-400 mb-4">
+              Introduce tu correo profesional para desbloquear la descarga directa ({extLabel} // {sizeLabel}).
             </p>
             <form onSubmit={handleAuthSubmit} className="space-y-3">
               <input
@@ -98,13 +98,13 @@ export default function DownloadGate({ assetId, label, compact = false, classNam
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="tu@empresa.com"
-                className="w-full rounded-lg border border-white/15 bg-[#0F0F0F] px-3.5 py-2.5 text-sm text-[#F2F2F0] focus:border-[#F25C1F] focus:outline-none"
+                className="w-full border border-neutral-800 bg-void-900 px-3.5 py-2.5 text-sm text-white focus:border-crimson-600 focus:outline-none"
               />
-              <button type="submit" className="glitch-btn w-full py-2.5 text-sm">
+              <button type="submit" className="glitch-btn w-full py-2.5 text-xs">
                 <span className="glitch-label">Solicitar enlace de descarga</span>
               </button>
               {statusMsg && (
-                <p className="text-xs text-[#32C6C0] bg-[#32C6C0]/10 border border-[#32C6C0]/30 rounded-lg p-2.5">
+                <p className="text-xs font-mono text-crimson-400 bg-crimson-600/10 border border-crimson-600/40 p-2.5">
                   {statusMsg}
                 </p>
               )}

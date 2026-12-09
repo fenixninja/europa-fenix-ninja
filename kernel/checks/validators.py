@@ -88,28 +88,50 @@ def check_r_dat_04() -> tuple[bool, str]:
 # -------------------- K_apariencia --------------------
 
 def check_r_ui_01() -> tuple[bool, str]:
-    p = ROOT / "src/styles/tokens.css"
-    if not p.exists():
-        return _fail(f"Missing {p}")
-    text = p.read_text(encoding="utf-8").lower()
-    required = ["#0f0f0f", "#f25c1f", "#c0392b", "#32c6c0", "#f2f2f0", "ethnocentric", "cinderblock"]
-    missing = [tok for tok in required if tok not in text]
+    tokens_p = ROOT / "src/styles/tokens.css"
+    global_p = ROOT / "src/styles/global.css"
+    for p in (tokens_p, global_p):
+        if not p.exists():
+            return _fail(f"Missing {p}")
+    combined = (tokens_p.read_text(encoding="utf-8") + "\n" + global_p.read_text(encoding="utf-8")).lower()
+    required = ["#050505", "#0a0a0a", "#121212", "#dc2626", "#ef4444", "#7f1d1d", "orbitron", "rajdhani", "cyber-grid"]
+    missing = [tok for tok in required if tok not in combined]
     if missing:
-        return _fail(f"tokens.css missing required tokens/fonts: {missing}")
-    return _ok("Design tokens and @font-face declarations verified")
+        return _fail(f"tokens.css/global.css missing required unicornstamers.com tokens: {missing}")
+
+    forbidden = ["#f25c1f", "#32c6c0", "ethnocentric", "cinderblock", "card-turquoise", "font-brand"]
+    src_dir = ROOT / "src"
+    leaks: list[str] = []
+    for path in src_dir.rglob("*"):
+        if path.is_file() and path.suffix in {".css", ".astro", ".ts", ".tsx"}:
+            txt = path.read_text(encoding="utf-8", errors="ignore").lower()
+            for bad in forbidden:
+                if bad in txt:
+                    leaks.append(f"{path.relative_to(ROOT)}:{bad}")
+    if leaks:
+        return _fail(f"Legacy visual tokens still present in src/: {leaks[:10]}")
+    return _ok("unicornstamers.com design tokens verified with zero legacy visual leaks")
 
 
 def check_r_ui_02() -> tuple[bool, str]:
+    legacy_fonts_dir = ROOT / "public/fonts"
+    if legacy_fonts_dir.exists():
+        return _fail("Legacy public/fonts directory must be removed (Ethnocentric/Cinderblock deprecated)")
+    layout = ROOT / "src/layouts/BaseLayout.astro"
+    if not layout.exists():
+        return _fail("Missing src/layouts/BaseLayout.astro")
+    layout_txt = layout.read_text(encoding="utf-8")
+    if "Orbitron" not in layout_txt or "Rajdhani" not in layout_txt:
+        return _fail("BaseLayout.astro must load Orbitron and Rajdhani from Google Fonts")
     needed = [
-        ROOT / "public/fonts/Ethnocentric-Rg.otf",
-        ROOT / "public/fonts/Cinderblock-Regular.woff",
-        ROOT / "public/images/fenix_poligon.png",
+        ROOT / "public/images/fenix_poligon_color.png",
+        ROOT / "public/images/logo_fenix_llmas-bg.png",
         ROOT / "public/favicon.png",
     ]
     missing = [str(f.relative_to(ROOT)) for f in needed if not f.exists()]
     if missing:
-        return _fail(f"Missing font/brand assets: {missing}")
-    return _ok("Local fonts and Fenix brand assets verified")
+        return _fail(f"Missing brand assets: {missing}")
+    return _ok("Orbitron/Rajdhani Google Fonts, Fenix brand assets verified, and legacy fonts removed")
 
 
 def check_r_ui_03() -> tuple[bool, str]:

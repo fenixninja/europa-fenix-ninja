@@ -54,25 +54,25 @@ export default function DeadlinesCalculator() {
       {/* Incidentes Graves Art. 73 */}
       <div className="card-cyber p-6 space-y-5">
         <div className="flex items-center gap-2.5">
-          <AlertOctagon className="w-5 h-5 text-[#EF4444]" />
-          <h2 className="font-brand text-sm uppercase text-[#F2F2F0]">
+          <AlertOctagon className="w-5 h-5 text-crimson-500" />
+          <h2 className="font-display font-bold text-sm uppercase tracking-wider text-white">
             Notificación de Incidentes Graves (Art. 73)
           </h2>
         </div>
 
         <div className="space-y-4">
           <label className="block text-xs space-y-1.5">
-            <span className="text-[#F2F2F0]/75">Fecha de detección / establecimiento de relación causal</span>
+            <span className="font-mono uppercase text-neutral-400">Fecha de detección / relación causal</span>
             <input
               type="date"
               value={incidentDate}
               onChange={(e) => setIncidentDate(e.target.value)}
-              className="w-full rounded-lg border border-white/15 bg-[#0F0F0F] px-3.5 py-2.5 text-sm text-[#F2F2F0] focus:border-[#F25C1F] focus:outline-none"
+              className="w-full border border-neutral-800 bg-void-900 px-3.5 py-2.5 text-sm text-white focus:border-crimson-600 focus:outline-none"
             />
           </label>
 
           <div className="space-y-2">
-            <span className="text-xs text-[#F2F2F0]/75 block">Tipo de incidente grave</span>
+            <span className="text-xs font-mono uppercase text-neutral-400 block">Tipo de incidente grave</span>
             {(Object.keys(SEVERITY_MAP) as Severity[]).map((key) => {
               const item = SEVERITY_MAP[key];
               const active = severity === key;
@@ -81,80 +81,80 @@ export default function DeadlinesCalculator() {
                   key={key}
                   type="button"
                   onClick={() => setSeverity(key)}
-                  className={`w-full text-left rounded-xl border p-3.5 transition-all ${
+                  className={`w-full text-left border p-3.5 transition-all ${
                     active
-                      ? "border-[#F25C1F] bg-[#F25C1F]/15"
-                      : "border-white/10 bg-[#0F0F0F] hover:border-white/25"
+                      ? "border-crimson-600 bg-crimson-600/15"
+                      : "border-neutral-800 bg-void-900 hover:border-neutral-600"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#F2F2F0]">{item.title}</span>
-                    <span className="font-brand text-xs text-[#F25C1F] shrink-0">{item.days} DÍAS</span>
+                    <span className="text-xs font-bold text-white">{item.title}</span>
+                    <span className="font-display font-bold text-xs text-crimson-500 shrink-0">{item.days} DÍAS</span>
                   </div>
-                  <div className="text-[11px] font-mono text-[#F2F2F0]/55 mt-1">{item.legalRef}</div>
+                  <div className="text-[11px] font-mono text-neutral-500 mt-1">{item.legalRef}</div>
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-4 space-y-2">
-          <div className="flex items-center gap-2 text-xs font-mono text-[#EF4444]">
+        <div className="border border-crimson-600/60 bg-crimson-600/10 p-4 space-y-2">
+          <div className="flex items-center gap-2 text-xs font-mono text-crimson-500">
             <Clock className="w-4 h-4" /> FECHA LÍMITE MÁXIMA ({info.days} DÍAS)
           </div>
-          <div className="text-lg font-bold text-[#F2F2F0] capitalize">{incidentDeadline}</div>
-          <p className="text-xs text-[#F2F2F0]/80 leading-relaxed">{info.detail}</p>
+          <div className="font-display font-bold text-lg text-white capitalize">{incidentDeadline}</div>
+          <p className="text-xs text-neutral-300 leading-relaxed">{info.detail}</p>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-[#0F0F0F] p-4 text-xs text-[#F2F2F0]/75 space-y-1.5">
-          <div className="flex items-center gap-1.5 font-bold text-[#F25C1F]">
+        <div className="border border-neutral-800 bg-void-900 p-4 text-xs text-neutral-400 space-y-1.5">
+          <div className="flex items-center gap-1.5 font-mono font-bold uppercase text-crimson-500">
             <ShieldAlert className="w-4 h-4" /> Obligaciones paralelas críticas (Guía 14):
           </div>
           <p>
-            1. <strong>Bloqueo de alteración:</strong> no alteres el sistema de IA de forma que dificulte la
+            1. <strong className="text-white">Bloqueo de alteración:</strong> no alteres el sistema de IA de forma que dificulte la
             investigación sin informar previamente a la autoridad de vigilancia de mercado (AESIA).
           </p>
           <p>
-            2. <strong>Ventanilla única ENISA / NIS2 (art. 23a):</strong> evita duplicar reportes si también aplica
+            2. <strong className="text-white">Ventanilla única ENISA / NIS2 (art. 23a):</strong> evita duplicar reportes si también aplica
             NIS2, RGPD, DORA, CRA o eIDAS.
           </p>
         </div>
       </div>
 
       {/* Retención de Logs y Documentación Técnica */}
-      <div className="card-turquoise p-6 space-y-5">
+      <div className="card-cyber p-6 space-y-5">
         <div className="flex items-center gap-2.5">
-          <Archive className="w-5 h-5 text-[#32C6C0]" />
-          <h2 className="font-brand text-sm uppercase text-[#F2F2F0]">
+          <Archive className="w-5 h-5 text-white" />
+          <h2 className="font-display font-bold text-sm uppercase tracking-wider text-white">
             Retención Obligatoria (Logs y Anexo IV)
           </h2>
         </div>
 
         <label className="block text-xs space-y-1.5">
-          <span className="text-[#F2F2F0]/75">Fecha de puesta en mercado / generación de registro</span>
+          <span className="font-mono uppercase text-neutral-400">Fecha de puesta en mercado / generación de registro</span>
           <input
             type="date"
             value={launchDate}
             onChange={(e) => setLaunchDate(e.target.value)}
-            className="w-full rounded-lg border border-white/15 bg-[#0F0F0F] px-3.5 py-2.5 text-sm text-[#F2F2F0] focus:border-[#32C6C0] focus:outline-none"
+            className="w-full border border-neutral-800 bg-void-900 px-3.5 py-2.5 text-sm text-white focus:border-crimson-600 focus:outline-none"
           />
         </label>
 
         <div className="space-y-4">
-          <div className="rounded-xl border border-[#32C6C0]/35 bg-[#32C6C0]/10 p-4 space-y-1.5">
-            <div className="text-xs font-mono text-[#32C6C0]">REGISTROS AUTOMÁTICOS / LOGS (Arts. 12, 19 y 26.6)</div>
-            <div className="text-base font-bold text-[#F2F2F0]">Conservar mínimo hasta: {logsUntil}</div>
-            <p className="text-xs text-[#F2F2F0]/75">
-              Retención mínima de <strong>6 meses</strong> (tanto proveedor como desplegador bajo su control). Atención
+          <div className="border border-neutral-700 bg-void-900 p-4 space-y-1.5">
+            <div className="text-xs font-mono text-white">REGISTROS AUTOMÁTICOS / LOGS (Arts. 12, 19 y 26.6)</div>
+            <div className="font-display font-bold text-base text-crimson-500">Conservar mínimo hasta: {logsUntil}</div>
+            <p className="text-xs text-neutral-400">
+              Retención mínima de <strong className="text-white">6 meses</strong> (tanto proveedor como desplegador bajo su control). Atención
               al punto ciego con minimización y derecho de supresión RGPD (Art. 17).
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#F25C1F]/35 bg-[#F25C1F]/10 p-4 space-y-1.5">
-            <div className="text-xs font-mono text-[#F25C1F]">DOCUMENTACIÓN TÉCNICA Y DECLARACIÓN UE (Art. 18)</div>
-            <div className="text-base font-bold text-[#F2F2F0]">Conservar mínimo hasta: {techDocUntil}</div>
-            <p className="text-xs text-[#F2F2F0]/75">
-              Retención obligatoria de <strong>10 años</strong> desde la introducción en el mercado o puesta en
+          <div className="border border-crimson-600/40 bg-crimson-600/10 p-4 space-y-1.5">
+            <div className="text-xs font-mono text-crimson-500">DOCUMENTACIÓN TÉCNICA Y DECLARACIÓN UE (Art. 18)</div>
+            <div className="font-display font-bold text-base text-white">Conservar mínimo hasta: {techDocUntil}</div>
+            <p className="text-xs text-neutral-300">
+              Retención obligatoria de <strong className="text-white">10 años</strong> desde la introducción en el mercado o puesta en
               servicio (incluye Anexo IV, SGC y decisiones de Organismos Notificados). La Guía 15 llega a sugerir
               depósito ante notario de credenciales ante riesgo de quiebra.
             </p>
