@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Crosshair, ShieldAlert, Zap, RotateCcw, X, Download } from "lucide-react";
+import { ArrowRight, Crosshair, ShieldAlert, Zap, RotateCcw, X, Download, ClipboardCheck } from "lucide-react";
 import {
   RADAR_AXES,
   computeLiveRadarScores,
@@ -79,9 +79,6 @@ export default function ComplianceRadar() {
       const { values, hasData } = computeLiveRadarScores();
       setRealValues(values);
       setHasRealProgress(hasData);
-      if (hasData) {
-        setActiveMode("real");
-      }
     };
     sync();
     window.addEventListener("guide-progress-updated", sync);
@@ -366,25 +363,50 @@ export default function ComplianceRadar() {
       ) : activeMode === "real" && !hasRealProgress ? (
         <div className="bg-void-900 border border-crimson-600/50 p-4 space-y-3 text-center">
           <p className="text-xs text-neutral-300 leading-relaxed">
-            <strong className="text-white">Mi Estado</strong> muestra tu madurez real en el EU AI Act. Responde 6 preguntas rápidas y dibuja tu propio Radar en vivo (100% privado en tu navegador).
+            <strong className="text-white">Mi Estado</strong> muestra tu madurez real en el EU AI Act. Empieza rellenando los 12 checklists oficiales o haz el diagnóstico rápido de 60 segundos.
           </p>
-          <button
-            type="button"
-            onClick={startExpress}
-            className="glitch-btn w-full py-2.5 px-4 text-xs cursor-pointer"
-          >
-            <span className="glitch-label">
-              <Zap className="w-3.5 h-3.5" /> Calcular mi Radar en 60 seg
-            </span>
-          </button>
+          <div className="flex flex-col sm:flex-row gap-2.5">
+            <a
+              href="/herramientas/checklists"
+              className="glitch-btn flex-1 py-2.5 px-4 text-xs"
+            >
+              <span className="glitch-label">
+                <ClipboardCheck className="w-3.5 h-3.5" /> Rellenar Checklists
+              </span>
+            </a>
+            <button
+              type="button"
+              onClick={startExpress}
+              className="inline-flex items-center justify-center gap-1.5 border border-crimson-600/60 bg-crimson-600/10 hover:bg-crimson-600 px-3.5 py-2.5 text-xs font-mono uppercase font-bold text-crimson-400 hover:text-white transition-colors cursor-pointer"
+            >
+              <Zap className="w-3.5 h-3.5" /> Test 60s
+            </button>
+          </div>
         </div>
       ) : (
         <div className="bg-void-900 border-l-2 border-crimson-600 px-3.5 py-2.5 space-y-2.5">
           <p className="text-[11px] text-neutral-300 leading-relaxed">
             {activeMode === "real"
-              ? "Tu huella real combinando el test express, los módulos que dominas y los 12 checklists. Sigue completando módulos para subir cada pilar."
+              ? "Tu huella real combinando el test express, los módulos dominados y los 12 checklists. Sigue rellenando medidas para subir cada pilar."
               : activePreset?.summary}
           </p>
+          {activeMode === "real" && (
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <a
+                href="/herramientas/checklists"
+                className="inline-flex items-center gap-1.5 border border-crimson-600 bg-crimson-600 hover:bg-white text-void-900 px-3 py-1.5 text-[10px] font-display font-bold uppercase tracking-wider transition-colors"
+              >
+                <ClipboardCheck className="w-3.5 h-3.5" /> Rellenar Checklists
+              </a>
+              <button
+                type="button"
+                onClick={startExpress}
+                className="inline-flex items-center gap-1 border border-neutral-800 bg-void-800 hover:border-crimson-600 px-2.5 py-1.5 text-[10px] font-mono uppercase text-neutral-300 hover:text-white transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3 h-3" /> Recalibrar (60s)
+              </button>
+            </div>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-neutral-800/80">
             <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase text-crimson-500">
               <ShieldAlert className="w-3.5 h-3.5" />
@@ -399,15 +421,16 @@ export default function ComplianceRadar() {
               >
                 <Download className="w-3 h-3" /> Informe .MD
               </button>
-              <button
-                type="button"
-                onClick={startExpress}
-                className="inline-flex items-center gap-1 text-[10px] font-mono uppercase text-neutral-400 hover:text-white transition-colors cursor-pointer"
-                title="Calcular o recalibrar mi radar personal en 60 segundos"
-              >
-                {activeMode === "real" ? <RotateCcw className="w-3 h-3" /> : <Zap className="w-3 h-3 text-crimson-500" />}
-                {activeMode === "real" ? "Recalibrar" : "Mi Radar (60s)"}
-              </button>
+              {activeMode !== "real" && (
+                <button
+                  type="button"
+                  onClick={startExpress}
+                  className="inline-flex items-center gap-1 text-[10px] font-mono uppercase text-neutral-400 hover:text-white transition-colors cursor-pointer"
+                  title="Calcular mi radar personal en 60 segundos"
+                >
+                  <Zap className="w-3 h-3 text-crimson-500" /> Mi Radar (60s)
+                </button>
+              )}
               <a
                 href={weakestAxis.axis.href}
                 className="inline-flex items-center gap-1 text-[10px] font-mono uppercase font-bold text-white hover:text-crimson-500 transition-colors shrink-0"
