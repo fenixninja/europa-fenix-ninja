@@ -124,8 +124,8 @@ def check_r_ui_02() -> tuple[bool, str]:
     if "Orbitron" not in layout_txt or "Rajdhani" not in layout_txt:
         return _fail("BaseLayout.astro must load Orbitron and Rajdhani from Google Fonts")
     needed = [
-        ROOT / "public/images/fenix_poligon_color.png",
-        ROOT / "public/images/logo_fenix_llmas-bg.png",
+        ROOT / "public/images/fenix-logo.png",
+        ROOT / "public/images/fenix-og.png",
         ROOT / "public/favicon.png",
     ]
     missing = [str(f.relative_to(ROOT)) for f in needed if not f.exists()]

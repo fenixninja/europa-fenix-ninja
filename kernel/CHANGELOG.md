@@ -1,5 +1,8 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.2.1 — 2026-12-09
+- Nuevo logo geométrico carmesí recortado con precisión (`640×271` transparente en `public/images/fenix-logo.png`, `favicon.png` `256×256` optimizado a 24 KB y tarjeta OpenGraph `1200×630` en `public/images/fenix-og.png`), aplicado en navbar, footer, Home y `/sobre-mi`, eliminando los logos anteriores y actualizando `R-UI-02`.
+
 ## v2.2.0 — 2026-12-09
 - Exportación real a **Excel (`.xlsx`) 100% en el navegador** (`src/lib/excelExport.ts` con carga diferida de `write-excel-file/browser`) integrada en `ToolDeliverableHelper.tsx` y conectada en las 4 herramientas (`ChecklistEvaluator.tsx`, `RiskMatrixSimulator.tsx`, `RIAClassifier.tsx` y `DeadlinesCalculator.tsx`) con libros multi-hoja ya rellenos con las respuestas del usuario.
 
