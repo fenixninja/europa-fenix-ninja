@@ -1,5 +1,11 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.7.0 — 2026-12-09
+- Nuevo componente reutilizable de frontera `src/components/FenixFrontierLinks.tsx` integrado en `/sobre-mi`:
+  - Botón **CV (`fenixbinario.com/aboutme/`)** con haz láser perimetral giratorio (`.fenix-border-beam` vía `@property` + `conic-gradient`), expansión horizontal suave en hover y decodificador binario (`useBinaryScramble`).
+  - Módulo **Split-Channel 2-en-1** (`GH | NINJA | BINARIO`) para `github.com/fenixninja` y `github.com/fenixbinario` con spotlight magnético reactivo al cursor (`.fenix-spotlight`) y scramble binario individual.
+- Documentados los 3 nuevos patrones de frontera en `docs/SISTEMA_VISUAL.md` (Sección 12, puntos 10–12).
+
 ## v2.6.1 — 2026-12-09
 - Anillo orbital SVG táctico giratorio (`28s`) + micro-LED verde de presencia exterior en el avatar de `/sobre-mi` (sin tapar `#FRONTIER AI BUILDER`).
 - Gráfico radial táctico mejorado en `VisitorTelemetryPanel.tsx` (cortes de `4px`, doble anillo punteado, leyenda apilada sin desbordamiento y etiqueta limpia `Escáner Puntos Ciegos`).

@@ -377,3 +377,59 @@
   opacity: 1;
   transform: translate(0, 0);
 }
+
+/* ===== BORDE DE HAZ LÁSER GIRATORIO (.fenix-border-beam) ===== */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes fenix-beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.fenix-border-beam {
+  position: relative;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(220, 38, 38, 0.15) 0deg,
+    rgba(220, 38, 38, 0.15) 295deg,
+    #dc2626 330deg,
+    #ffffff 352deg,
+    rgba(220, 38, 38, 0.15) 360deg
+  );
+  animation: fenix-beam-spin 3.2s linear infinite;
+}
+
+.fenix-border-beam:hover {
+  animation-duration: 1.5s;
+  box-shadow: 0 0 22px rgba(220, 38, 38, 0.35);
+}
+
+/* ===== SPOTLIGHT MAGNÉTICO AL CURSOR (.fenix-spotlight) ===== */
+.fenix-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.fenix-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    110px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(239, 68, 68, 0.24),
+    transparent 70%
+  );
+}
+
+.fenix-spotlight:hover::before {
+  opacity: 1;
+}
