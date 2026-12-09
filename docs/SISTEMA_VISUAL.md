@@ -91,3 +91,5 @@ Para aplicar este mismo Cockpit en cualquier otra página (`/casos`, `/puntos-ci
 - `items: CatalogDeckItem[]` (`id`, `code`, `title`, `hook`, `whyItMatters`, `impactTag`, `category`, `href`, `audioUrl?`, `audioScript?`, `pills`, `missions`)
 - `missions?: CatalogMission[]` (rutas rápidas por perfil o urgencia)
 - `progressStorageKey?: string` (opcional, para mostrar barra de progreso local)
+
+> **Regla responsive en contenedores estrechos:** cualquier reproductor o barra de acciones embebida en la Consola derecha (`~380 px`) debe pasar `compact={true}` para apilar cabecera y controles en filas separadas y evitar solapamientos con breakpoints basados en viewport (`md:flex-row`).

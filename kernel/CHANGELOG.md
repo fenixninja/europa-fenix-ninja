@@ -1,5 +1,9 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v1.3.1 — 2026-12-09
+- Corrección responsive en modo `compact` de `GuideAudioPlayer.tsx` para apilar cabecera y controles en filas separadas dentro de la Consola derecha de `InteractiveCatalogDeck` sin solapamientos.
+- Documentada la regla de contenedores estrechos (`compact={true}`) en `docs/SISTEMA_VISUAL.md` y `docs/AUDIO_Y_COPYWRITING_VOZ.md`.
+
 ## v1.3.0 — 2026-12-09
 - Componente reutilizable y responsive `InteractiveCatalogDeck.tsx` (patrón Cockpit Maestro-Detalle `max-w-[1440px]`: barra de comando con rutas rápidas, filtros y búsqueda + grid compacto con botón `▶` directo + Consola Fenix sticky con audio y subtítulos Reel en vivo).
 - Rediseño completo de `/guias` con hooks persuasivos únicos por módulo (`src/data/guideCatalogMeta.ts`), eliminando etiquetas repetitivas y reduciendo drásticamente el scroll.

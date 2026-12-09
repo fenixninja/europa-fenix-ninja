@@ -72,6 +72,9 @@ ElevenLabs `eleven_v4` interpreta etiquetas entre corchetes `[ ]` como instrucci
 - **Seguridad (`K_seguridad` / `R-SEC-03`):** la clave `ELEVENLABS_API_KEY` reside exclusivamente en `.env` local (ignorado por `.gitignore`) y nunca se sube a Git. En producción la web reproduce `.mp3` estáticos sin ninguna llamada externa.
 
 ### Reproductor y Subtítulos Estilo Reel (`src/components/GuideAudioPlayer.tsx`)
+- **Dos modos responsive (`compact={false}` vs. `compact={true}`):**
+  - En ancho completo (Home, Puntos Ciegos y página de guía) usa diseño horizontal en desktop (`md:flex-row`).
+  - Dentro de contenedores estrechos o sidebars (como la Consola Fenix de `InteractiveCatalogDeck`), **`compact={true}` apila obligatoriamente en 2 filas** (cabecera `Play + VOZ FENIX + título` arriba y franja de controles `-10s / +10s / 1x / CC / Texto` debajo) para evitar cualquier solapamiento en paneles de ~380 px.
 - **Barra de progreso fluida a 60 fps:** lectura inmediata de `el.duration` en hidratación + eventos `loadedmetadata`, `durationchange`, `canplay`, `timeupdate` + bucle `requestAnimationFrame` durante reproducción.
 - **Subtítulos tipo Reel / Karaoke (0 créditos extra):**
   - Divide el texto limpio en bloques de 5–7 palabras respetando pausas naturales (`.` `?` `!` `,` `...`).
