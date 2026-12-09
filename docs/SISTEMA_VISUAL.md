@@ -119,3 +119,12 @@ Para eliminar el scroll infinito dentro de los módulos y motivar al usuario a c
 El componente [src/components/FenixFlashcardDeck.tsx](../src/components/FenixFlashcardDeck.tsx) encapsula el patrón de tarjetas interactivas con giro 3D reutilizable en cualquier sección (auditoría, casos prácticos, puntos ciegos):
 - **Legibilidad reforzada:** tipografía `16–17px` (`font-semibold`, `leading-relaxed`) sobre fondo `void-800/900` y etiquetas `tag` en caja `crimson-600/10`.
 - **Animaciones estilo Fenix:** elevación en hover (`-translate-y-1`), escuadras técnicas en esquinas que iluminan en carmesí, barrido `fenix-scan-line`, giro 3D `cubic-bezier(0.22, 1, 0.36, 1)` y rotación `180°` del icono al pasar el ratón.
+
+---
+
+## 9. HUD Táctico de Foco y Telemetría (`useFocusTimer`)
+
+Para medir atención real por sección y evitar barras llenas de botones con el mismo peso visual, se ha creado el hook reutilizable [src/lib/useFocusTimer.ts](../src/lib/useFocusTimer.ts):
+- **Cronómetro por sección (`01 Legal` · `02 Ingeniería` · `03 Práctica` · `04 P. Ciegos`):** solo avanza el reloj de la pestaña activa (con punto carmesí pulsante `●` y `tabular-nums`); al cambiar de pestaña, el contador anterior se congela y arranca el nuevo.
+- **Pausa automática real:** escucha `visibilitychange`, `blur` y `focus` del navegador para detenerse al salir de la pestaña, con persistencia local por módulo en `localStorage` (`europa_fenix_focus_time_v1`).
+- **Cápsula Total Minimalista (`● FOCUS 01:52`):** separador `:` pulsante en modo `LIVE`, micro-check verde `✓` tras `≥ 20s` de foco, barra de exploración de `2px`, atajos de teclado `1`–`4` y recursos (`Checklist Web`, `PDF`, `XLSX`) agrupados en un único botón `↓ Recursos ▾`.

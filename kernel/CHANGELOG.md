@@ -1,5 +1,10 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v1.6.0 — 2026-12-09
+- Nuevo hook reutilizable `src/lib/useFocusTimer.ts`: cronómetro de foco por pestaña/sección con pausa automática (`visibilitychange` / `blur`), contador total minimalista y persistencia en `localStorage`.
+- Barra sticky de `GuideViewer.tsx` rediseñada como HUD táctico en 2 zonas: 4 pasos numerados (`01 Legal`, `02 Ingeniería`, `03 Práctica`, `04 P. Ciegos`) con reloj individual y atajos de teclado `1`–`4`, cápsula minimalista `FOCUS MM:SS`, micro-barra de exploración de `2px` y panel desplegable `↓ Recursos ▾`.
+- Documentado el patrón en `docs/SISTEMA_VISUAL.md` (Sección 9).
+
 ## v1.5.1 — 2026-12-09
 - Nuevo componente reutilizable `FenixFlashcardDeck.tsx` con tipografía reforzada (`16–17 px`), escuadras técnicas, barrido `fenix-scan-line`, elevación en hover y giro 3D fluido (documentado en `docs/SISTEMA_VISUAL.md`, Sección 8).
 - Metadatos oficiales de las guías replegados en el botón `ⓘ Ficha` junto a `PDF`/`XLSX` en `GuideViewer.tsx` para iniciar la lectura sin desplazamiento vertical innecesario.
