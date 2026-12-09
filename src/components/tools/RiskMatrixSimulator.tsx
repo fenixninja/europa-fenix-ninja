@@ -3,6 +3,7 @@ import { ShieldCheck, AlertTriangle, RotateCcw, Download } from "lucide-react";
 import riskData from "../../data/generated/risk_example.json";
 import DownloadGate from "../DownloadGate";
 import FenixMicroViz from "../FenixMicroViz";
+import ToolDeliverableHelper from "../ToolDeliverableHelper";
 import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 
 interface RiskItem {
@@ -74,7 +75,7 @@ export default function RiskMatrixSimulator() {
     }).length;
   }, [activeCase, mode]);
 
-  const exportMarkdown = () => {
+  const buildMarkdown = () => {
     const lines = [
       `# Simulación Matriz de Riesgos Art. 9 — ${activeCase.name}`,
       ``,
@@ -93,7 +94,11 @@ export default function RiskMatrixSimulator() {
       `---`,
       `*Generado localmente en tu navegador — europa.fenix.ninja*`,
     ];
-    const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+    return lines.join("\n");
+  };
+
+  const exportMarkdown = () => {
+    const blob = new Blob([buildMarkdown()], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -151,6 +156,17 @@ export default function RiskMatrixSimulator() {
           </button>
         </div>
       </div>
+
+      {/* Deliverable & System Integration */}
+      <ToolDeliverableHelper
+        title="Matriz de Riesgos Art. 9 lista para integrar"
+        getMarkdown={buildMarkdown}
+        filename={`matriz-riesgos-${activeCase.id}.md`}
+        gitPath={`docs/compliance/riesgos-art9-${activeCase.id}.md`}
+        gitHint="Incluye esta tabla en tu repositorio de ingeniería como evidencia viva del Art. 9 y actualízala antes de cada release mayor o cambio de modelo."
+        jiraHint="Convierte cada fila marcada como 'Sobre umbral' en un ticket de mitigación bloqueante para salida a producción."
+        notionHint="Pega la tabla comparativa Inherente vs. Residual en la memoria de riesgos para comité de dirección o auditoría externa."
+      />
 
       {/* Heatmap 5x5 + Summary */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

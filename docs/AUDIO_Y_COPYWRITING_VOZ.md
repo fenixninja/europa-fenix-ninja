@@ -55,10 +55,11 @@ ElevenLabs `eleven_v4` interpreta etiquetas entre corchetes `[ ]` como instrucci
 ## 4. Arquitectura Técnica del Audio y Subtítulos Reel
 
 ### Activos y carpetas
-- **`public/audio/` (19 archivos activos en producción):**
+- **`public/audio/` (23 archivos activos en producción):**
   - `home.mp3` — Bienvenida en `/` ([src/pages/index.astro](../src/pages/index.astro))
   - `puntos-ciegos.mp3` — Manifiesto en `/puntos-ciegos` ([src/pages/puntos-ciegos.astro](../src/pages/puntos-ciegos.astro))
   - `herramientas.mp3` — Arsenal interactivo en `/herramientas` ([src/pages/herramientas/index.astro](../src/pages/herramientas/index.astro))
+  - `tool-clasificador.mp3`, `tool-checklists.mp3`, `tool-matriz.mp3`, `tool-plazos.mp3` — Cápsulas individuales de las 4 herramientas interactivas en `/herramientas/*` y en la Consola de Inspección de `/herramientas` ([src/components/ToolsCommandCenter.tsx](../src/components/ToolsCommandCenter.tsx))
   - `guia-01.mp3` … `guia-16.mp3` — Cápsulas interactivas en `/guias/[slug]` ([src/components/GuideViewer.tsx](../src/components/GuideViewer.tsx))
 - **`public/audiolatam/` (16 archivos archivados):**
   - Copia de respaldo de la primera tanda de audios generados en español neutro/LATAM (`guia-01.mp3` … `guia-16.mp3`) para futura versión regional.
@@ -69,7 +70,7 @@ ElevenLabs `eleven_v4` interpreta etiquetas entre corchetes `[ ]` como instrucci
 - **Formato:** `mp3_44100_128` (44,1 kHz · 128 kbps, máxima calidad MP3 del plan `starter`)
 - **Idioma:** `language_code: "es"`
 - **Voice settings:** `stability: 0.50`, `similarity_boost: 0.78`
-- **Coste verificado:** ~`0,4` créditos por carácter en `eleven_v4` (los 18 audios completos = `11.991` caracteres = **`4.798` créditos** reales).
+- **Coste verificado:** ~`0,4` créditos por carácter en `eleven_v4` (tanda inicial de 18 audios = `4.798` créditos; 4 audios de herramientas = `2.528` caracteres = **`1.012` créditos** reales).
 - **Seguridad (`K_seguridad` / `R-SEC-03`):** la clave `ELEVENLABS_API_KEY` reside exclusivamente en `.env` local (ignorado por `.gitignore`) y nunca se sube a Git. En producción la web reproduce `.mp3` estáticos sin ninguna llamada externa.
 
 ### Reproductor y Subtítulos Estilo Reel (`src/components/GuideAudioPlayer.tsx`)

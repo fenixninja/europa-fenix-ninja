@@ -4,6 +4,7 @@ import checklistsData from "../../data/generated/checklists.json";
 import DownloadGate from "../DownloadGate";
 import ComplianceRadar from "../ComplianceRadar";
 import FenixMicroViz from "../FenixMicroViz";
+import ToolDeliverableHelper from "../ToolDeliverableHelper";
 import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 
 interface RowState {
@@ -132,7 +133,7 @@ export default function ChecklistEvaluator() {
     });
   }, [current, answers, search, planFilter, maturityMap]);
 
-  const exportMarkdown = () => {
+  const buildMarkdown = () => {
     const lines = [
       `# Autoevaluación EU AI Act — ${current.title} (${current.article})`,
       ``,
@@ -154,7 +155,11 @@ export default function ChecklistEvaluator() {
         `| ${row.apartado} | ${row.mg_id} | ${row.mg_desc.replace(/\|/g, "/")} | ${st?.difficulty || "-"} | ${lvl ? lvl.code : "Pdte"} | ${lvl ? lvl.plan : "00. Pdte diagnóstico"} |`
       );
     }
-    const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+    return lines.join("\n");
+  };
+
+  const exportMarkdown = () => {
+    const blob = new Blob([buildMarkdown()], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -262,6 +267,16 @@ export default function ChecklistEvaluator() {
             </button>
           </div>
         </div>
+
+        <ToolDeliverableHelper
+          title={`Plan de Adaptación — ${current.article}`}
+          getMarkdown={buildMarkdown}
+          filename={`autoeval-${current.id}.md`}
+          gitPath={`docs/compliance/checklists/autoeval-${current.id}.md`}
+          gitHint="Versiona la tabla L1–L9 en Git junto al código para auditar la evolución de madurez sprint a sprint y adjuntarla a tu SGC (Art. 17)."
+          jiraHint="Filtra las filas marcadas como '01. Documentar e implementar' o '02. Implementar' y pégalas en Jira/Linear para crear tu backlog de cumplimiento."
+          notionHint="Pega la tabla Markdown directamente en Notion para generar un cuadro de mando vivo compartible con auditoría externa y dirección."
+        />
 
         {/* Metrics & Adaptation Plan Bar */}
         {showRadar && (

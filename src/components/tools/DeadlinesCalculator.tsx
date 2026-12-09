@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
-import { Clock, AlertOctagon, Archive, ShieldAlert, Download } from "lucide-react";
+import { Clock, AlertOctagon, Archive, ShieldAlert } from "lucide-react";
 import FenixMicroViz from "../FenixMicroViz";
+import ToolDeliverableHelper from "../ToolDeliverableHelper";
 import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 
 type Severity = "critical" | "death" | "standard";
@@ -53,8 +54,8 @@ export default function DeadlinesCalculator() {
   const logsUntil = useMemo(() => addMonths(launchDate, 6), [launchDate]);
   const techDocUntil = useMemo(() => addMonths(launchDate, 120), [launchDate]);
 
-  const exportMarkdown = () => {
-    const md = [
+  const buildMarkdown = () =>
+    [
       `# Calendario de Plazos Legales EU AI Act (europa.fenix.ninja)`,
       ``,
       `## 1. Notificación de Incidente Grave (${info.legalRef})`,
@@ -71,14 +72,6 @@ export default function DeadlinesCalculator() {
       `---`,
       `*Generado localmente en tu navegador — europa.fenix.ninja*`,
     ].join("\n");
-    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "plazos-incidentes-eu-ai-act.md";
-    link.click();
-    URL.revokeObjectURL(url);
-  };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -201,15 +194,20 @@ export default function DeadlinesCalculator() {
               depósito ante notario de credenciales ante riesgo de quiebra.
             </p>
           </div>
-
-          <button
-            type="button"
-            onClick={exportMarkdown}
-            className="w-full inline-flex items-center justify-center gap-2 border border-crimson-600/60 bg-crimson-600/10 hover:bg-crimson-600 px-4 py-2.5 text-xs font-mono uppercase font-bold text-crimson-400 hover:text-white transition-colors cursor-pointer"
-          >
-            <Download className="w-4 h-4" /> Exportar Calendario Legal (.md)
-          </button>
         </div>
+      </div>
+
+      {/* Deliverable & System Integration */}
+      <div className="lg:col-span-2">
+        <ToolDeliverableHelper
+          title="Calendario Legal Art. 73 y Retención listo para integrar"
+          getMarkdown={buildMarkdown}
+          filename="plazos-incidentes-eu-ai-act.md"
+          gitPath="docs/runbooks/incidentes-art73-ria.md"
+          gitHint="Incrusta este calendario en tu runbook de respuesta a incidentes (DevOps/SRE) para activar automáticamente alertas de notificación 2/10/15 días."
+          jiraHint="Crea un ticket de guardia o incidente P0 con las fechas límite exactas de notificación ante AESIA/ENISA y el bloqueo de alteración forense."
+          notionHint="Guárdalo en el espacio de Seguridad / Legal junto a los contactos de ventanilla única ENISA y tu política de retención de logs de 6 meses."
+        />
       </div>
     </div>
   );

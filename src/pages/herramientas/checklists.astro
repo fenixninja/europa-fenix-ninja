@@ -1,13 +1,15 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ChecklistEvaluator from "../../components/tools/ChecklistEvaluator";
+import GuideAudioPlayer from "../../components/GuideAudioPlayer";
+import { SITE_AUDIO_BRIEFS } from "../../data/guideInteractions";
 ---
 
 <BaseLayout
   title="Autoevaluador Web de los 12 Checklists EU AI Act (508 Medidas L1–L9)"
   description="Rellena online los 12 checklists oficiales de AESIA con niveles de madurez L1-L9, cálculo automático del Plan de Adaptación, cuestiones orientativas y exportación a Markdown."
 >
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-6">
     <header class="max-w-3xl">
       <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">
         12 Checklists // 508 Medidas Guía // Guardado local automático
@@ -20,6 +22,12 @@ import ChecklistEvaluator from "../../components/tools/ChecklistEvaluator";
         orientativas oficiales y exporta tu Plan de Adaptación sin salir del navegador.
       </p>
     </header>
+    <GuideAudioPlayer
+      client:load
+      audioUrl={SITE_AUDIO_BRIEFS.toolChecklists.audioUrl}
+      title={SITE_AUDIO_BRIEFS.toolChecklists.audioTitle}
+      script={SITE_AUDIO_BRIEFS.toolChecklists.audioScript}
+    />
     <ChecklistEvaluator client:load />
   </section>
 </BaseLayout>

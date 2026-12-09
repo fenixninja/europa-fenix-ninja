@@ -4,6 +4,8 @@ import { CHECKLIST_STORAGE_KEY } from "../lib/radarProgress";
 import { formatFocusTime, getAllFocusBreakdown, useFocusTimer } from "../lib/useFocusTimer";
 import { downloadExecutiveReportMd } from "../lib/executiveReport";
 import FenixMicroViz, { type MicroVizVariant } from "./FenixMicroViz";
+import GuideAudioPlayer from "./GuideAudioPlayer";
+import { SITE_AUDIO_BRIEFS } from "../data/guideInteractions";
 
 interface ToolSpec {
   id: "clasificador" | "checklists" | "matriz" | "plazos";
@@ -101,6 +103,16 @@ const VIZ_MAP: Record<ToolSpec["id"], MicroVizVariant> = {
   checklists: "ring",
   matriz: "heatmap",
   plazos: "bars",
+};
+
+const AUDIO_MAP: Record<
+  ToolSpec["id"],
+  { audioUrl: string; audioTitle: string; audioScript: string }
+> = {
+  clasificador: SITE_AUDIO_BRIEFS.toolClasificador,
+  checklists: SITE_AUDIO_BRIEFS.toolChecklists,
+  matriz: SITE_AUDIO_BRIEFS.toolMatriz,
+  plazos: SITE_AUDIO_BRIEFS.toolPlazos,
 };
 
 export default function ToolsCommandCenter() {
@@ -281,6 +293,13 @@ export default function ToolsCommandCenter() {
             </h3>
             <p className="text-sm text-neutral-300 mt-2 leading-relaxed">{activeTool.hook}</p>
           </div>
+
+          <GuideAudioPlayer
+            compact
+            audioUrl={AUDIO_MAP[activeTool.id].audioUrl}
+            title={AUDIO_MAP[activeTool.id].audioTitle}
+            script={AUDIO_MAP[activeTool.id].audioScript}
+          />
 
           <div className="bg-void-900 border-l-2 border-crimson-600 px-4 py-3 space-y-1">
             <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-crimson-500 font-bold">

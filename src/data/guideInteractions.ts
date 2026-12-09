@@ -43,6 +43,34 @@ export const SITE_AUDIO_BRIEFS = {
     audioScript:
       "[warmly] Si ya entiendes las reglas del juego, aquí es donde pasas de la teoría a la acción real en tu empresa. [confident] He diseñado cuatro herramientas que funcionan cien por cien en tu navegador, sin enviar ni un solo dato confidencial a ningún servidor externo. [curious] ¿No tienes claro si tu producto entra en alto riesgo o si el artículo 25 te convierte en fabricante? En dos minutos el clasificador te da el veredicto. [dramatic] ¿Te abruma abrir doce hojas de Excel? Aquí evalúas las quinientas ocho medidas con tu plan de adaptación automático, simulas matrices de riesgo cinco por cinco y calculas plazos críticos de incidentes en segundos. [softly] Elige la herramienta que necesitas hoy... y llévate un informe listo para dirección o auditoría.",
   },
+  toolClasificador: {
+    id: "tool-clasificador",
+    audioUrl: "/audio/tool-clasificador.mp3",
+    audioTitle: "01 // Clasificador de Riesgo y Rol RIA",
+    audioScript:
+      "[curious] ¿Tu sistema de IA entra en alto riesgo o te has convertido en fabricante sin saberlo por el artículo 25? [confident] En dos minutos este clasificador despeja tu régimen legal, tu plazo límite y si necesitas marcado CE o evaluación en derechos fundamentales. [dramatic] Al terminar te descargas un diagnóstico en Markdown listo para actuar, con tu rol efectivo y hoja de ruta paso a paso. [softly] Puedes guardarlo directamente en la carpeta de cumplimiento de tu repositorio Git, pegarlo en Notion para alinear a dirección y legal, o adjuntarlo al inicio de tu expediente técnico del Anexo 4.",
+  },
+  toolChecklists: {
+    id: "tool-checklists",
+    audioUrl: "/audio/tool-checklists.mp3",
+    audioTitle: "02 // Autoevaluador Web L1–L9 (508 medidas)",
+    audioScript:
+      "[warmly] Rellenar doce hojas de Excel con quinientas ocho medidas puede paralizar a cualquier equipo... aquí lo conviertes en sprints claros sin enviar ni un dato fuera de tu navegador. [confident] Evalúas cada medida del L1 al L9 con las cuestiones oficiales de AESIA y ves al instante tu porcentaje real de madurez y tu Plan de Adaptación en cinco bloques. [dramatic] Al finalizar descargas un informe en Markdown con la tabla completa de brechas: qué falta implementar, qué ya tienes en código y solo falta documentar. [softly] Pégalo directo en Jira o Linear para crear tu backlog de cumplimiento, o guárdalo en Git como evidencia auditable.",
+  },
+  toolMatriz: {
+    id: "tool-matriz",
+    audioUrl: "/audio/tool-matriz.mp3",
+    audioTitle: "03 // Simulador de Matriz de Riesgos 5×5 (Art. 9)",
+    audioScript:
+      "[serious] Ante una auditoría del artículo 9 no basta con decir que tu IA es segura... tienes que demostrar con números cómo bajas el riesgo inherente hasta un nivel aceptable. [confident] Aquí juegas en vivo con los once riesgos oficiales del Sandbox español, ajustando impacto y probabilidad para ver qué controles dejan tu sistema por debajo del apetito al riesgo. [dramatic] Al terminar descargas la tabla comparativa en Markdown con puntuaciones inherentes, residuales y alertas sobre umbral. [softly] Úsalo como plantilla base en tu repositorio de ingeniería o en tu memoria de riesgos para dirección antes de cada lanzamiento.",
+  },
+  toolPlazos: {
+    id: "tool-plazos",
+    audioUrl: "/audio/tool-plazos.mp3",
+    audioTitle: "04 // Calculadora de Plazos e Incidentes (Art. 73)",
+    audioScript:
+      "[dramatic] Cuando un sistema de IA falla gravemente en producción no hay tiempo para buscar leyes: dos días para infraestructuras críticas, diez por fallecimiento y quince para el resto. [confident] Con esta calculadora introduces la fecha del incidente o del lanzamiento y obtienes al instante tus fechas límite exactas de notificación ante AESIA y ENISA, más la retención mínima de seis meses en logs y diez años de documentación técnica. [softly] Al terminar descargas tu calendario legal en Markdown para incrustarlo en tu runbook de incidentes de DevOps, configurar alertas en tu calendario corporativo o compartirlo con tu equipo de seguridad.",
+  },
 } as const;
 
 export const GUIDE_INTERACTIONS: Record<string, GuideInteraction> = {

@@ -1,13 +1,15 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import RiskMatrixSimulator from "../../components/tools/RiskMatrixSimulator";
+import GuideAudioPlayer from "../../components/GuideAudioPlayer";
+import { SITE_AUDIO_BRIEFS } from "../../data/guideInteractions";
 ---
 
 <BaseLayout
   title="Simulador de Matriz de Riesgos Art. 9 (Ejemplo 05.01 AESIA)"
   description="Simulador interactivo 5x5 de Gestión de Riesgos (Art. 9 RIA) precargado con los dos casos oficiales del Excel 05.01: Promoción de empleados y Bomba de insulina."
 >
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-6">
     <header class="max-w-3xl">
       <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">
         Art. 9 RIA // Basado en el Excel oficial 05.01
@@ -20,6 +22,12 @@ import RiskMatrixSimulator from "../../components/tools/RiskMatrixSimulator";
         qué riesgos quedan por encima del apetito al riesgo.
       </p>
     </header>
+    <GuideAudioPlayer
+      client:load
+      audioUrl={SITE_AUDIO_BRIEFS.toolMatriz.audioUrl}
+      title={SITE_AUDIO_BRIEFS.toolMatriz.audioTitle}
+      script={SITE_AUDIO_BRIEFS.toolMatriz.audioScript}
+    />
     <RiskMatrixSimulator client:load />
   </section>
 </BaseLayout>

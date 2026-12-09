@@ -1,5 +1,10 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.0.0 — 2026-12-09
+- Generados 4 nuevos audios persuasivos `eleven_v4` con voz clonada `Fenix` (`tool-clasificador.mp3`, `tool-checklists.mp3`, `tool-matriz.mp3`, `tool-plazos.mp3`; 23 archivos MP3 activos en `public/audio/`) explicando para qué sirve cada herramienta, qué entregable `.MD` se descarga y cómo integrarlo en el flujo real del equipo.
+- `<GuideAudioPlayer />` integrado en las 4 páginas individuales (`/herramientas/clasificador`, `/herramientas/checklists`, `/herramientas/matriz-riesgos`, `/herramientas/plazos`) y en modo `compact` dentro de la Consola de Inspección sticky de `/herramientas` (`ToolsCommandCenter.tsx`).
+- Nuevo componente reutilizable `src/components/ToolDeliverableHelper.tsx` (cero emojis) desplegado en las 4 herramientas: doble salida (`Descargar .MD` + `Copiar .MD`) y micro-guía interactiva de 1 clic (`Git / Docs as Code`, `Jira / Linear`, `Notion / Legal`) con ruta recomendada e instrucciones concretas de integración.
+
 ## v1.9.1 — 2026-12-09
 - Regla **Cero Emojis** aplicada en todo `src/` (sustituidos por iconos Lucide y micro-gráficos SVG propios en la librería reutilizable `src/components/FenixMicroViz.tsx`: `pyramid`, `ring`, `heatmap`, `bars`, `shield-matrix`).
 - Exportación `.MD` añadida también en `RiskMatrixSimulator.tsx` y `DeadlinesCalculator.tsx` (100% de herramientas con entregable descargable).

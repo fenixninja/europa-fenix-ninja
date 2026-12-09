@@ -3,6 +3,7 @@ import { ShieldAlert, CheckCircle2, RotateCcw, Download, AlertTriangle, ArrowRig
 import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 import ComplianceRadar from "../ComplianceRadar";
 import FenixMicroViz from "../FenixMicroViz";
+import ToolDeliverableHelper from "../ToolDeliverableHelper";
 
 interface Answers {
   excluded: "no" | "yes" | null;
@@ -149,8 +150,8 @@ export default function RIAClassifier() {
 
   const summary = getSummary();
 
-  const exportMarkdown = () => {
-    const md = [
+  const buildMarkdown = () =>
+    [
       `# Diagnóstico Preliminar EU AI Act (europa.fenix.ninja)`,
       ``,
       `- **Clasificación:** ${summary.level}`,
@@ -168,6 +169,9 @@ export default function RIAClassifier() {
     ]
       .filter(Boolean)
       .join("\n");
+
+  const exportMarkdown = () => {
+    const md = buildMarkdown();
     const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -327,6 +331,18 @@ export default function RIAClassifier() {
                   <RotateCcw className="w-3.5 h-3.5" /> Repetir
                 </button>
               </div>
+            </div>
+
+            <div className="mb-6">
+              <ToolDeliverableHelper
+                title="Diagnóstico RIA listo para integrar"
+                getMarkdown={buildMarkdown}
+                filename="diagnostico-eu-ai-act.md"
+                gitPath="docs/compliance/diagnostico-ria.md"
+                gitHint="Guarda este veredicto en tu repo como portada del expediente técnico (Anexo IV) y revísalo en cada PR que cambie la finalidad o arquitectura del modelo."
+                jiraHint="Crea una épica 'EU AI Act — Conformidad' y pega los pasos recomendados como subtareas asignadas a Legal, Producto e Ingeniería."
+                notionHint="Pega el Markdown en la página maestra del producto en Notion o Confluence para alinear a Dirección, DPO y equipo técnico antes de firmar contratos."
+              />
             </div>
 
             <div className="flex items-center justify-between gap-4 mb-6">
