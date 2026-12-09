@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Play, Pause, Search, ArrowRight, Award, Sparkles, CheckCircle2, ClipboardCheck, Volume2 } from "lucide-react";
 import GuideAudioPlayer from "./GuideAudioPlayer";
 import type { GuideMasteryRecord } from "./GuideQuiz";
+import { formatFocusTime, useFocusTimer } from "../lib/useFocusTimer";
 
 export interface CatalogDeckItem {
   id: string;
@@ -51,6 +52,9 @@ export default function InteractiveCatalogDeck({
   const [isAudioPlaying, setIsAudioPlaying] = useState<boolean>(false);
   const [masteredIds, setMasteredIds] = useState<Set<string>>(new Set());
   const consoleRef = useRef<HTMLDivElement | null>(null);
+
+  const itemIds = useMemo(() => items.map((i) => i.id), [items]);
+  const { times: cardFocusTimes, isLive: focusLive } = useFocusTimer("catalog-cards", selectedId, itemIds);
 
   const categories = useMemo(() => Array.from(new Set(items.map((i) => i.category))), [items]);
 
@@ -417,7 +421,16 @@ export default function InteractiveCatalogDeck({
                     </div>
 
                     <div className="pt-2 border-t border-neutral-900 flex items-center justify-between text-[10px] font-mono uppercase">
-                      <span className="text-neutral-500 truncate">{item.category}</span>
+                      <span className="inline-flex items-center gap-1.5 text-neutral-500 truncate">
+                        {isSelected && (
+                          <span className={`w-1.5 h-1.5 shrink-0 ${focusLive ? "bg-crimson-500 animate-pulse" : "bg-neutral-600"}`} />
+                        )}
+                        <span className={`tabular-nums whitespace-nowrap ${isSelected ? "text-white font-bold" : "text-neutral-500"}`}>
+                          {formatFocusTime(cardFocusTimes[item.id] || 0)}
+                        </span>
+                        <span className="text-neutral-700">·</span>
+                        <span className="truncate">{item.category}</span>
+                      </span>
                       <a
                         href={item.href}
                         onClick={(e) => e.stopPropagation()}

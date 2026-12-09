@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, CheckCircle2, Copy, Check, EyeOff, ShieldAlert, RotateCcw } from "lucide-react";
+import { formatFocusTime, useFocusTimer } from "../lib/useFocusTimer";
 
 export type AlertKind = "omission" | "blindspot";
 export type TriageStatus = "pending" | "affected" | "covered";
@@ -109,7 +110,11 @@ export function parseMarkdownAlerts(md: string, kind: AlertKind, prefix: string)
 export default function FenixAlertBoard({ storageKey, items, contextTitle = "Puntos Ciegos EU AI Act" }: Props) {
   const [statusMap, setStatusMap] = useState<Record<string, TriageStatus>>({});
   const [filter, setFilter] = useState<"all" | "omission" | "blindspot" | "affected" | "pending">("all");
+  const [focusedCardId, setFocusedCardId] = useState<string>(items[0]?.id || "board");
   const [copied, setCopied] = useState(false);
+
+  const itemIds = useMemo(() => items.map((i) => i.id), [items]);
+  const { times: cardFocusTimes, isLive: focusLive } = useFocusTimer(`alerts:${storageKey}`, focusedCardId, itemIds);
 
   useEffect(() => {
     try {
@@ -339,10 +344,13 @@ export default function FenixAlertBoard({ storageKey, items, contextTitle = "Pun
             const isCovered = st === "covered";
             const code = String(idx + 1).padStart(2, "0");
 
+            const isFocused = focusedCardId === item.id;
             return (
               <article
                 key={item.id}
-                className={`relative overflow-hidden border p-5 flex flex-col justify-between gap-4 transition-all duration-300 group ${
+                onClick={() => setFocusedCardId(item.id)}
+                onMouseEnter={() => setFocusedCardId(item.id)}
+                className={`relative overflow-hidden border p-5 flex flex-col justify-between gap-4 transition-all duration-300 group cursor-pointer ${
                   isAffected
                     ? "border-crimson-500 bg-gradient-to-br from-crimson-900/25 via-void-800 to-void-900 shadow-[0_0_24px_rgba(220,38,38,0.25)]"
                     : isCovered
@@ -423,8 +431,14 @@ export default function FenixAlertBoard({ storageKey, items, contextTitle = "Pun
 
                 {/* Interactive Triage Actions */}
                 <div className="pt-3 border-t border-neutral-900 flex items-center justify-between gap-2 relative z-10">
-                  <span className="text-[10px] font-mono uppercase text-neutral-500">
-                    ¿Afecta a tu sistema?
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase text-neutral-500 whitespace-nowrap">
+                    {isFocused && (
+                      <span className={`w-1.5 h-1.5 shrink-0 ${focusLive ? "bg-crimson-500 animate-pulse" : "bg-neutral-600"}`} />
+                    )}
+                    <span className={`tabular-nums ${isFocused ? "text-white font-bold" : "text-neutral-500"}`}>
+                      {formatFocusTime(cardFocusTimes[item.id] || 0)}
+                    </span>
+                    <span className="hidden sm:inline text-neutral-600">· ¿Te afecta?</span>
                   </span>
                   <div className="flex items-center gap-1.5">
                     <button

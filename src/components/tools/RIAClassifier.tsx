@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { ShieldAlert, CheckCircle2, RotateCcw, Download, AlertTriangle, ArrowRight } from "lucide-react";
+import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 
 interface Answers {
   excluded: "no" | "yes" | null;
@@ -29,6 +30,14 @@ export default function RIAClassifier() {
     a.excluded === "yes" ||
     a.prohibited === "yes" ||
     step >= 7;
+
+  const stepBucket = isComplete ? "result" : `step-${step + 1}`;
+  const stepBuckets = useMemo(() => ["step-1", "step-2", "step-3", "step-4", "step-5", "step-6", "step-7", "result"], []);
+  const { times: stepFocusTimes, totalSeconds: totalFocusSec, isLive: focusLive } = useFocusTimer(
+    "tool-classifier",
+    stepBucket,
+    stepBuckets
+  );
 
   const effectiveRole =
     a.baseRole === "provider" || a.reclassified === "yes"
@@ -236,9 +245,17 @@ export default function RIAClassifier() {
   return (
     <div className="space-y-6">
       {/* Progress */}
-      <div className="flex items-center justify-between text-xs font-mono text-neutral-500">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-neutral-500">
         <span>PROGRESO DEL DIAGNÓSTICO</span>
-        <span className="text-crimson-500">{isComplete ? "COMPLETADO" : `PASO ${Math.min(step + 1, 7)} / 7`}</span>
+        <div className="flex items-center gap-3">
+          <span className="inline-flex items-center gap-1.5 border border-neutral-800 bg-void-900 px-2 py-0.5 text-[11px] tabular-nums whitespace-nowrap">
+            <span className={`w-1.5 h-1.5 ${focusLive ? "bg-crimson-500 animate-pulse" : "bg-neutral-600"}`} />
+            <span className="text-white font-bold">{formatFocusTime(stepFocusTimes[stepBucket] || 0)}</span>
+            <span className="text-neutral-600">/</span>
+            <span className="text-neutral-400">{formatFocusTime(totalFocusSec)}</span>
+          </span>
+          <span className="text-crimson-500">{isComplete ? "COMPLETADO" : `PASO ${Math.min(step + 1, 7)} / 7`}</span>
+        </div>
       </div>
       <div className="h-1.5 w-full bg-neutral-900 border border-neutral-800 overflow-hidden">
         <div

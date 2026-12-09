@@ -1,111 +1,121 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import InteractiveCatalogDeck, { type CatalogDeckItem, type CatalogMission } from "../components/InteractiveCatalogDeck";
 
-const cases = [
+const missions: CatalogMission[] = [
+  { id: "private", label: "Empresa Privada" },
+  { id: "public", label: "Sector Público" },
+  { id: "critical", label: "Organismo Notificado / MDR" },
+];
+
+const caseItems: CatalogDeckItem[] = [
   {
-    num: "01",
-    title: "Asistencia al trabajo por biometría remota",
-    annex: "Anexo III, 1.a — Biometría",
-    deployer: "Cualquier empresa",
-    conformity: "Organismo Notificado (Anexo VII) mientras no existan normas armonizadas prEN aplicadas al 100%",
-    desc: "Reconocimiento biométrico mediante cámaras/sensores en entrada y salida para controlar tiempo trabajado sin participación activa del empleado (identificación 1:N, no mera verificación 1:1).",
-    highlights: ["Doble verificación humana obligatoria (Art. 14.5)", "Logs extra específicos de biometría", "Choque potencial con minimización RGPD"],
+    id: "caso-01",
+    code: "01",
+    title: "Fichaje laboral por biometría remota (1:N)",
+    impactTag: "ANEXO III.1 // BIOMETRÍA",
+    category: "Identificación 1:N",
+    hook: "Reconocimiento facial en entrada/salida sin participación activa del empleado.",
+    whyItMatters:
+      "Exige Organismo Notificado (Anexo VII) mientras no existan normas armonizadas prEN aplicadas al 100%, doble verificación humana (Art. 14.5) y logs biométricos reforzados.",
+    href: "/herramientas/clasificador",
+    ctaLabel: "Clasificar un caso similar",
+    secondaryHref: "/guias/06-guia-vigilancia-humana",
+    secondaryLabel: "Art. 14",
+    pills: ["Anexo VII obligatorio", "Doble verificación Art. 14.5", "Choque minimización RGPD"],
+    missions: ["private", "critical"],
   },
   {
-    num: "02",
-    title: "Gestión de personal — Promoción de empleados",
-    annex: "Anexo III, 4.b — Empleo y RRHH",
-    deployer: "Empresas (posibles responsables del despliegue anidados si se subcontrata)",
-    conformity: "Control interno / Autoevaluación (Anexo VI)",
-    desc: "Evalúa parámetros de empleados para proponer promociones; su salida influye de forma determinante (no accesoria) en el acceso a puestos y retribuciones.",
-    highlights: ["Incluido en el Simulador de Matriz Art. 9", "Alto riesgo de sesgos interseccionales y variables proxy", "Exige explicabilidad y supervisión HITL"],
+    id: "caso-02",
+    code: "02",
+    title: "Promoción interna de empleados con IA",
+    impactTag: "ANEXO III.4 // RRHH",
+    category: "Empleo y RRHH",
+    hook: "Evalúa parámetros de empleados e influye de forma determinante en ascensos y salarios.",
+    whyItMatters:
+      "Control interno (Anexo VI), pero altísima exposición a sesgos interseccionales y variables proxy. Precargado completo con sus riesgos en nuestro Simulador de Matriz Art. 9.",
+    href: "/herramientas/matriz-riesgos",
+    ctaLabel: "Simular Matriz Art. 9",
+    secondaryHref: "/guias/07-guia-de-datos-y-gobernanza-de-datos",
+    secondaryLabel: "Art. 10",
+    pills: ["Autoevaluación Anexo VI", "Variables proxy", "Precargado en Simulador 5×5"],
+    missions: ["private"],
   },
   {
-    num: "03",
-    title: "Predicción de riesgo de exclusión social y ayudas",
-    annex: "Anexo III, 5.a — Servicios y prestaciones públicas esenciales",
-    deployer: "Administraciones públicas",
-    conformity: "Control interno (Anexo VI) + EIDF / FRIA obligatoria previa",
-    desc: "Recoge datos de la unidad familiar para predecir exclusión a corto plazo, decidir el acceso directo a la prestación y fijar una horquilla económica.",
-    highlights: ["EIDF / FRIA notificada a AESIA antes del despliegue", "Derecho a explicación y revisión humana", "Protección reforzada de colectivos vulnerables"],
+    id: "caso-03",
+    code: "03",
+    title: "Predicción de exclusión social y ayudas",
+    impactTag: "ANEXO III.5 // FRIA",
+    category: "Servicios Públicos",
+    hook: "Predice exclusión familiar para decidir acceso directo a prestaciones económicas.",
+    whyItMatters:
+      "Obliga a presentar Evaluación de Impacto en Derechos Fundamentales (EIDF / FRIA) ante AESIA antes del despliegue, con derecho a explicación y revisión humana.",
+    href: "/herramientas/clasificador",
+    ctaLabel: "Verificar EIDF / FRIA",
+    secondaryHref: "/guias/02-guia-practica-y-ejemplos-para-entender-el-reglamento-de-ia",
+    secondaryLabel: "Guía 02",
+    pills: ["EIDF / FRIA obligatoria", "Colectivos vulnerables", "Control interno Anexo VI"],
+    missions: ["public"],
   },
   {
-    num: "04",
-    title: "Bomba de insulina inteligente",
-    annex: "Anexo I, Sección A.11 — Producto sanitario (MDR)",
-    deployer: "Hospital o institución médica",
-    conformity: "Evaluación sectorial integrada (Reglamento MDR 2017/745)",
-    desc: "Monitoriza glucosa, pulso, actividad y oxígeno; predice tendencias, suministra insulina automáticamente y dispara alarmas al paciente y al médico.",
-    highlights: ["Incluido en el Simulador de Matriz Art. 9", "Componente de seguridad crítico (salud y vida)", "Notificación de incidente grave con fallecimiento en 10 días"],
+    id: "caso-04",
+    code: "04",
+    title: "Bomba de insulina inteligente (MDR)",
+    impactTag: "ANEXO I.A // SANITARIO",
+    category: "Producto Regulado",
+    hook: "Monitoriza glucosa y suministra insulina automáticamente con alertas al médico.",
+    whyItMatters:
+      "Evaluación sectorial integrada con el Reglamento MDR 2017/745. Notificación obligatoria de incidente grave con fallecimiento en máximo 10 días. Precargado en el Simulador Art. 9.",
+    href: "/herramientas/matriz-riesgos",
+    ctaLabel: "Simular Riesgos MDR",
+    secondaryHref: "/herramientas/plazos",
+    secondaryLabel: "Plazos 10d",
+    pills: ["Reglamento MDR 2017/745", "Plazo incidente 10 días", "Precargado en Simulador 5×5"],
+    missions: ["private", "critical"],
   },
   {
-    num: "05",
-    title: "Detección de denuncias falsas",
-    annex: "Anexo III, 6.c — Fuerzas del orden (fiabilidad de pruebas)",
-    deployer: "Fuerzas y cuerpos de seguridad",
-    conformity: "Control interno (Anexo VI) + EIDF / FRIA obligatoria",
-    desc: "Calcula la probabilidad de falsedad de una denuncia presentada en comisaría. Si se reutiliza para analizar redes sociales o investigados constituye modificación sustancial.",
-    highlights: ["Riesgo severo de sesgo de automatización", "Cambio de finalidad = reclasificación automática a Proveedor", "Trazabilidad estricta de logs ≥ 6 meses"],
+    id: "caso-05",
+    code: "05",
+    title: "Detección de denuncias falsas en comisaría",
+    impactTag: "ANEXO III.6 // POLICÍA",
+    category: "Fuerzas del Orden",
+    hook: "Estima probabilidad de falsedad en denuncias; reutilizarlo fuera de alcance es ilegal.",
+    whyItMatters:
+      "Riesgo severo de sesgo de automatización, EIDF/FRIA obligatoria y retención de logs ≥ 6 meses. Reutilizarlo para perfilar redes sociales constituye modificación sustancial.",
+    href: "/herramientas/plazos",
+    ctaLabel: "Calcular retención logs",
+    secondaryHref: "/guias/12-guia-de-registros",
+    secondaryLabel: "Art. 12",
+    pills: ["EIDF / FRIA obligatoria", "Sesgo de automatización", "Logs ≥ 6 meses"],
+    missions: ["public"],
   },
 ];
 ---
 
 <BaseLayout
   title="Los 5 Casos de Uso Patrón de Alto Riesgo (EU AI Act)"
-  description="Los 5 casos prácticos oficiales del Sandbox español de IA (Guía 02) con su clasificación exacta en Anexos I y III, vía de conformidad y obligaciones."
+  description="Los 5 casos prácticos oficiales del Sandbox español de IA con cockpit interactivo, clasificación en Anexos I y III, vía de conformidad y focus timer por caso."
 >
-  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-    <header class="max-w-3xl">
-      <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">
-        Guía 02 + Ejemplo 05.01 // Sandbox Español de IA
-      </span>
-      <h1 class="font-display font-bold text-2xl sm:text-4xl text-white uppercase tracking-tight mt-2">
-        5 Casos Patrón de <span class="text-gradient-crimson">Alto Riesgo</span>
-      </h1>
-      <p class="text-sm sm:text-base text-neutral-400 mt-3 leading-relaxed">
-        Estos cinco sistemas transversales son la referencia usada en todas las guías técnicas de AESIA para
-        ilustrar cómo aterrizar el Reglamento en arquitectura, datos, riesgos y conformidad.
+  <section class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-neutral-900 pb-5">
+      <div class="max-w-3xl">
+        <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">
+          Sandbox Español de IA // Cockpit de Casos Patrón
+        </span>
+        <h1 class="font-display font-bold text-2xl sm:text-4xl text-white uppercase tracking-tight mt-1.5">
+          5 Casos Patrón de <span class="text-gradient-crimson">Alto Riesgo</span>
+        </h1>
+      </div>
+      <p class="text-xs sm:text-sm text-neutral-400 max-w-md lg:text-right leading-relaxed">
+        Selecciona cualquier caso para inspeccionar su vía de conformidad, riesgos críticos y lanzarlo en el Simulador Art. 9.
       </p>
     </header>
 
-    <div class="space-y-6">
-      {cases.map((c) => (
-        <div class="card-cyber p-6 sm:p-7">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-            <div class="flex items-center gap-3">
-              <span class="font-display font-bold text-xs px-3 py-1 bg-crimson-600/15 border border-crimson-600/40 text-crimson-500">
-                CASO {c.num}
-              </span>
-              <span class="text-xs font-mono text-white uppercase">{c.annex}</span>
-            </div>
-            <span class="text-xs font-mono text-neutral-500">Desplegador: {c.deployer}</span>
-          </div>
-          <h2 class="text-xl font-bold text-white mb-2">{c.title}</h2>
-          <p class="text-sm text-neutral-300 leading-relaxed mb-4">{c.desc}</p>
-          <div class="text-xs text-neutral-300 mb-4 bg-void-900 border border-neutral-800 px-3.5 py-2.5">
-            <strong class="text-crimson-500 uppercase font-mono">Vía de conformidad:</strong> {c.conformity}
-          </div>
-          <div class="flex flex-wrap gap-2">
-            {c.highlights.map((h) => (
-              <span class="text-xs font-mono px-2.5 py-1 bg-void-900 border border-neutral-800 text-neutral-300">
-                {h}
-              </span>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-
-    <div class="card-cyber p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div>
-        <h3 class="font-display font-bold text-base text-white uppercase">Prueba los casos 02 y 04 en vivo</h3>
-        <p class="text-xs text-neutral-400 mt-1">
-          El Simulador de Matriz de Riesgos (Art. 9) viene precargado con los 11 riesgos oficiales del Excel 05.01.
-        </p>
-      </div>
-      <a href="/herramientas/matriz-riesgos" class="glitch-btn px-5 py-3 text-xs shrink-0">
-        <span class="glitch-label">Abrir Simulador Art. 9</span>
-      </a>
-    </div>
+    <InteractiveCatalogDeck
+      client:load
+      items={caseItems}
+      missions={missions}
+      searchPlaceholder="Filtrar por biometría, RRHH, MDR, FRIA..."
+    />
   </section>
 </BaseLayout>

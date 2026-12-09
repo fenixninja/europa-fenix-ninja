@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Clock, AlertOctagon, Archive, ShieldAlert } from "lucide-react";
+import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 
 type Severity = "critical" | "death" | "standard";
 
@@ -45,6 +46,8 @@ export default function DeadlinesCalculator() {
   const [launchDate, setLaunchDate] = useState(today);
 
   const info = SEVERITY_MAP[severity];
+  const severityKeys = useMemo(() => ["critical", "death", "standard"], []);
+  const { times: sevFocusTimes, isLive: focusLive } = useFocusTimer("tool-deadlines", severity, severityKeys);
   const incidentDeadline = useMemo(() => addDays(incidentDate, info.days), [incidentDate, info.days]);
   const logsUntil = useMemo(() => addMonths(launchDate, 6), [launchDate]);
   const techDocUntil = useMemo(() => addMonths(launchDate, 120), [launchDate]);
@@ -91,7 +94,15 @@ export default function DeadlinesCalculator() {
                     <span className="text-xs font-bold text-white">{item.title}</span>
                     <span className="font-display font-bold text-xs text-crimson-500 shrink-0">{item.days} DÍAS</span>
                   </div>
-                  <div className="text-[11px] font-mono text-neutral-500 mt-1">{item.legalRef}</div>
+                  <div className="flex items-center justify-between gap-2 mt-1">
+                    <div className="text-[11px] font-mono text-neutral-500">{item.legalRef}</div>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-mono tabular-nums whitespace-nowrap">
+                      {active && <span className={`w-1.5 h-1.5 ${focusLive ? "bg-crimson-500 animate-pulse" : "bg-neutral-600"}`} />}
+                      <span className={active ? "text-white font-bold" : "text-neutral-500"}>
+                        {formatFocusTime(sevFocusTimes[key] || 0)}
+                      </span>
+                    </span>
+                  </div>
                 </button>
               );
             })}

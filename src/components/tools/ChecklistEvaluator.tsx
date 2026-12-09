@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronUp, Download, RotateCcw, Search, HelpCircle } from "lucide-react";
 import checklistsData from "../../data/generated/checklists.json";
 import DownloadGate from "../DownloadGate";
+import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 
 interface RowState {
   difficulty: string;
@@ -29,6 +30,9 @@ export default function ChecklistEvaluator() {
   const [search, setSearch] = useState("");
   const [planFilter, setPlanFilter] = useState<string>("all");
   const [openRow, setOpenRow] = useState<string | null>(null);
+
+  const checklistIds = useMemo(() => checklists.map((c) => c.id), [checklists]);
+  const { times: focusTimes, isLive: focusLive } = useFocusTimer("tool-checklists", selectedId, checklistIds);
 
   useEffect(() => {
     try {
@@ -190,12 +194,17 @@ export default function ChecklistEvaluator() {
                   : "border-neutral-800 bg-void-800 hover:border-neutral-600"
               }`}
             >
-              <div className="flex items-center justify-between text-[10px] font-mono">
+              <div className="flex items-center justify-between text-[10px] font-mono gap-1">
                 <span className={active ? "text-crimson-500" : "text-neutral-400"}>
                   {String(c.order).padStart(2, "0")} // {c.article}
                 </span>
-                <span className="text-neutral-500">
-                  {doneCount}/{c.rows_count}
+                <span className="inline-flex items-center gap-1.5 text-neutral-500 tabular-nums whitespace-nowrap">
+                  {active && <span className={`w-1.5 h-1.5 ${focusLive ? "bg-crimson-500 animate-pulse" : "bg-neutral-600"}`} />}
+                  <span className={active ? "text-white font-bold" : "text-neutral-500"}>
+                    {formatFocusTime(focusTimes[c.id] || 0)}
+                  </span>
+                  <span className="text-neutral-700">·</span>
+                  <span>{doneCount}/{c.rows_count}</span>
                 </span>
               </div>
               <div className="text-xs font-bold text-white mt-1 truncate">{c.title}</div>

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { ShieldCheck, AlertTriangle, RotateCcw } from "lucide-react";
 import riskData from "../../data/generated/risk_example.json";
 import DownloadGate from "../DownloadGate";
+import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 
 interface RiskItem {
   id: string;
@@ -33,6 +34,8 @@ export default function RiskMatrixSimulator() {
   );
 
   const activeCase = casesState[caseIdx];
+  const caseKeys = useMemo(() => casesState.map((c) => c.id), [casesState]);
+  const { times: caseFocusTimes, isLive: focusLive } = useFocusTimer("tool-risk-matrix", activeCase.id, caseKeys);
 
   const updateRisk = (riskId: string, patch: Partial<RiskItem>) => {
     setCasesState((prev) =>
@@ -86,7 +89,17 @@ export default function RiskMatrixSimulator() {
                   : "border-neutral-800 bg-void-800 text-neutral-400 hover:border-neutral-600 hover:text-white"
               }`}
             >
-              <div className="font-mono text-[10px] text-crimson-500 uppercase">{c.ria_classification}</div>
+              <div className="flex items-center justify-between gap-2">
+                <div className="font-mono text-[10px] text-crimson-500 uppercase">{c.ria_classification}</div>
+                <span className="inline-flex items-center gap-1 text-[10px] font-mono tabular-nums whitespace-nowrap">
+                  {idx === caseIdx && (
+                    <span className={`w-1.5 h-1.5 ${focusLive ? "bg-crimson-500 animate-pulse" : "bg-neutral-600"}`} />
+                  )}
+                  <span className={idx === caseIdx ? "text-white font-bold" : "text-neutral-500"}>
+                    {formatFocusTime(caseFocusTimes[c.id] || 0)}
+                  </span>
+                </span>
+              </div>
               <div className="mt-0.5">{c.name}</div>
             </button>
           ))}
