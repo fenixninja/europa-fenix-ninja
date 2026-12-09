@@ -128,7 +128,8 @@ Para medir atención real por sección y evitar barras llenas de botones con el 
 - **Cronómetro por sección (`01 Legal` · `02 Ingeniería` · `03 Práctica` · `04 P. Ciegos`):** solo avanza el reloj de la pestaña activa (con punto carmesí pulsante `●` y `tabular-nums`); al cambiar de pestaña, el contador anterior se congela y arranca el nuevo.
 - **Pausa automática real:** escucha `visibilitychange`, `blur` y `focus` del navegador para detenerse al salir de la pestaña, con persistencia local por módulo en `localStorage` (`europa_fenix_focus_time_v1`).
 - **Cápsula Total Minimalista (`● FOCUS 01:52`):** separador `:` pulsante en modo `LIVE`, micro-check verde `✓` tras `≥ 20s` de foco, barra de exploración de `2px`, atajos de teclado `1`–`4` y recursos (`Checklist Web`, `PDF`, `XLSX`) agrupados en un único botón `↓ Recursos ▾`.
-- **Telemetría Global en toda la web (`GlobalFocusHud.tsx` en `BaseLayout.astro`):** cápsula fija en el header en todas las rutas con tiempo en foco de la página actual + popover clicable con **Tiempo Total en la Web**, top 5 secciones más trabajadas con barras proporcionales y botón `Reset` (100% local). También integrado por pestaña en `HomeCommandTabs.tsx`.
+- **Telemetría Global en toda la web (`GlobalFocusHud.tsx` en `BaseLayout.astro`):** cápsula fija en el header en todas las rutas (`whitespace-nowrap`, parpadeo de `:` por opacidad sin espacios para evitar saltos de línea) con popover clicable (**Tiempo Total en la Web**, top 5 secciones y `Reset` local).
+- **Contadores de foco por tarjeta/paso en toda la plataforma:** integrados mediante `useFocusTimer` en `GuideViewer` (4 pasos), `HomeCommandTabs` (3 pestañas), `InteractiveCatalogDeck` (`/guias` y `/casos`), `FenixAlertBoard` (tarjetas de `/puntos-ciegos` y `04 P. Ciegos`), `ChecklistEvaluator` (12 tarjetas), `RiskMatrixSimulator` (casos 05.01), `RIAClassifier` (paso actual vs total) y `DeadlinesCalculator` (severidades Art. 73).
 
 ---
 

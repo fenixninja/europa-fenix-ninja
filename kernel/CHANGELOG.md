@@ -1,5 +1,10 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v1.8.1 — 2026-12-09
+- Contadores de foco en vivo (`useFocusTimer`) extendidos a nivel de tarjeta/paso en toda la plataforma: `InteractiveCatalogDeck` (`/guias` y `/casos`), `FenixAlertBoard`, `ChecklistEvaluator`, `RiskMatrixSimulator`, `RIAClassifier` y `DeadlinesCalculator`.
+- Página `/casos` migrada al Cockpit reutilizable `InteractiveCatalogDeck` para eliminar scroll largo y añadir filtros por sector y foco en vivo por caso.
+- Corrección responsive del header (`max-w-[1440px]`, `whitespace-nowrap`, parpadeo de `:` por opacidad) para evitar saltos de línea en `GlobalFocusHud` y CTA `Diagnosticar IA`.
+
 ## v1.8.0 — 2026-12-09
 - Telemetría de foco global en todas las páginas mediante `GlobalFocusHud.tsx` montado en `BaseLayout.astro`: cápsula táctica en el header con LED `LIVE`/`PAUSA`, tiempo de foco por página y popover desplegable con tiempo total web, top 5 secciones visitadas y botón `Reset` (`100% localStorage`).
 - Integración de `useFocusTimer` también en las 3 pestañas de `HomeCommandTabs.tsx` (`Suite`, `Plazos 2025–2030`, `Puntos Ciegos`).
