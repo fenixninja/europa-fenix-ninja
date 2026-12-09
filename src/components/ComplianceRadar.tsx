@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Crosshair, ShieldAlert, Zap, RotateCcw, X } from "lucide-react";
+import { ArrowRight, Crosshair, ShieldAlert, Zap, RotateCcw, X, Download } from "lucide-react";
 import {
   RADAR_AXES,
   computeLiveRadarScores,
   saveExpressRadar,
 } from "../lib/radarProgress";
+import { downloadExecutiveReportMd } from "../lib/executiveReport";
 
 export interface RadarPreset {
   id: string;
@@ -389,7 +390,15 @@ export default function ComplianceRadar() {
               <ShieldAlert className="w-3.5 h-3.5" />
               Brecha #1: <strong className="text-white">{weakestAxis.axis.label} ({weakestAxis.score}%)</strong>
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={downloadExecutiveReportMd}
+                className="inline-flex items-center gap-1 text-[10px] font-mono uppercase text-crimson-400 hover:text-white transition-colors cursor-pointer"
+                title="Descargar Informe Ejecutivo Completo (.md)"
+              >
+                <Download className="w-3 h-3" /> Informe .MD
+              </button>
               <button
                 type="button"
                 onClick={startExpress}

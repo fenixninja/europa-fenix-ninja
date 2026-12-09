@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from "react";
 import { ShieldAlert, CheckCircle2, RotateCcw, Download, AlertTriangle, ArrowRight } from "lucide-react";
 import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
+import ComplianceRadar from "../ComplianceRadar";
+import FenixMicroViz from "../FenixMicroViz";
 
 interface Answers {
   excluded: "no" | "yes" | null;
@@ -327,9 +329,12 @@ export default function RIAClassifier() {
               </div>
             </div>
 
-            <h2 className="font-display font-bold text-xl sm:text-2xl text-white uppercase tracking-tight mb-6">
-              {summary.level}
-            </h2>
+            <div className="flex items-center justify-between gap-4 mb-6">
+              <h2 className="font-display font-bold text-xl sm:text-2xl text-white uppercase tracking-tight">
+                {summary.level}
+              </h2>
+              <FenixMicroViz variant="pyramid" className="hidden sm:block" />
+            </div>
 
             {a.reclassified === "yes" && (
               <div className="mb-6 border border-crimson-500/60 bg-crimson-600/15 p-4 flex items-start gap-3">
@@ -387,6 +392,9 @@ export default function RIAClassifier() {
               </a>
             </div>
           </div>
+
+          {/* Live Compliance Radar */}
+          <ComplianceRadar />
         </div>
       )}
     </div>

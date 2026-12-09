@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from "react";
-import { ShieldCheck, AlertTriangle, RotateCcw } from "lucide-react";
+import { ShieldCheck, AlertTriangle, RotateCcw, Download } from "lucide-react";
 import riskData from "../../data/generated/risk_example.json";
 import DownloadGate from "../DownloadGate";
+import FenixMicroViz from "../FenixMicroViz";
 import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 
 interface RiskItem {
@@ -73,6 +74,34 @@ export default function RiskMatrixSimulator() {
     }).length;
   }, [activeCase, mode]);
 
+  const exportMarkdown = () => {
+    const lines = [
+      `# Simulación Matriz de Riesgos Art. 9 — ${activeCase.name}`,
+      ``,
+      `- **Clasificación RIA:** ${activeCase.ria_classification}`,
+      `- **Umbral de apetito al riesgo:** <= ${activeCase.appetite_threshold}`,
+      `- **Vista activa:** ${mode === "inherent" ? "Inherente" : "Residual"} (${overThreshold}/${activeCase.risks.length} sobre umbral)`,
+      ``,
+      `| ID | Componente | Amenaza | Inherente (I×P) | Residual (I×P) | Estado Residual |`,
+      `| :--- | :--- | :--- | :---: | :---: | :---: |`,
+      ...activeCase.risks.map((r) => {
+        const inh = r.inherent_impact * r.inherent_prob;
+        const res = r.residual_impact * r.residual_prob;
+        return `| ${r.id} | ${r.component} | ${r.threat.replace(/\|/g, "/")} | ${inh} (${r.inherent_impact}x${r.inherent_prob}) | ${res} (${r.residual_impact}x${r.residual_prob}) | ${res <= activeCase.appetite_threshold ? "Aceptable" : "Sobre umbral"} |`;
+      }),
+      ``,
+      `---`,
+      `*Generado localmente en tu navegador — europa.fenix.ninja*`,
+    ];
+    const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `matriz-riesgos-${activeCase.id}.md`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-8">
       {/* Case Switcher */}
@@ -104,12 +133,19 @@ export default function RiskMatrixSimulator() {
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={exportMarkdown}
+            className="inline-flex items-center gap-1.5 border border-crimson-600/60 bg-crimson-600/10 px-3 py-1.5 text-xs font-mono uppercase text-crimson-500 hover:bg-crimson-600 hover:text-white transition-colors cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" /> Exportar .MD
+          </button>
           <DownloadGate assetId={riskData.download_id} label="Excel 05.01" compact />
           <button
             type="button"
             onClick={resetCase}
-            className="inline-flex items-center gap-1 border border-neutral-800 px-3 py-1.5 text-xs font-mono uppercase text-neutral-400 hover:border-crimson-600 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1 border border-neutral-800 px-3 py-1.5 text-xs font-mono uppercase text-neutral-400 hover:border-crimson-600 hover:text-white transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Reset
           </button>
@@ -120,14 +156,17 @@ export default function RiskMatrixSimulator() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 card-cyber p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div>
-              <h2 className="font-display font-bold text-sm uppercase tracking-wider text-white">
-                Matriz 5×5 (Impacto × Probabilidad)
-              </h2>
-              <p className="text-xs text-neutral-400">
-                Apetito al riesgo máximo aceptable:{" "}
-                <strong className="text-green-500">≤ {activeCase.appetite_threshold}</strong>
-              </p>
+            <div className="flex items-center gap-3">
+              <FenixMicroViz variant="heatmap" className="hidden sm:block" />
+              <div>
+                <h2 className="font-display font-bold text-sm uppercase tracking-wider text-white">
+                  Matriz 5×5 (Impacto × Probabilidad)
+                </h2>
+                <p className="text-xs text-neutral-400">
+                  Apetito al riesgo máximo aceptable:{" "}
+                  <strong className="text-green-500">≤ {activeCase.appetite_threshold}</strong>
+                </p>
+              </div>
             </div>
             <div className="inline-flex border border-neutral-800 p-0.5 bg-void-900">
               <button

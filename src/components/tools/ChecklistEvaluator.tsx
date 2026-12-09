@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { ChevronDown, ChevronUp, Download, RotateCcw, Search, HelpCircle } from "lucide-react";
+import { ChevronDown, ChevronUp, Download, RotateCcw, Search, HelpCircle, Crosshair } from "lucide-react";
 import checklistsData from "../../data/generated/checklists.json";
 import DownloadGate from "../DownloadGate";
+import ComplianceRadar from "../ComplianceRadar";
+import FenixMicroViz from "../FenixMicroViz";
 import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 
 interface RowState {
@@ -30,6 +32,7 @@ export default function ChecklistEvaluator() {
   const [search, setSearch] = useState("");
   const [planFilter, setPlanFilter] = useState<string>("all");
   const [openRow, setOpenRow] = useState<string | null>(null);
+  const [showRadar, setShowRadar] = useState<boolean>(false);
 
   const checklistIds = useMemo(() => checklists.map((c) => c.id), [checklists]);
   const { times: focusTimes, isLive: focusLive } = useFocusTimer("tool-checklists", selectedId, checklistIds);
@@ -62,6 +65,7 @@ export default function ChecklistEvaluator() {
       };
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        window.dispatchEvent(new CustomEvent("guide-progress-updated"));
       } catch {
         // Ignore quota errors
       }
@@ -165,6 +169,7 @@ export default function ChecklistEvaluator() {
       for (const row of current.rows) delete next[row.row_id];
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        window.dispatchEvent(new CustomEvent("guide-progress-updated"));
       } catch {
         // Ignore
       }
@@ -216,19 +221,33 @@ export default function ChecklistEvaluator() {
       {/* Dashboard Summary */}
       <div className="card-cyber p-5 sm:p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <div className="text-xs font-mono text-crimson-500 uppercase">
-              {current.article} // Guía {current.guide_num} // {current.rows_count} cruces Apartado × MG
+          <div className="flex items-center gap-4">
+            <FenixMicroViz variant="ring" value={stats.pct} />
+            <div>
+              <div className="text-xs font-mono text-crimson-500 uppercase">
+                {current.article} // Guía {current.guide_num} // {current.rows_count} cruces Apartado × MG
+              </div>
+              <h2 className="font-display font-bold text-lg sm:text-xl text-white uppercase tracking-tight mt-1">
+                {current.title}
+              </h2>
             </div>
-            <h2 className="font-display font-bold text-lg sm:text-xl text-white uppercase tracking-tight mt-1">
-              {current.title}
-            </h2>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              onClick={() => setShowRadar((r) => !r)}
+              className={`inline-flex items-center gap-1.5 border px-3 py-2 text-xs font-mono uppercase transition-colors cursor-pointer ${
+                showRadar
+                  ? "border-crimson-600 bg-crimson-600 text-white font-bold"
+                  : "border-neutral-800 bg-void-900 text-neutral-300 hover:border-crimson-600 hover:text-white"
+              }`}
+            >
+              <Crosshair className="w-3.5 h-3.5" /> {showRadar ? "Ocultar Radar" : "Ver Radar"}
+            </button>
+            <button
+              type="button"
               onClick={exportMarkdown}
-              className="inline-flex items-center gap-1.5 border border-crimson-600/60 bg-crimson-600/10 px-3.5 py-2 text-xs font-mono uppercase text-crimson-500 hover:bg-crimson-600 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 border border-crimson-600/60 bg-crimson-600/10 px-3.5 py-2 text-xs font-mono uppercase text-crimson-500 hover:bg-crimson-600 hover:text-white transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" /> Exportar Informe (.md)
             </button>
@@ -245,6 +264,12 @@ export default function ChecklistEvaluator() {
         </div>
 
         {/* Metrics & Adaptation Plan Bar */}
+        {showRadar && (
+          <div className="pt-2">
+            <ComplianceRadar />
+          </div>
+        )}
+
         <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 text-center">
           <div className="bg-void-900 border border-neutral-800 p-3">
             <div className="font-display font-bold text-lg text-white">{stats.pct}%</div>

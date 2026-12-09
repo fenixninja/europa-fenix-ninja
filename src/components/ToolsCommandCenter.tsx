@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Clock, ShieldCheck, Sparkles, CheckCircle2, FileDown } from "lucide-react";
+import { ArrowRight, Clock, ShieldCheck, Sparkles, CheckCircle2, FileDown, Crosshair, ClipboardCheck, Flame } from "lucide-react";
 import { CHECKLIST_STORAGE_KEY } from "../lib/radarProgress";
 import { formatFocusTime, getAllFocusBreakdown, useFocusTimer } from "../lib/useFocusTimer";
+import { downloadExecutiveReportMd } from "../lib/executiveReport";
+import FenixMicroViz, { type MicroVizVariant } from "./FenixMicroViz";
 
 interface ToolSpec {
   id: "clasificador" | "checklists" | "matriz" | "plazos";
@@ -89,73 +91,17 @@ const TOOLS: ToolSpec[] = [
 ];
 
 const PAINS = [
-  { id: "risk", label: "🎯 ¿Mi IA es Alto Riesgo?", targetTool: "clasificador" as const },
-  { id: "audit", label: "📋 Auditar mis 508 medidas", targetTool: "checklists" as const },
-  { id: "crisis", label: "🔥 Simular riesgos / plazos 2-10-15d", targetTool: "matriz" as const },
+  { id: "risk", label: "¿Mi IA es Alto Riesgo?", Icon: Crosshair, targetTool: "clasificador" as const },
+  { id: "audit", label: "Auditar mis 508 medidas", Icon: ClipboardCheck, targetTool: "checklists" as const },
+  { id: "crisis", label: "Simular riesgos / plazos 2-10-15d", Icon: Flame, targetTool: "matriz" as const },
 ];
 
-function MiniGraphic({ id, checklistPct }: { id: ToolSpec["id"]; checklistPct: number }) {
-  if (id === "clasificador") {
-    return (
-      <svg viewBox="0 0 88 52" className="w-20 h-12 shrink-0" aria-hidden="true">
-        <polygon points="44,4 54,15 34,15" fill="#EF4444" />
-        <polygon points="32,18 56,18 64,28 24,28" fill="#DC2626" fillOpacity="0.85" />
-        <polygon points="22,31 66,31 74,40 14,40" fill="#7F1D1D" fillOpacity="0.8" />
-        <polygon points="12,43 76,43 82,50 6,50" fill="#262626" />
-      </svg>
-    );
-  }
-  if (id === "checklists") {
-    const r = 19;
-    const c = 2 * Math.PI * r;
-    const dash = c - (Math.max(4, checklistPct) / 100) * c;
-    return (
-      <svg viewBox="0 0 52 52" className="w-12 h-12 shrink-0" aria-hidden="true">
-        <circle cx="26" cy="26" r={r} fill="none" stroke="#262626" strokeWidth="4" />
-        <circle
-          cx="26"
-          cy="26"
-          r={r}
-          fill="none"
-          stroke="#DC2626"
-          strokeWidth="4"
-          strokeDasharray={c}
-          strokeDashoffset={dash}
-          transform="rotate(-90 26 26)"
-        />
-        <text x="26" y="29" textAnchor="middle" className="fill-white text-[10px] font-mono font-bold">
-          {checklistPct}%
-        </text>
-      </svg>
-    );
-  }
-  if (id === "matriz") {
-    const cells = [
-      "#F59E0B", "#DC2626", "#EF4444",
-      "#22C55E", "#F59E0B", "#DC2626",
-      "#22C55E", "#22C55E", "#F59E0B",
-    ];
-    return (
-      <svg viewBox="0 0 52 52" className="w-12 h-12 shrink-0" aria-hidden="true">
-        {cells.map((col, i) => {
-          const x = (i % 3) * 16 + 3;
-          const y = Math.floor(i / 3) * 16 + 3;
-          return <rect key={i} x={x} y={y} width="13" height="13" fill={col} fillOpacity="0.55" stroke="#171717" />;
-        })}
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 76 48" className="w-16 h-11 shrink-0" aria-hidden="true">
-      <rect x="4" y="6" width="22" height="8" fill="#EF4444" />
-      <text x="30" y="13" className="fill-neutral-300 text-[8px] font-mono">2d</text>
-      <rect x="4" y="20" width="42" height="8" fill="#DC2626" />
-      <text x="50" y="27" className="fill-neutral-300 text-[8px] font-mono">10d</text>
-      <rect x="4" y="34" width="58" height="8" fill="#525252" />
-      <text x="65" y="41" className="fill-neutral-400 text-[8px] font-mono">15d</text>
-    </svg>
-  );
-}
+const VIZ_MAP: Record<ToolSpec["id"], MicroVizVariant> = {
+  clasificador: "pyramid",
+  checklists: "ring",
+  matriz: "heatmap",
+  plazos: "bars",
+};
 
 export default function ToolsCommandCenter() {
   const [selectedId, setSelectedId] = useState<ToolSpec["id"]>("clasificador");
@@ -196,25 +142,38 @@ export default function ToolsCommandCenter() {
           <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-500 inline-flex items-center gap-1 mr-1">
             <Sparkles className="w-3 h-3 text-crimson-500" /> ¿QUÉ NECESITAS HOY?:
           </span>
-          {PAINS.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => setSelectedId(p.targetTool)}
-              className={`px-3 py-1.5 text-[11px] font-mono uppercase border transition-colors cursor-pointer ${
-                activeTool.painId === p.id
-                  ? "border-crimson-600 bg-crimson-600/20 text-white font-bold"
-                  : "border-neutral-800 bg-void-900 text-neutral-300 hover:border-crimson-600/60 hover:text-white"
-              }`}
-            >
-              {p.label}
-            </button>
-          ))}
+          {PAINS.map((p) => {
+            const PIcon = p.Icon;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => setSelectedId(p.targetTool)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-mono uppercase border transition-colors cursor-pointer ${
+                  activeTool.painId === p.id
+                    ? "border-crimson-600 bg-crimson-600/20 text-white font-bold"
+                    : "border-neutral-800 bg-void-900 text-neutral-300 hover:border-crimson-600/60 hover:text-white"
+                }`}
+              >
+                <PIcon className="w-3.5 h-3.5 text-crimson-500" />
+                {p.label}
+              </button>
+            );
+          })}
         </div>
 
-        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase text-green-400">
-          <ShieldCheck className="w-3.5 h-3.5" /> 100% Client-Side · 0 datos a terceros
-        </span>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={downloadExecutiveReportMd}
+            className="inline-flex items-center gap-1.5 border border-crimson-600/50 bg-crimson-600/10 hover:bg-crimson-600 px-3 py-1.5 text-[10px] font-mono uppercase font-bold text-crimson-400 hover:text-white transition-colors cursor-pointer"
+          >
+            <FileDown className="w-3.5 h-3.5" /> Informe Global .MD
+          </button>
+          <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono uppercase text-green-400">
+            <ShieldCheck className="w-3.5 h-3.5" /> 100% Client-Side
+          </span>
+        </div>
       </div>
 
       {/* Main Split: Left 4 Interactive Tool Cards + Right Sticky Inspection Console */}
@@ -266,7 +225,7 @@ export default function ToolsCommandCenter() {
                       </h2>
                     </div>
 
-                    <MiniGraphic id={t.id} checklistPct={checklistPct} />
+                    <FenixMicroViz variant={VIZ_MAP[t.id]} value={checklistPct} />
                   </div>
 
                   <p className="text-xs text-neutral-300 leading-relaxed">{t.hook}</p>

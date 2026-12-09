@@ -138,4 +138,11 @@ Para medir atención real por sección y evitar barras llenas de botones con el 
 Para convertir listas largas de riesgos u omisiones en una herramienta interactiva a ancho completo (`2` columnas en `lg+`), se ha creado el componente reutilizable [src/components/FenixAlertBoard.tsx](../src/components/FenixAlertBoard.tsx) (usado en la pestaña `04 P. Ciegos` de los 16 módulos y en `/puntos-ciegos`):
 - **Parseo inteligente (`parseMarkdownAlerts`):** transforma listas Markdown en tarjetas tácticas con chips técnicos extraídos automáticamente (`prEN 18286`, `ISO 42001`, `RGPD`, `Art. XX`).
 - **Triaje en 1 clic (`localStorage`):** botones `⚠ Me afecta` (ilumina en carmesí con glow + cuenta en barra de exposición) y `✓ Cubierto` (atenúa en verde para limpiar ruido).
-- **Filtros y exportación inmediata:** `Todos` · `Omisiones` · `Lagunas` · `⚠ Me afecta` · `Pendientes` + botón **`Copiar .MD`** listo para pegar en Jira, Notion o correo.
+- **Filtros y exportación inmediata:** `Todos` · `Omisiones` · `Lagunas` · `Me afecta` · `Pendientes` + botón **`Copiar .MD`** listo para pegar en Jira, Notion o correo.
+
+---
+
+## 11. Regla Cero Emojis + Micro-Gráficos SVG Fenix (`FenixMicroViz`)
+
+- **Prohibido usar emojis en la interfaz (`src/`):** cualquier icono o indicador visual debe construirse con **Lucide Icons** o con **micro-gráficos SVG propios** de estilo `void` + `crimson` definidos en [src/components/FenixMicroViz.tsx](../src/components/FenixMicroViz.tsx) (`pyramid`, `ring`, `heatmap`, `bars`, `shield-matrix`).
+- **Entregables en todas las herramientas:** las 4 herramientas (`/herramientas/*`) exportan informe `.MD` en local, muestran el `<ComplianceRadar />` en vivo en Clasificador y Checklists, y ofrecen descarga del **Informe Ejecutivo Global** (`src/lib/executiveReport.ts`) combinando Radar, módulos dominados, checklists, puntos ciegos y tiempo de foco.

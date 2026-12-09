@@ -260,13 +260,13 @@ export default function FenixAlertBoard({ storageKey, items, contextTitle = "Pun
             <button
               type="button"
               onClick={() => setFilter("affected")}
-              className={`px-2.5 py-1 text-[11px] font-mono uppercase border transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono uppercase border transition-colors cursor-pointer ${
                 filter === "affected"
                   ? "border-crimson-500 bg-crimson-600/25 text-crimson-300 font-bold"
                   : "border-neutral-800 bg-void-900 text-crimson-500 hover:border-crimson-600"
               }`}
             >
-              ⚠ Me afecta ({counts.affected})
+              <AlertTriangle className="w-3 h-3" /> Me afecta ({counts.affected})
             </button>
             <button
               type="button"
@@ -444,24 +444,24 @@ export default function FenixAlertBoard({ storageKey, items, contextTitle = "Pun
                     <button
                       type="button"
                       onClick={() => setItemStatus(item.id, "affected")}
-                      className={`px-2.5 py-1 text-[10px] font-mono font-bold uppercase border transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-mono font-bold uppercase border transition-colors cursor-pointer ${
                         isAffected
                           ? "border-crimson-500 bg-crimson-600 text-white"
                           : "border-neutral-800 bg-void-900 text-neutral-300 hover:border-crimson-600 hover:text-crimson-400"
                       }`}
                     >
-                      ⚠ Me afecta
+                      <AlertTriangle className="w-3 h-3" /> Me afecta
                     </button>
                     <button
                       type="button"
                       onClick={() => setItemStatus(item.id, "covered")}
-                      className={`px-2.5 py-1 text-[10px] font-mono font-bold uppercase border transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-mono font-bold uppercase border transition-colors cursor-pointer ${
                         isCovered
                           ? "border-green-500 bg-green-500/20 text-green-400"
                           : "border-neutral-800 bg-void-900 text-neutral-400 hover:border-green-500/60 hover:text-green-400"
                       }`}
                     >
-                      ✓ Cubierto
+                      <Check className="w-3 h-3" /> Cubierto
                     </button>
                   </div>
                 </div>

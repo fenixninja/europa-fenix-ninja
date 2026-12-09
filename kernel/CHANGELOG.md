@@ -1,5 +1,10 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v1.9.1 — 2026-12-09
+- Regla **Cero Emojis** aplicada en todo `src/` (sustituidos por iconos Lucide y micro-gráficos SVG propios en la librería reutilizable `src/components/FenixMicroViz.tsx`: `pyramid`, `ring`, `heatmap`, `bars`, `shield-matrix`).
+- Exportación `.MD` añadida también en `RiskMatrixSimulator.tsx` y `DeadlinesCalculator.tsx` (100% de herramientas con entregable descargable).
+- `<ComplianceRadar />` integrado en vivo en `RIAClassifier.tsx` (al completar diagnóstico) y en `ChecklistEvaluator.tsx` (toggle `Ver Radar`), más nuevo exportador unificado `src/lib/executiveReport.ts` (`Informe Global .MD`) en el Radar y `/herramientas`.
+
 ## v1.9.0 — 2026-12-09
 - Rediseño interactivo de `/herramientas` como Arsenal en 1 pantalla (`ToolsCommandCenter.tsx`): accesos rápidos por dolor, 4 tarjetas con mini-gráficos SVG únicos (pirámide de riesgo, anillo circular de progreso real `X/508`, mini-heatmap 5×5, barras de plazos `2d/10d/15d`), focus timers individuales y Consola de Inspección sticky.
 - Generado el audio `public/audio/herramientas.mp3` con voz clonada `Fenix` (`eleven_v4` + subtítulos Reel) integrado en `/herramientas`.

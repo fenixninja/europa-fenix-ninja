@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
-import { Clock, AlertOctagon, Archive, ShieldAlert } from "lucide-react";
+import { Clock, AlertOctagon, Archive, ShieldAlert, Download } from "lucide-react";
+import FenixMicroViz from "../FenixMicroViz";
 import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 
 type Severity = "critical" | "death" | "standard";
@@ -52,15 +53,45 @@ export default function DeadlinesCalculator() {
   const logsUntil = useMemo(() => addMonths(launchDate, 6), [launchDate]);
   const techDocUntil = useMemo(() => addMonths(launchDate, 120), [launchDate]);
 
+  const exportMarkdown = () => {
+    const md = [
+      `# Calendario de Plazos Legales EU AI Act (europa.fenix.ninja)`,
+      ``,
+      `## 1. Notificación de Incidente Grave (${info.legalRef})`,
+      `- **Tipo:** ${info.title}`,
+      `- **Fecha de detección:** ${incidentDate}`,
+      `- **Plazo máximo:** ${info.days} días naturales`,
+      `- **Fecha límite máxima:** ${incidentDeadline}`,
+      ``,
+      `## 2. Retención Obligatoria`,
+      `- **Fecha de puesta en mercado / registro:** ${launchDate}`,
+      `- **Logs automáticos (Arts. 12, 19 y 26.6 — mínimo 6 meses):** conservar hasta ${logsUntil}`,
+      `- **Documentación técnica Anexo IV y Declaración UE (Art. 18 — 10 años):** conservar hasta ${techDocUntil}`,
+      ``,
+      `---`,
+      `*Generado localmente en tu navegador — europa.fenix.ninja*`,
+    ].join("\n");
+    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "plazos-incidentes-eu-ai-act.md";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* Incidentes Graves Art. 73 */}
       <div className="card-cyber p-6 space-y-5">
-        <div className="flex items-center gap-2.5">
-          <AlertOctagon className="w-5 h-5 text-crimson-500" />
-          <h2 className="font-display font-bold text-sm uppercase tracking-wider text-white">
-            Notificación de Incidentes Graves (Art. 73)
-          </h2>
+        <div className="flex items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2.5">
+            <AlertOctagon className="w-5 h-5 text-crimson-500 shrink-0" />
+            <h2 className="font-display font-bold text-sm uppercase tracking-wider text-white">
+              Notificación de Incidentes Graves (Art. 73)
+            </h2>
+          </div>
+          <FenixMicroViz variant="bars" className="hidden sm:block" />
         </div>
 
         <div className="space-y-4">
@@ -170,6 +201,14 @@ export default function DeadlinesCalculator() {
               depósito ante notario de credenciales ante riesgo de quiebra.
             </p>
           </div>
+
+          <button
+            type="button"
+            onClick={exportMarkdown}
+            className="w-full inline-flex items-center justify-center gap-2 border border-crimson-600/60 bg-crimson-600/10 hover:bg-crimson-600 px-4 py-2.5 text-xs font-mono uppercase font-bold text-crimson-400 hover:text-white transition-colors cursor-pointer"
+          >
+            <Download className="w-4 h-4" /> Exportar Calendario Legal (.md)
+          </button>
         </div>
       </div>
     </div>
