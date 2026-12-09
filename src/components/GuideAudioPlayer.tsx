@@ -110,6 +110,7 @@ export default function GuideAudioPlayer({
 }: Props) {
   const instanceId = useId();
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const prevUrlRef = useRef<string>(audioUrl);
   const listenedFiredRef = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -221,22 +222,40 @@ export default function GuideAudioPlayer({
     };
   }, [audioUrl]);
 
-  // Reset when track changes & auto-play seamlessly (with first-interaction unlock fallback)
+  // Reset when track changes & auto-play seamlessly (with canplay retry + first-interaction unlock fallback)
   useEffect(() => {
     const el = audioRef.current;
     if (!el) return;
     let cancelled = false;
     listenedFiredRef.current = false;
-    el.pause();
-    el.currentTime = 0;
-    setCurrentTime(0);
-    setPlaying(false);
-    setWaitingUnlock(false);
-    onPlayingChange?.(false);
-    el.load();
+
+    const urlChanged = prevUrlRef.current !== audioUrl;
+    prevUrlRef.current = audioUrl;
+
+    if (urlChanged) {
+      el.pause();
+      el.currentTime = 0;
+      setCurrentTime(0);
+      setPlaying(false);
+      setWaitingUnlock(false);
+      onPlayingChange?.(false);
+      el.load();
+    }
+
+    const stopOnNav = () => {
+      cancelled = true;
+      el.pause();
+    };
+    document.addEventListener("astro:before-swap", stopOnNav, { once: true });
 
     const shouldAutoPlay = autoPlaySignal > 0 || (autoPlayOnMount && readAutoVoicePref());
-    if (!shouldAutoPlay) return;
+    if (!shouldAutoPlay) {
+      return () => {
+        cancelled = true;
+        document.removeEventListener("astro:before-swap", stopOnNav);
+        el.pause();
+      };
+    }
 
     const unlockAndPlay = () => {
       window.removeEventListener("pointerdown", unlockAndPlay);
@@ -255,8 +274,14 @@ export default function GuideAudioPlayer({
       if (cancelled || !audioRef.current) return;
       const promise = audioRef.current.play();
       if (promise !== undefined) {
-        promise.catch(() => {
+        promise.catch((err: unknown) => {
           if (cancelled) return;
+          const name = err instanceof Error ? err.name : "";
+          if (name === "AbortError" && audioRef.current) {
+            // Audio still loading: retry cleanly as soon as it can play
+            audioRef.current.addEventListener("canplay", tryPlay, { once: true });
+            return;
+          }
           setPlaying(false);
           setWaitingUnlock(true);
           window.addEventListener("pointerdown", unlockAndPlay, { once: true });
@@ -265,10 +290,17 @@ export default function GuideAudioPlayer({
       }
     };
 
-    tryPlay();
+    if (el.readyState >= 2) {
+      tryPlay();
+    } else {
+      el.addEventListener("canplay", tryPlay, { once: true });
+      tryPlay();
+    }
 
     return () => {
       cancelled = true;
+      el.removeEventListener("canplay", tryPlay);
+      document.removeEventListener("astro:before-swap", stopOnNav);
       window.removeEventListener("pointerdown", unlockAndPlay);
       window.removeEventListener("keydown", unlockAndPlay);
       el.pause();
@@ -338,7 +370,7 @@ export default function GuideAudioPlayer({
 
   return (
     <div className={`border border-crimson-600/50 bg-void-800 ${compact ? "p-4" : "p-5"} shadow-[0_0_24px_rgba(220,38,38,0.12)] animate-fade-in-up`}>
-      <audio ref={audioRef} src={audioUrl} preload="metadata" />
+      <audio ref={audioRef} src={audioUrl} preload="auto" />
 
       <div className={`flex flex-col ${compact ? "gap-3" : "md:flex-row md:items-center justify-between gap-4"}`}>
         <div className="flex items-center gap-3.5 min-w-0">
