@@ -178,14 +178,27 @@ export default function ComplianceRadar() {
             </div>
           </div>
         </div>
-        <div className="text-right shrink-0">
-          <div className="font-display font-bold text-lg text-crimson-500 leading-none">{avgScore}%</div>
-          <div className="text-[9px] font-mono uppercase text-neutral-500">MADUREZ</div>
+        <div className="text-right shrink-0 space-y-1">
+          <div className="flex items-baseline justify-end gap-1.5">
+            <span className="font-display font-bold text-lg text-crimson-500 leading-none tabular-nums">{avgScore}%</span>
+            <span className="text-[9px] font-mono uppercase text-neutral-500">MADUREZ</span>
+          </div>
+          {/* 6-Pillar Micro-LED Status Strip */}
+          <div className="flex items-center justify-end gap-1" title="Estado LED de los 6 pilares">
+            {RADAR_AXES.map((ax) => {
+              const v = currentValues[ax.id] ?? 0;
+              const col = v >= 70 ? "bg-green-500" : v >= 40 ? "bg-amber-500" : "bg-crimson-500 shadow-[0_0_6px_rgba(239,68,68,0.8)]";
+              return <span key={ax.id} className={`w-2.5 h-1.5 ${col} transition-colors duration-300`} title={`${ax.label}: ${v}%`} />;
+            })}
+          </div>
         </div>
       </div>
 
-      {/* Mode Switcher */}
-      <div className="grid grid-cols-4 gap-1">
+      {/* Mode Switcher — Split-Channel Spotlight Dock */}
+      <div
+        data-spotlight-dock
+        className="fenix-spotlight grid grid-cols-4 border border-neutral-800 bg-void-900 divide-x divide-neutral-800"
+      >
         {PRESETS.map((p) => (
           <button
             key={p.id}
@@ -194,10 +207,10 @@ export default function ComplianceRadar() {
               setExpressOpen(false);
               setActiveMode(p.id);
             }}
-            className={`px-2 py-1.5 text-[10px] font-mono uppercase tracking-wider border transition-colors cursor-pointer truncate ${
+            className={`relative z-10 px-2 py-2 text-[10px] font-mono uppercase tracking-wider transition-colors cursor-pointer truncate ${
               !expressOpen && activeMode === p.id
-                ? "border-crimson-600 bg-crimson-600 text-white font-bold"
-                : "border-neutral-800 bg-void-900 text-neutral-400 hover:border-crimson-600/60 hover:text-white"
+                ? "bg-crimson-600 text-white font-bold shadow-[0_0_16px_rgba(220,38,38,0.4)]"
+                : "text-neutral-400 hover:bg-crimson-600/15 hover:text-white"
             }`}
           >
             {p.label}
@@ -209,10 +222,10 @@ export default function ComplianceRadar() {
             setExpressOpen(false);
             setActiveMode("real");
           }}
-          className={`px-2 py-1.5 text-[10px] font-mono uppercase tracking-wider border transition-colors cursor-pointer truncate ${
+          className={`relative z-10 px-2 py-2 text-[10px] font-mono uppercase tracking-wider transition-colors cursor-pointer truncate ${
             expressOpen || activeMode === "real"
-              ? "border-white bg-white text-void-900 font-bold"
-              : "border-neutral-800 bg-void-900 text-neutral-400 hover:border-white hover:text-white"
+              ? "bg-white text-void-900 font-bold"
+              : "text-neutral-400 hover:bg-white/10 hover:text-white"
           }`}
           title="Tu estado real guardado en este navegador"
         >
@@ -236,7 +249,33 @@ export default function ComplianceRadar() {
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
+            <linearGradient id="radar-sweep-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#EF4444" stopOpacity="0.34" />
+              <stop offset="100%" stopColor="#DC2626" stopOpacity="0" />
+            </linearGradient>
+            <clipPath id="radar-hex-clip">
+              <polygon
+                points={RADAR_AXES.map((_, idx) => {
+                  const p = polarToCartesian(cx, cy, maxR, getAxisAngle(idx));
+                  return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+                }).join(" ")}
+              />
+            </clipPath>
           </defs>
+
+          {/* Rotating 360° Tactical Sonar Sweep clipped inside hexagon */}
+          <g clipPath="url(#radar-hex-clip)">
+            <g
+              className="animate-[spin_9s_linear_infinite]"
+              style={{ transformOrigin: `${cx}px ${cy}px` }}
+            >
+              <path
+                d={`M ${cx} ${cy} L ${cx} ${cy - maxR} A ${maxR} ${maxR} 0 0 1 ${cx + maxR * 0.78} ${cy - maxR * 0.62} Z`}
+                fill="url(#radar-sweep-grad)"
+              />
+              <line x1={cx} y1={cy} x2={cx} y2={cy - maxR} stroke="#EF4444" strokeOpacity="0.6" strokeWidth="1.2" />
+            </g>
+          </g>
 
           {rings.map((ring) => {
             const pts = RADAR_AXES.map((_, idx) => {
@@ -248,8 +287,10 @@ export default function ComplianceRadar() {
                 key={ring}
                 points={pts}
                 fill="none"
-                stroke={ring === 100 ? "#404040" : "#262626"}
-                strokeWidth={ring === 100 ? "1.2" : "0.8"}
+                stroke={ring === 100 ? "#404040" : ring === 50 ? "#DC2626" : "#262626"}
+                strokeOpacity={ring === 50 ? "0.38" : "1"}
+                strokeDasharray={ring === 50 ? "3 3" : undefined}
+                strokeWidth={ring === 100 ? "1.2" : "0.9"}
               />
             );
           })}
@@ -295,6 +336,16 @@ export default function ComplianceRadar() {
                 onMouseLeave={() => setHoveredAxis(null)}
                 className="cursor-pointer group"
               >
+                {isWeak && (
+                  <circle
+                    cx={nodePt.x}
+                    cy={nodePt.y}
+                    r={10}
+                    fill="#EF4444"
+                    fillOpacity="0.28"
+                    className="animate-pulse"
+                  />
+                )}
                 <circle
                   cx={nodePt.x}
                   cy={nodePt.y}

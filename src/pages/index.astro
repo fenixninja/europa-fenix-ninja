@@ -110,9 +110,14 @@ const tools = [
             </a>
             <a
               href="/descargas"
-              class="inline-flex items-center gap-1.5 border border-neutral-800 bg-void-800 px-4 py-3 text-[11px] font-mono uppercase tracking-widest text-neutral-300 hover:border-crimson-600 hover:text-white transition-colors"
+              class="fenix-border-beam inline-block transition-shadow"
             >
-              Descargas (29)
+              <span
+                data-scramble="Descargas (29)"
+                class="block bg-void-900 px-4 py-3 text-[11px] font-mono uppercase tracking-widest text-white hover:bg-void-800 transition-colors"
+              >
+                Descargas (29)
+              </span>
             </a>
           </div>
         </div>
@@ -138,30 +143,36 @@ const tools = [
       <div class="lg:col-span-5 space-y-4">
         <ComplianceRadar client:load />
 
-        <!-- Compact 4-Metric Strip -->
-        <div class="grid grid-cols-4 gap-2 text-center">
-          <a href="/guias" class="border border-neutral-800 hover:border-crimson-600 bg-void-800 p-2.5 transition-colors">
-            <div class="font-display font-bold text-lg text-crimson-500">{guides.length}</div>
-            <div class="text-[9px] font-mono uppercase text-neutral-400">Módulos</div>
+        <!-- Compact 4-Metric Split-Channel Spotlight Strip -->
+        <div
+          data-spotlight-dock
+          class="fenix-spotlight grid grid-cols-4 border border-neutral-800 bg-void-800 divide-x divide-neutral-800 text-center"
+        >
+          <a href="/guias" class="relative z-10 hover:bg-crimson-600/15 p-2.5 transition-colors">
+            <div class="font-display font-bold text-lg text-crimson-500 tabular-nums">{guides.length}</div>
+            <div data-scramble="Módulos" class="text-[9px] font-mono uppercase text-neutral-400">Módulos</div>
           </a>
-          <a href="/herramientas/checklists" class="border border-neutral-800 hover:border-crimson-600 bg-void-800 p-2.5 transition-colors">
-            <div class="font-display font-bold text-lg text-white">508</div>
-            <div class="text-[9px] font-mono uppercase text-neutral-400">Medidas</div>
+          <a href="/herramientas/checklists" class="relative z-10 hover:bg-crimson-600/15 p-2.5 transition-colors">
+            <div class="font-display font-bold text-lg text-white tabular-nums">508</div>
+            <div data-scramble="Medidas" class="text-[9px] font-mono uppercase text-neutral-400">Medidas</div>
           </a>
-          <a href="/descargas" class="border border-neutral-800 hover:border-crimson-600 bg-void-800 p-2.5 transition-colors">
-            <div class="font-display font-bold text-lg text-white">29</div>
-            <div class="text-[9px] font-mono uppercase text-neutral-400">PDF/XLSX</div>
+          <a href="/descargas" class="relative z-10 hover:bg-crimson-600/15 p-2.5 transition-colors">
+            <div class="font-display font-bold text-lg text-white tabular-nums">29</div>
+            <div data-scramble="PDF/XLSX" class="text-[9px] font-mono uppercase text-neutral-400">PDF/XLSX</div>
           </a>
-          <div class="border border-neutral-800 bg-void-800 p-2.5">
-            <div class="font-display font-bold text-lg text-crimson-500">0%</div>
+          <div class="relative z-10 p-2.5">
+            <div class="font-display font-bold text-lg text-green-400 tabular-nums">0%</div>
             <div class="text-[9px] font-mono uppercase text-neutral-400">Tracking</div>
           </div>
         </div>
 
-        <!-- Compact Personal Brand Strip -->
-        <div class="border border-neutral-800 bg-void-800/90 p-4 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-3 min-w-0">
-            <img src="/images/fenix-logo.png" alt="fenix.ninja" class="h-6 w-auto object-contain shrink-0" />
+        <!-- Compact Personal Brand Strip with Spotlight + Border Beam CTA -->
+        <div
+          data-spotlight-dock
+          class="fenix-spotlight fenix-reticle border border-neutral-800 hover:border-crimson-600/60 bg-void-800/90 p-4 flex items-center justify-between gap-4 transition-colors"
+        >
+          <div class="flex items-center gap-3 min-w-0 relative z-10">
+            <img src="/images/fenix-logo.png" alt="Fenix" class="h-6 w-auto object-contain shrink-0" />
             <div class="min-w-0">
               <div class="font-display font-bold text-xs text-white uppercase tracking-wider truncate">
                 ¿Despliegas IA en Europa?
@@ -173,9 +184,14 @@ const tools = [
           </div>
           <a
             href="/sobre-mi"
-            class="border border-crimson-600/60 bg-crimson-600/10 hover:bg-crimson-600 px-3 py-2 text-[10px] font-mono uppercase font-bold text-crimson-500 hover:text-white transition-colors shrink-0"
+            class="fenix-border-beam-hover relative z-10 inline-block shrink-0"
           >
-            fenix.ninja →
+            <span
+              data-scramble="Fenix →"
+              class="block bg-void-900 px-3 py-2 text-[10px] font-mono uppercase font-bold text-crimson-400 hover:text-white transition-colors"
+            >
+              Fenix →
+            </span>
           </a>
         </div>
       </div>

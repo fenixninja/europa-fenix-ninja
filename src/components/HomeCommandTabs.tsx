@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from "react";
 import { Zap, Calendar, EyeOff, ArrowRight } from "lucide-react";
 import { formatFocusTime, useFocusTimer } from "../lib/useFocusTimer";
-import FenixMicroViz from "./FenixMicroViz";
+import FenixMicroViz, { type MicroVizVariant } from "./FenixMicroViz";
+
+const HOME_TOOL_VIZ: MicroVizVariant[] = ["pyramid", "ring", "heatmap", "bars"];
 
 export interface HomeToolItem {
   num: string;
@@ -95,22 +97,29 @@ export default function HomeCommandTabs({ tools, timeline, blindSpots }: Props) 
       <div className="p-4 animate-fade-in-up" key={tab}>
         {tab === "tools" && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {tools.map((t) => (
+            {tools.map((t, idx) => (
               <a
                 key={t.href}
                 href={t.href}
-                className="fenix-reticle border border-neutral-800 hover:border-crimson-600 bg-void-900/90 hover:bg-void-700/70 p-3.5 transition-all group block"
+                data-spotlight-dock
+                className="fenix-reticle fenix-spotlight relative overflow-hidden border border-neutral-800 hover:border-crimson-600 bg-void-900/90 hover:bg-void-700/70 p-3.5 transition-all group block"
               >
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="text-[10px] font-mono uppercase text-crimson-500">{t.tag}</span>
-                  <span className="font-display font-bold text-sm text-neutral-700 group-hover:text-crimson-600 transition-colors">
-                    {t.num}
-                  </span>
+                <span className="fenix-scan-line pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-transparent via-crimson-600/15 to-transparent opacity-0" />
+                <div className="flex items-start justify-between gap-3 relative z-10">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="font-display font-bold text-[10px] px-1.5 py-0.5 bg-void-800 border border-neutral-800 text-crimson-500">
+                        {t.num}
+                      </span>
+                      <span className="text-[10px] font-mono uppercase text-crimson-400 truncate">{t.tag}</span>
+                    </div>
+                    <h3 className="font-display font-bold text-xs sm:text-sm text-white uppercase tracking-tight group-hover:text-crimson-400 transition-colors">
+                      {t.title}
+                    </h3>
+                  </div>
+                  <FenixMicroViz variant={HOME_TOOL_VIZ[idx] || "heatmap"} className="!w-11 !h-9" />
                 </div>
-                <h3 className="font-display font-bold text-xs sm:text-sm text-white uppercase tracking-tight group-hover:text-crimson-400 transition-colors">
-                  {t.title}
-                </h3>
-                <p className="text-xs text-neutral-400 mt-1 leading-relaxed line-clamp-2">{t.desc}</p>
+                <p className="text-xs text-neutral-400 mt-2 leading-relaxed line-clamp-2 relative z-10">{t.desc}</p>
               </a>
             ))}
           </div>

@@ -1,5 +1,12 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.8.0 — 2026-12-09
+- Upgrade visual de frontera en la Home (`/`) y el Gráfico de Radar (`ComplianceRadar.tsx`):
+  - **Radar con Sonar 360° giratorio** recortado dentro del hexágono (`clipPath`), anillo de umbral `50%` punteado, halo pulsante en la `Brecha #1`, **tira LED de 6 pilares** y selector de perfiles **Split-Channel con Spotlight Magnético**.
+  - **Tarjetas de la Suite en `HomeCommandTabs.tsx`** potenciadas con sus 4 micro-gráficos SVG únicos (`pyramid`, `ring`, `heatmap`, `bars`), `.fenix-spotlight`, `.fenix-reticle` y `fenix-scan-line`.
+  - **Hero y columna derecha en `index.astro`:** botón `Descargas (29)` con `.fenix-border-beam` + Scramble Binario, franja de 4 KPIs como cápsula Split-Channel Spotlight y tarjeta inferior con CTA `Fenix →` en `.fenix-border-beam-hover`.
+- Documentado el patrón Sonar 360° + LEDs en `docs/SISTEMA_VISUAL.md` (Sección 12, punto 13).
+
 ## v2.7.1 — 2026-12-09
 - Extendido el **Border Beam** (`.fenix-border-beam-hover`) y el **Scramble Binario** (`[data-scramble]`) a todos los botones de navegación del header en `BaseLayout.astro` (con cero peso de hidratación extra).
 - Accesos del **Footer Táctico HUD** migrados a cápsulas **Split-Channel con Spotlight Magnético** (`[data-spotlight-dock]`) + Scramble Binario, incluyendo accesos directos a `CV`, `LinkedIn`, `Ninja` y `Binario`.
