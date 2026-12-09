@@ -109,6 +109,7 @@ export default function GuideAudioPlayer({
   onListened,
 }: Props) {
   const instanceId = useId();
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const prevUrlRef = useRef<string>(audioUrl);
   const listenedFiredRef = useRef(false);
@@ -257,14 +258,19 @@ export default function GuideAudioPlayer({
       };
     }
 
-    const unlockAndPlay = () => {
-      window.removeEventListener("pointerdown", unlockAndPlay);
+    const unlockAndPlay = (ev: Event) => {
+      // Never collide with clicks inside the player itself (Play/Pause/Auto/Seek buttons)
+      if (ev.target instanceof Node && containerRef.current?.contains(ev.target)) {
+        return;
+      }
+      window.removeEventListener("click", unlockAndPlay);
       window.removeEventListener("keydown", unlockAndPlay);
       if (cancelled || !audioRef.current) return;
       if (!readAutoVoicePref() && autoPlaySignal === 0) {
         setWaitingUnlock(false);
         return;
       }
+      setWaitingUnlock(false);
       audioRef.current.play().catch(() => {
         if (!cancelled) setPlaying(false);
       });
@@ -278,13 +284,12 @@ export default function GuideAudioPlayer({
           if (cancelled) return;
           const name = err instanceof Error ? err.name : "";
           if (name === "AbortError" && audioRef.current) {
-            // Audio still loading: retry cleanly as soon as it can play
             audioRef.current.addEventListener("canplay", tryPlay, { once: true });
             return;
           }
           setPlaying(false);
           setWaitingUnlock(true);
-          window.addEventListener("pointerdown", unlockAndPlay, { once: true });
+          window.addEventListener("click", unlockAndPlay);
           window.addEventListener("keydown", unlockAndPlay, { once: true });
         });
       }
@@ -294,14 +299,13 @@ export default function GuideAudioPlayer({
       tryPlay();
     } else {
       el.addEventListener("canplay", tryPlay, { once: true });
-      tryPlay();
     }
 
     return () => {
       cancelled = true;
       el.removeEventListener("canplay", tryPlay);
       document.removeEventListener("astro:before-swap", stopOnNav);
-      window.removeEventListener("pointerdown", unlockAndPlay);
+      window.removeEventListener("click", unlockAndPlay);
       window.removeEventListener("keydown", unlockAndPlay);
       el.pause();
     };
@@ -328,7 +332,8 @@ export default function GuideAudioPlayer({
   const togglePlay = () => {
     const el = audioRef.current;
     if (!el) return;
-    if (playing) {
+    setWaitingUnlock(false);
+    if (!el.paused) {
       el.pause();
     } else {
       el.play().catch(() => setPlaying(false));
@@ -369,7 +374,7 @@ export default function GuideAudioPlayer({
   }, [activeWordIdx, words, chunks]);
 
   return (
-    <div className={`border border-crimson-600/50 bg-void-800 ${compact ? "p-4" : "p-5"} shadow-[0_0_24px_rgba(220,38,38,0.12)] animate-fade-in-up`}>
+    <div ref={containerRef} className={`border border-crimson-600/50 bg-void-800 ${compact ? "p-4" : "p-5"} shadow-[0_0_24px_rgba(220,38,38,0.12)] animate-fade-in-up`}>
       <audio ref={audioRef} src={audioUrl} preload="auto" />
 
       <div className={`flex flex-col ${compact ? "gap-3" : "md:flex-row md:items-center justify-between gap-4"}`}>
