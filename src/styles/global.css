@@ -458,3 +458,29 @@
 .fenix-spotlight:hover::before {
   opacity: 1;
 }
+
+/* ===== SCROLLBAR TÁCTICO CYBER-INDUSTRIAL (.fenix-scroll) ===== */
+.fenix-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #dc2626 #0a0a0a;
+}
+
+.fenix-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.fenix-scroll::-webkit-scrollbar-track {
+  background: #0a0a0a;
+  border-left: 1px solid #1f1f1f;
+}
+
+.fenix-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ef4444, #991b1b);
+  border-radius: 0;
+}
+
+.fenix-scroll::-webkit-scrollbar-thumb:hover {
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+}
