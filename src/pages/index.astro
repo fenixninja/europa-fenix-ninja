@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GuideAudioPlayer from "../components/GuideAudioPlayer";
+import ComplianceRadar from "../components/ComplianceRadar";
+import HomeCommandTabs from "../components/HomeCommandTabs";
 import { SITE_AUDIO_BRIEFS } from "../data/guideInteractions";
 import masterGuide from "../data/generated/master_guide.json";
 import guides from "../data/generated/guides.json";
@@ -11,35 +13,35 @@ const timeline = [
     badge: "EN VIGOR",
     color: "#EF4444",
     title: "Prácticas Prohibidas (Art. 5)",
-    desc: "Manipulación subliminal, explotación de vulnerabilidades, social scoring y biometría remota en tiempo real en espacios públicos (salvo excepciones estrictas).",
+    desc: "Manipulación subliminal, social scoring y biometría remota en tiempo real en espacios públicos.",
   },
   {
-    date: "Ago. / Dic. 2026",
+    date: "Ago. 2026",
     badge: "ACTIVO",
     color: "#DC2626",
-    title: "Transparencia Art. 50 & Sandbox",
-    desc: "Obligaciones de transparencia para chatbots, deepfakes y contenido sintético, más habilitación del Art. 4 bis en sandbox para corrección de sesgos.",
+    title: "Transparencia Art. 50",
+    desc: "Avisos obligatorios en chatbots, deepfakes y contenido sintético + Sandbox Art. 4 bis.",
   },
   {
     date: "Dic. 2027",
     badge: "HITO CRÍTICO",
     color: "#DC2626",
     title: "Alto Riesgo — Anexo III",
-    desc: "Biometría 1:N, infraestructuras críticas, educación, empleo/RRHH, crédito/seguros, fuerzas del orden, migración y justicia. Aplicación plena de los 12 checklists.",
+    desc: "Biometría 1:N, RRHH, educación, crédito, infraestructuras críticas y justicia. 12 checklists.",
   },
   {
     date: "Ago. 2028",
     badge: "SECTORIAL",
     color: "#A3A3A3",
     title: "Alto Riesgo — Anexo I.A",
-    desc: "Sistemas de IA integrados en productos con legislación armonizada UE (sanitarios, automoción, maquinaria, juguetes, ascensores).",
+    desc: "IA integrada en productos con legislación armonizada UE (sanitarios MDR, maquinaria, automoción).",
   },
   {
     date: "Ago. 2030",
-    badge: "SECTOR PÚBLICO",
+    badge: "PÚBLICO",
     color: "#A3A3A3",
     title: "Sistemas Públicos Heredados",
-    desc: "Fecha límite de adaptación para sistemas de alto riesgo de autoridades públicas que ya estaban en uso antes de la entrada en aplicación.",
+    desc: "Fecha límite de adaptación para sistemas de alto riesgo de administraciones públicas en uso previo.",
   },
 ];
 
@@ -48,236 +50,134 @@ const tools = [
     num: "01",
     href: "/herramientas/clasificador",
     tag: "WIZARD // 2 MIN",
-    title: "Clasificador de Riesgo y Rol RIA",
-    desc: "Descubre si estás excluido (Art. 2), si te has reclasificado como Proveedor legal, tu nivel de riesgo y si necesitas EIDF/FRIA u Organismo Notificado.",
+    title: "Clasificador de Riesgo y Rol",
+    desc: "Detecta exclusiones Art. 2, reclasificación automática a Proveedor (Art. 25), EIDF y marcado CE.",
   },
   {
     num: "02",
     href: "/herramientas/checklists",
-    tag: "12 CHECKLISTS // 508 MEDIDAS",
+    tag: "12 CHECKLISTS // 508",
     title: "Autoevaluador Web L1–L9",
-    desc: "Evalúa tu madurez directamente en el navegador con las 508 medidas oficiales, visualiza tu Plan de Adaptación y exporta el informe sin enviar datos fuera.",
+    desc: "Evalúa tu madurez en local con las 508 medidas oficiales, Plan de Adaptación y exportación .md.",
   },
   {
     num: "03",
     href: "/herramientas/matriz-riesgos",
-    tag: "ART. 9 // EJEMPLO 05.01",
-    title: "Simulador de Matriz de Riesgos",
-    desc: "Precargado con los 2 casos oficiales de AESIA (Promoción laboral y Bomba de insulina). Ajusta Impacto × Probabilidad y mide riesgo inherente vs. residual.",
+    tag: "ART. 9 // 5×5",
+    title: "Simulador Matriz de Riesgos",
+    desc: "Precargado con Promoción laboral y Bomba de insulina (Ejemplo 05.01). Inherente vs. residual.",
   },
   {
     num: "04",
     href: "/herramientas/plazos",
-    tag: "ART. 12, 18 Y 73",
-    title: "Calculadora de Plazos e Incidentes",
-    desc: "Calcula al instante tus plazos de notificación de incidentes graves (2, 10 o 15 días), retención mínima de logs (6 meses) y documentación técnica (10 años).",
+    tag: "ARTS. 12, 18 Y 73",
+    title: "Calculadora de Plazos",
+    desc: "Notificación de incidentes graves (2, 10 o 15 días), retención de logs (6 meses) y Anexo IV (10 años).",
   },
 ];
 ---
 
 <BaseLayout title="Reglamento de IA (EU AI Act) Práctico e Interactivo — europa.fenix.ninja">
-  <!-- HERO -->
-  <section class="relative overflow-hidden border-b border-neutral-800">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-8 space-y-6">
-          <div class="inline-flex items-center gap-2 border border-crimson-600/50 bg-crimson-600/10 px-3.5 py-1.5 text-xs font-mono uppercase tracking-widest text-crimson-500">
+  <!-- COMMAND CENTER 1-SCREEN HOME -->
+  <section class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- LEFT COLUMN (7 cols): Hero + Audio Fenix + 3-Tab Command Deck -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 border border-crimson-600/50 bg-crimson-600/10 px-3 py-1 text-[11px] font-mono uppercase tracking-widest text-crimson-500">
             <span class="h-1.5 w-1.5 bg-crimson-600 animate-pulse"></span>
-            REGLAMENTO (UE) 2024/1689 // GUÍAS AESIA v2.0 + ÓMNIBUS DIGITAL
+            REGLAMENTO (UE) 2024/1689 // GUÍAS AESIA v2.0 + 100% PRIVADO EN CLIENTE
           </div>
 
-          <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl leading-none tracking-tighter uppercase text-white drop-shadow-[0_0_30px_rgba(220,38,38,0.5)]">
+          <h1 class="font-display font-bold text-3xl sm:text-5xl xl:text-[54px] leading-[0.98] tracking-tighter uppercase text-white drop-shadow-[0_0_30px_rgba(220,38,38,0.5)]">
             DOMINA EL <span class="text-gradient-crimson">EU AI ACT</span><br />
-            DESDE LA INGENIERÍA Y EL COMPLIANCE
+            SIN BUROCRACIA
           </h1>
 
-          <p class="text-base sm:text-lg text-neutral-400 max-w-2xl leading-relaxed">
-            He destilado las <strong class="text-white">788 páginas de las 16 guías oficiales</strong> y los
-            <strong class="text-white">12 checklists de autoevaluación</strong> en una plataforma interactiva
-            con vista dual (<span class="text-crimson-500 font-semibold">Dirección/Legal</span> vs.{" "}
-            <span class="text-white font-semibold">Ingeniería/ML</span>), herramientas 100% privadas en tu navegador y los
-            <strong class="text-white">puntos ciegos reales</strong> que nadie cuenta.
+          <p class="text-sm sm:text-base text-neutral-400 max-w-2xl leading-relaxed">
+            Las <strong class="text-white">788 páginas oficiales</strong> y <strong class="text-white">508 medidas</strong>
+            destiladas en 16 módulos con voz <strong class="text-crimson-500">Fenix</strong>, vista dual
+            (<span class="text-crimson-500 font-semibold">Legal</span> / <span class="text-white font-semibold">Ingeniería</span>),
+            herramientas privadas en tu navegador y los <strong class="text-white">puntos ciegos reales de LLMs y RAG</strong>.
           </p>
 
-          <div class="flex flex-wrap gap-4 pt-2 pl-2">
-            <a href="/herramientas/clasificador" class="glitch-btn px-7 py-3.5 text-xs">
+          <div class="flex flex-wrap items-center gap-3 pt-1 pl-2">
+            <a href="/herramientas/clasificador" class="glitch-btn px-6 py-3 text-xs">
               <span class="glitch-label">Clasificar mi sistema IA</span>
             </a>
-            <a href="/herramientas/checklists" class="glitch-btn-outline px-6 py-3.5 text-xs">
-              <span class="glitch-label">Abrir 12 Checklists Web</span>
+            <a href="/guias" class="glitch-btn-outline px-5 py-3 text-xs">
+              <span class="glitch-label">Explorar 16 Módulos</span>
             </a>
             <a
-              href="/puntos-ciegos"
-              class="inline-flex items-center gap-2 border border-neutral-800 bg-void-800 px-5 py-3.5 text-xs font-mono uppercase tracking-widest text-neutral-300 hover:border-crimson-600 hover:text-white transition-colors"
+              href="/descargas"
+              class="inline-flex items-center gap-1.5 border border-neutral-800 bg-void-800 px-4 py-3 text-[11px] font-mono uppercase tracking-widest text-neutral-300 hover:border-crimson-600 hover:text-white transition-colors"
             >
-              Ver Puntos Ciegos (LLMs / RAG)
+              Descargas (29)
             </a>
           </div>
         </div>
 
-        <!-- Stats Panel -->
-        <div class="lg:col-span-4">
-          <div class="card-cyber p-6 space-y-4">
-            <div class="flex items-center gap-3 pb-3 border-b border-neutral-800">
-              <img src="/images/fenix_poligon_color.png" alt="fenix.ninja" class="h-10 w-10" />
-              <div>
-                <div class="font-display font-bold text-xs tracking-widest text-crimson-500 uppercase">RADAR DE CUMPLIMIENTO</div>
-                <div class="text-xs font-mono text-neutral-500">BASE OFICIAL VERIFICADA // CLIENT-SIDE</div>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="bg-void-900 border border-neutral-800 p-3.5">
-                <div class="font-display font-bold text-2xl text-crimson-500">{guides.length}</div>
-                <div class="text-xs text-neutral-400 mt-1">Guías con vista Legal + Tech</div>
-              </div>
-              <div class="bg-void-900 border border-neutral-800 p-3.5">
-                <div class="font-display font-bold text-2xl text-white">508</div>
-                <div class="text-xs text-neutral-400 mt-1">Medidas Guía evaluables L1–L9</div>
-              </div>
-              <div class="bg-void-900 border border-neutral-800 p-3.5">
-                <div class="font-display font-bold text-2xl text-white">29</div>
-                <div class="text-xs text-neutral-400 mt-1">PDFs y Excel descargables</div>
-              </div>
-              <div class="bg-void-900 border border-neutral-800 p-3.5">
-                <div class="font-display font-bold text-2xl text-crimson-500">0%</div>
-                <div class="text-xs text-neutral-400 mt-1">Datos enviados a terceros</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Audio de Bienvenida Fenix (ElevenLabs v4) -->
-      <div class="mt-10">
+        <!-- Audio de Bienvenida Fenix (ElevenLabs v4 + Reel Captions) -->
         <GuideAudioPlayer
           client:load
           audioUrl={SITE_AUDIO_BRIEFS.home.audioUrl}
           title={SITE_AUDIO_BRIEFS.home.audioTitle}
           script={SITE_AUDIO_BRIEFS.home.audioScript}
         />
-      </div>
-    </div>
-  </section>
 
-  <!-- SUITE INTERACTIVA -->
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-      <div>
-        <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">Aplica el reglamento hoy</span>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-tight mt-1">
-          Suite Interactiva de <span class="text-gradient-crimson">Autodiagnóstico</span>
-        </h2>
+        <!-- 3-Tab Compact Command Panel (Zero Vertical Scroll Bloat) -->
+        <HomeCommandTabs
+          client:load
+          tools={tools}
+          timeline={timeline}
+          blindSpots={masterGuide.blind_spots.slice(0, 3)}
+        />
       </div>
-      <a href="/herramientas" class="text-xs font-mono uppercase tracking-widest text-crimson-500 hover:text-white transition-colors">
-        Ver todas las herramientas →
-      </a>
-    </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 px-1 sm:px-2">
-      {tools.map((t) => (
-        <a href={t.href} class="card-cyber-skew p-6 block group">
-          <div class="unskew">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] font-mono uppercase tracking-widest px-2.5 py-1 bg-crimson-600/15 border border-crimson-600/40 text-crimson-500">
-                {t.tag}
-              </span>
-              <span class="font-display font-bold text-2xl text-neutral-800 group-hover:text-crimson-600 transition-colors">
-                {t.num}
-              </span>
-            </div>
-            <h3 class="font-display font-bold text-lg text-white uppercase tracking-tight mb-2 group-hover:text-crimson-400 transition-colors">
-              {t.title}
-            </h3>
-            <p class="text-sm text-neutral-400 leading-relaxed">{t.desc}</p>
-            <div class="mt-4 text-xs font-mono uppercase tracking-widest text-neutral-500 group-hover:text-crimson-500 transition-colors">
-              INICIAR PROTOCOLO →
-            </div>
+      <!-- RIGHT COLUMN (5 cols): Interactive SVG Compliance Radar + Metrics + Fenix Strip -->
+      <div class="lg:col-span-5 space-y-4">
+        <ComplianceRadar client:load />
+
+        <!-- Compact 4-Metric Strip -->
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <a href="/guias" class="border border-neutral-800 hover:border-crimson-600 bg-void-800 p-2.5 transition-colors">
+            <div class="font-display font-bold text-lg text-crimson-500">{guides.length}</div>
+            <div class="text-[9px] font-mono uppercase text-neutral-400">Módulos</div>
+          </a>
+          <a href="/herramientas/checklists" class="border border-neutral-800 hover:border-crimson-600 bg-void-800 p-2.5 transition-colors">
+            <div class="font-display font-bold text-lg text-white">508</div>
+            <div class="text-[9px] font-mono uppercase text-neutral-400">Medidas</div>
+          </a>
+          <a href="/descargas" class="border border-neutral-800 hover:border-crimson-600 bg-void-800 p-2.5 transition-colors">
+            <div class="font-display font-bold text-lg text-white">29</div>
+            <div class="text-[9px] font-mono uppercase text-neutral-400">PDF/XLSX</div>
+          </a>
+          <div class="border border-neutral-800 bg-void-800 p-2.5">
+            <div class="font-display font-bold text-lg text-crimson-500">0%</div>
+            <div class="text-[9px] font-mono uppercase text-neutral-400">Tracking</div>
           </div>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <!-- TIMELINE 2025-2030 -->
-  <section class="border-y border-neutral-900 bg-void-800/70 py-16">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mb-10">
-        <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">Calendario de aplicación</span>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-tight mt-1">
-          Línea Temporal del RIA <span class="text-gradient-crimson">(2025 – 2030)</span>
-        </h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-        {timeline.map((item) => (
-          <div class="card-cyber p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="font-display font-bold text-xs text-white uppercase">{item.date}</span>
-                <span
-                  class="text-[10px] font-mono font-bold px-2 py-0.5 uppercase"
-                  style={`background:${item.color}18;color:${item.color};border:1px solid ${item.color}55`}
-                >
-                  {item.badge}
-                </span>
-              </div>
-              <h3 class="text-sm font-bold text-white mb-2">{item.title}</h3>
-              <p class="text-xs text-neutral-400 leading-relaxed">{item.desc}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- PUNTOS CIEGOS TEASER -->
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-    <div class="border border-crimson-900/70 bg-gradient-to-br from-crimson-900/20 via-void-800 to-void-900 p-6 sm:p-10 shadow-[0_0_30px_rgba(220,38,38,0.12)]">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">
-            Lo que los checklists oficiales NO resuelven
-          </span>
-          <h2 class="font-display font-bold text-xl sm:text-3xl text-white uppercase tracking-tight mt-1">
-            Puntos Ciegos Críticos del EU AI Act en Producción
-          </h2>
         </div>
-        <a href="/puntos-ciegos" class="glitch-btn px-6 py-3 text-xs shrink-0">
-          <span class="glitch-label">Leer análisis completo</span>
-        </a>
-      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {masterGuide.blind_spots.slice(0, 3).map((b, idx) => (
-          <div class="border border-neutral-800 hover:border-crimson-600 bg-void-900/95 p-5 transition-colors">
-            <div class="text-xs font-mono text-crimson-500 mb-2">PUNTO CIEGO 0{idx + 1}</div>
-            <h3 class="text-sm font-bold text-white mb-2">{b.title}</h3>
-            <p class="text-xs text-neutral-400 leading-relaxed line-clamp-4">{b.detail}</p>
+        <!-- Compact Personal Brand Strip -->
+        <div class="border border-neutral-800 bg-void-800/90 p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="/images/fenix_poligon_color.png" alt="fenix.ninja" class="h-9 w-9 shrink-0" />
+            <div class="min-w-0">
+              <div class="font-display font-bold text-xs text-white uppercase tracking-wider truncate">
+                ¿Despliegas IA en Europa?
+              </div>
+              <div class="text-[11px] text-neutral-400 truncate">
+                Ingeniería determinista con Kernels + EU AI Act.
+              </div>
+            </div>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA MARCA PERSONAL -->
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-8">
-    <div class="card-cyber p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div class="max-w-2xl">
-        <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">fenix.ninja // Marca Personal</span>
-        <h2 class="font-display font-bold text-xl sm:text-2xl text-white uppercase tracking-tight mt-1">
-          ¿Construyes o despliegas IA en Europa y quieres aterrizar esto en arquitectura real?
-        </h2>
-        <p class="text-sm text-neutral-400 mt-2 leading-relaxed">
-          Conecto la ingeniería de software determinista (arquitectura con Kernels, MLOps, LLMs/RAG) con los
-          requisitos técnicos y legales del RIA para que el cumplimiento sea código verificable y no burocracia.
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-4 shrink-0 pl-2">
-        <a href="/sobre-mi" class="glitch-btn px-6 py-3 text-xs">
-          <span class="glitch-label">Conocer mi enfoque</span>
-        </a>
-        <a href="/descargas" class="glitch-btn-outline px-5 py-3 text-xs">
-          <span class="glitch-label">Descargas (29)</span>
-        </a>
+          <a
+            href="/sobre-mi"
+            class="border border-crimson-600/60 bg-crimson-600/10 hover:bg-crimson-600 px-3 py-2 text-[10px] font-mono uppercase font-bold text-crimson-500 hover:text-white transition-colors shrink-0"
+          >
+            fenix.ninja →
+          </a>
+        </div>
       </div>
     </div>
   </section>

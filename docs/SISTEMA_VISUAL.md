@@ -93,3 +93,11 @@ Para aplicar este mismo Cockpit en cualquier otra página (`/casos`, `/puntos-ci
 - `progressStorageKey?: string` (opcional, para mostrar barra de progreso local)
 
 > **Regla responsive en contenedores estrechos:** cualquier reproductor o barra de acciones embebida en la Consola derecha (`~380 px`) debe pasar `compact={true}` para apilar cabecera y controles en filas separadas y evitar solapamientos con breakpoints basados en viewport (`md:flex-row`).
+
+---
+
+## 6. Home en 1 Pantalla + Radar de Cumplimiento (`ComplianceRadar`)
+
+Para eliminar el scroll vertical innecesario en la portada (`/`), la Home utiliza un layout **Centro de Mando (`max-w-[1440px]`, 12 columnas)**:
+- **Izquierda (`7` cols):** Hero compacto + 2 CTAs inclinados + Audio de bienvenida `Fenix` + módulo de 3 pestañas [HomeCommandTabs.tsx](../src/components/HomeCommandTabs.tsx) (`Suite Interactiva (4)` | `Plazos 2025–2030` | `Puntos Ciegos`).
+- **Derecha (`5` cols):** gráfico de radar SVG interactivo y reutilizable [ComplianceRadar.tsx](../src/components/ComplianceRadar.tsx) sobre los 6 pilares del RIA (`Riesgos`, `Datos`, `Transparencia`, `Supervisión`, `Ciber IA`, `Logs & Inc.`), con 3 presets de simulación (`Startup LLM`, `SaaS RRHH`, `Salud / Crítico`), modo `Mi Estado` conectado a `localStorage`, vértices clicables y alerta automática de `Brecha #1`.

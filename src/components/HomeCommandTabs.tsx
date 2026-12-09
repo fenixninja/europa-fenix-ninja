@@ -1,0 +1,155 @@
+import React, { useState } from "react";
+import { Zap, Calendar, EyeOff, ArrowRight } from "lucide-react";
+
+export interface HomeToolItem {
+  num: string;
+  href: string;
+  tag: string;
+  title: string;
+  desc: string;
+}
+
+export interface HomeTimelineItem {
+  date: string;
+  badge: string;
+  color: string;
+  title: string;
+  desc: string;
+}
+
+export interface HomeBlindSpotItem {
+  title: string;
+  detail: string;
+}
+
+interface Props {
+  tools: HomeToolItem[];
+  timeline: HomeTimelineItem[];
+  blindSpots: HomeBlindSpotItem[];
+}
+
+type TabId = "tools" | "timeline" | "blindspots";
+
+export default function HomeCommandTabs({ tools, timeline, blindSpots }: Props) {
+  const [tab, setTab] = useState<TabId>("tools");
+
+  return (
+    <div className="border border-neutral-800 bg-void-800/95">
+      {/* Tab Header */}
+      <div className="flex flex-wrap items-center justify-between border-b border-neutral-800 bg-void-900/80 px-2 pt-2 gap-1">
+        <div className="flex flex-wrap items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setTab("tools")}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-mono uppercase tracking-wider transition-colors cursor-pointer border-b-2 ${
+              tab === "tools"
+                ? "border-crimson-600 text-white bg-void-800 font-bold"
+                : "border-transparent text-neutral-500 hover:text-white"
+            }`}
+          >
+            <Zap className="w-3.5 h-3.5 text-crimson-500" /> Suite Interactiva (4)
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("timeline")}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-mono uppercase tracking-wider transition-colors cursor-pointer border-b-2 ${
+              tab === "timeline"
+                ? "border-crimson-600 text-white bg-void-800 font-bold"
+                : "border-transparent text-neutral-500 hover:text-white"
+            }`}
+          >
+            <Calendar className="w-3.5 h-3.5 text-crimson-500" /> Plazos 2025–2030
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("blindspots")}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-mono uppercase tracking-wider transition-colors cursor-pointer border-b-2 ${
+              tab === "blindspots"
+                ? "border-crimson-600 text-white bg-void-800 font-bold"
+                : "border-transparent text-neutral-500 hover:text-white"
+            }`}
+          >
+            <EyeOff className="w-3.5 h-3.5 text-crimson-500" /> Puntos Ciegos (LLMs)
+          </button>
+        </div>
+
+        <a
+          href={tab === "tools" ? "/herramientas" : tab === "timeline" ? "/herramientas/plazos" : "/puntos-ciegos"}
+          className="hidden sm:inline-flex items-center gap-1 px-3 py-2 text-[10px] font-mono uppercase tracking-widest text-crimson-500 hover:text-white transition-colors"
+        >
+          Ver completo <ArrowRight className="w-3 h-3" />
+        </a>
+      </div>
+
+      {/* Tab Body */}
+      <div className="p-4 animate-fade-in-up" key={tab}>
+        {tab === "tools" && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {tools.map((t) => (
+              <a
+                key={t.href}
+                href={t.href}
+                className="border border-neutral-800 hover:border-crimson-600 bg-void-900/90 hover:bg-void-700/70 p-3.5 transition-all group block"
+              >
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="text-[10px] font-mono uppercase text-crimson-500">{t.tag}</span>
+                  <span className="font-display font-bold text-sm text-neutral-700 group-hover:text-crimson-600 transition-colors">
+                    {t.num}
+                  </span>
+                </div>
+                <h3 className="font-display font-bold text-xs sm:text-sm text-white uppercase tracking-tight group-hover:text-crimson-400 transition-colors">
+                  {t.title}
+                </h3>
+                <p className="text-xs text-neutral-400 mt-1 leading-relaxed line-clamp-2">{t.desc}</p>
+              </a>
+            ))}
+          </div>
+        )}
+
+        {tab === "timeline" && (
+          <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+            {timeline.map((item) => (
+              <div key={item.date} className="border border-neutral-800 bg-void-900 p-3 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-1 mb-1.5">
+                    <span className="font-display font-bold text-[11px] text-white">{item.date}</span>
+                  </div>
+                  <span
+                    className="inline-block text-[9px] font-mono font-bold px-1.5 py-0.5 uppercase mb-1.5"
+                    style={{ background: `${item.color}18`, color: item.color, border: `1px solid ${item.color}55` }}
+                  >
+                    {item.badge}
+                  </span>
+                  <h3 className="text-xs font-bold text-white leading-snug mb-1">{item.title}</h3>
+                  <p className="text-[11px] text-neutral-400 leading-snug line-clamp-3">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {tab === "blindspots" && (
+          <div className="space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {blindSpots.map((b, idx) => (
+                <div key={b.title} className="border border-crimson-900/60 hover:border-crimson-600 bg-void-900 p-3.5 transition-colors">
+                  <div className="text-[10px] font-mono text-crimson-500 mb-1">PUNTO CIEGO 0{idx + 1}</div>
+                  <h3 className="text-xs font-bold text-white mb-1 leading-snug">{b.title}</h3>
+                  <p className="text-[11px] text-neutral-400 leading-relaxed line-clamp-3">{b.detail}</p>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-neutral-900 text-xs">
+              <span className="text-neutral-400">
+                Los 12 Excel oficiales no cubren <strong className="text-white">prompt injection, RAG ni APIs de terceros</strong>.
+              </span>
+              <a href="/puntos-ciegos" className="font-mono text-[11px] uppercase text-crimson-500 hover:text-white font-bold">
+                Leer análisis completo →
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

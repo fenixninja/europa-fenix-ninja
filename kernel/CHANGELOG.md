@@ -1,5 +1,10 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v1.4.0 — 2026-12-09
+- Rediseño de la Home (`/`) a Centro de Mando en 1 pantalla (`max-w-[1440px]`), eliminando el scroll largo mediante el módulo de 3 pestañas `HomeCommandTabs.tsx`.
+- Nuevo componente reutilizable `ComplianceRadar.tsx`: gráfico de radar SVG interactivo de 6 pilares del EU AI Act con glow carmesí, 3 presets de empresa (`Startup LLM`, `SaaS RRHH`, `Salud / Crítico`), modo `Mi Estado` en vivo desde `localStorage`, vértices clicables y detección automática de `Brecha #1`.
+- Documentado el patrón de Home + Radar en `docs/SISTEMA_VISUAL.md` (Sección 6).
+
 ## v1.3.1 — 2026-12-09
 - Corrección responsive en modo `compact` de `GuideAudioPlayer.tsx` para apilar cabecera y controles en filas separadas dentro de la Consola derecha de `InteractiveCatalogDeck` sin solapamientos.
 - Documentada la regla de contenedores estrechos (`compact={true}`) en `docs/SISTEMA_VISUAL.md` y `docs/AUDIO_Y_COPYWRITING_VOZ.md`.
