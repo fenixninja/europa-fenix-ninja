@@ -1,5 +1,9 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v1.9.0 — 2026-12-09
+- Rediseño interactivo de `/herramientas` como Arsenal en 1 pantalla (`ToolsCommandCenter.tsx`): accesos rápidos por dolor, 4 tarjetas con mini-gráficos SVG únicos (pirámide de riesgo, anillo circular de progreso real `X/508`, mini-heatmap 5×5, barras de plazos `2d/10d/15d`), focus timers individuales y Consola de Inspección sticky.
+- Generado el audio `public/audio/herramientas.mp3` con voz clonada `Fenix` (`eleven_v4` + subtítulos Reel) integrado en `/herramientas`.
+
 ## v1.8.1 — 2026-12-09
 - Contadores de foco en vivo (`useFocusTimer`) extendidos a nivel de tarjeta/paso en toda la plataforma: `InteractiveCatalogDeck` (`/guias` y `/casos`), `FenixAlertBoard`, `ChecklistEvaluator`, `RiskMatrixSimulator`, `RIAClassifier` y `DeadlinesCalculator`.
 - Página `/casos` migrada al Cockpit reutilizable `InteractiveCatalogDeck` para eliminar scroll largo y añadir filtros por sector y foco en vivo por caso.

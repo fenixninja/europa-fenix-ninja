@@ -36,6 +36,13 @@ export const SITE_AUDIO_BRIEFS = {
     audioScript:
       "[serious] Te voy a ahorrar un susto gordo: rellenar los doce Excel oficiales no significa que tu sistema sea seguro ni legal en producción. [confident] Aquí vas a descubrir exactamente lo que nadie te cuenta cuando despliegas modelos modernos. [dramatic] Imagina lanzar un agente con LLM conectado a los datos internos de tu empresa y sufrir una inyección de prompt... o descubrir que el proveedor de tu API cambió el modelo por debajo sin avisarte, justo el día antes de una auditoría. [softly] Además verás el choque real entre guardar logs seis meses y el derecho al olvido del RGPD. Dominar estos puntos ciegos es lo que separa a un equipo que solo rellena papeles de uno que de verdad controla su IA.",
   },
+  herramientas: {
+    id: "herramientas",
+    audioUrl: "/audio/herramientas.mp3",
+    audioTitle: "Arsenal Interactivo // De la teoría a la acción 100% privada",
+    audioScript:
+      "[warmly] Si ya entiendes las reglas del juego, aquí es donde pasas de la teoría a la acción real en tu empresa. [confident] He diseñado cuatro herramientas que funcionan cien por cien en tu navegador, sin enviar ni un solo dato confidencial a ningún servidor externo. [curious] ¿No tienes claro si tu producto entra en alto riesgo o si el artículo 25 te convierte en fabricante? En dos minutos el clasificador te da el veredicto. [dramatic] ¿Te abruma abrir doce hojas de Excel? Aquí evalúas las quinientas ocho medidas con tu plan de adaptación automático, simulas matrices de riesgo cinco por cinco y calculas plazos críticos de incidentes en segundos. [softly] Elige la herramienta que necesitas hoy... y llévate un informe listo para dirección o auditoría.",
+  },
 } as const;
 
 export const GUIDE_INTERACTIONS: Record<string, GuideInteraction> = {

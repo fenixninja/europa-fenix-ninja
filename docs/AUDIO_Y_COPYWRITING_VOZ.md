@@ -55,9 +55,10 @@ ElevenLabs `eleven_v4` interpreta etiquetas entre corchetes `[ ]` como instrucci
 ## 4. Arquitectura Técnica del Audio y Subtítulos Reel
 
 ### Activos y carpetas
-- **`public/audio/` (18 archivos activos en producción):**
+- **`public/audio/` (19 archivos activos en producción):**
   - `home.mp3` — Bienvenida en `/` ([src/pages/index.astro](../src/pages/index.astro))
   - `puntos-ciegos.mp3` — Manifiesto en `/puntos-ciegos` ([src/pages/puntos-ciegos.astro](../src/pages/puntos-ciegos.astro))
+  - `herramientas.mp3` — Arsenal interactivo en `/herramientas` ([src/pages/herramientas/index.astro](../src/pages/herramientas/index.astro))
   - `guia-01.mp3` … `guia-16.mp3` — Cápsulas interactivas en `/guias/[slug]` ([src/components/GuideViewer.tsx](../src/components/GuideViewer.tsx))
 - **`public/audiolatam/` (16 archivos archivados):**
   - Copia de respaldo de la primera tanda de audios generados en español neutro/LATAM (`guia-01.mp3` … `guia-16.mp3`) para futura versión regional.
