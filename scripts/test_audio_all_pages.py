@@ -4,29 +4,20 @@ Automated Audio Verification Suite for europa.fenix.ninja.
 
 Phase 1 (Static & MP3 Integrity):
   - Verifies all 28 MP3 files exist in dist/audio/, are >50 KB, and have valid ID3/MPEG headers.
-  - Verifies all 24 pages with audio render an <audio src="/audio/..."> tag in dist/.
+  - Verifies all 25 pages with audio render data-audio-src="/audio/..." in dist/.
 
-Phase 2 (Real Browser E2E via Brave/Chromium + Playwright):
-  - Serves dist/ on an ephemeral localhost port.
-  - Opens a real headless browser, unlocks user activation with an initial click,
-    and visits EVERY audio page (Home, /guias, 16 /guias/<slug>, /herramientas + card switch,
-    4 /herramientas/*, /puntos-ciegos, /descargas).
-  - Asserts on every page:
-      * 0 JS/hydration console errors
-      * <audio> loads cleanly (error === null, duration > 10s)
-      * Audio actually auto-plays (!audio.paused && audio.currentTime > 0)
-      * Single-audio lock (at most 1 audio playing at any time)
-
-Usage:
-  python3 scripts/test_audio_all_pages.py          # Phase 1 + Phase 2 (if playwright available)
-  uv run --with playwright python3 scripts/test_audio_all_pages.py
+Phase 2 (Real Brave Browser E2E — STRICT REAL AUTOPLAY POLICY, NO BYPASS FLAGS!):
+  - Scenario A: Direct Play button click on cold-loaded pages (/, /herramientas, /guias/01).
+  - Scenario B: Real ClientRouter SPA navigation chain after 1 user click:
+      / (Play) -> /guias -> /guias/01 -> /herramientas -> click Matriz card -> /descargas
+      Verifies automatic voice playback on every single subsequent page without pressing Play again!
+  - Scenario C: Full sweep across all 25 audio pages verifying 0 JS/hydration errors and real playback.
 """
 
 from __future__ import annotations
 
 import functools
 import http.server
-import os
 import re
 import shutil
 import socketserver
@@ -57,7 +48,6 @@ EXPECTED_MP3S = [
 
 
 def discover_audio_routes() -> list[tuple[str, str]]:
-    """Return list of (route_path, expected_mp3_suffix) for all 24 audio pages."""
     routes: list[tuple[str, str]] = [
         ("/", "/audio/home.mp3"),
         ("/guias", "/audio/guia-01.mp3"),
@@ -85,7 +75,6 @@ def phase1_static_checks(routes: list[tuple[str, str]]) -> list[str]:
     if not DIST.exists():
         return ["dist/ directory missing. Run npm run build first."]
 
-    # 1. Validate all 28 MP3 files
     for mp3 in EXPECTED_MP3S:
         p = AUDIO_DIR / mp3
         if not p.exists():
@@ -102,7 +91,6 @@ def phase1_static_checks(routes: list[tuple[str, str]]) -> list[str]:
 
     print(f"  MP3 files checked: {len(EXPECTED_MP3S)} (errors: {len(errors)})")
 
-    # 2. Validate HTML pages include expected <audio src="...">
     for route, expected_src in routes:
         html_path = DIST / "index.html" if route == "/" else DIST / route.lstrip("/") / "index.html"
         if not html_path.exists():
@@ -121,10 +109,10 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def start_static_server() -> tuple[socketserver.TCPServer, int]:
+def start_static_server() -> tuple[socketserver.ThreadingTCPServer, int]:
     handler = functools.partial(QuietHandler, directory=str(DIST))
-    socketserver.TCPServer.allow_reuse_address = True
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    socketserver.ThreadingTCPServer.allow_reuse_address = True
+    httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
     port = httpd.server_address[1]
     t = threading.Thread(target=httpd.serve_forever, daemon=True)
     t.start()
@@ -139,13 +127,34 @@ def find_browser() -> str | None:
     return None
 
 
+def wait_for_playing(page, expected_src: str, timeout_s: float = 4.0) -> dict | None:
+    steps = int(timeout_s / 0.15)
+    st = None
+    for _ in range(steps):
+        st = page.evaluate(
+            """() => {
+                const eng = window.__fenixAudioEngine;
+                return eng ? eng.getSnapshot() : null;
+            }"""
+        )
+        if (
+            st
+            and expected_src in (st.get("url") or "")
+            and st.get("playing") is True
+            and (st.get("currentTime") or 0) > 0.05
+            and (st.get("duration") or 0) > 5
+        ):
+            return st
+        time.sleep(0.15)
+    return st
+
+
 def phase2_e2e_browser(routes: list[tuple[str, str]]) -> list[str]:
-    print("\n=== PHASE 2: REAL BROWSER E2E AUDIO PLAYBACK ===")
+    print("\n=== PHASE 2: REAL BRAVE BROWSER E2E (STRICT AUTOPLAY POLICY) ===")
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        print("  [SKIP] playwright not installed in this python env. Run via:")
-        print("         uv run --with playwright python3 scripts/test_audio_all_pages.py")
+        print("  [SKIP] playwright not installed. Run: uv run --with playwright python3 scripts/test_audio_all_pages.py")
         return []
 
     browser_bin = find_browser()
@@ -158,129 +167,130 @@ def phase2_e2e_browser(routes: list[tuple[str, str]]) -> list[str]:
 
     try:
         with sync_playwright() as p:
+            # STRICT real Brave policy (NO --autoplay-policy bypass!)
             browser = p.chromium.launch(
                 executable_path=browser_bin,
                 headless=True,
-                args=[
-                    "--autoplay-policy=no-user-gesture-required",
-                    "--no-sandbox",
-                    "--disable-gpu",
-                ],
-            )
-            context = browser.new_context(viewport={"width": 1366, "height": 820})
-            page = context.new_page()
-
-            page_errors: list[str] = []
-            console_errors: list[str] = []
-            page.on("pageerror", lambda err: page_errors.append(str(err)))
-            page.on(
-                "console",
-                lambda msg: console_errors.append(msg.text)
-                if msg.type == "error"
-                else None,
+                args=["--no-sandbox", "--disable-gpu"],
             )
 
-            for idx, (route, expected_src) in enumerate(routes, start=1):
-                page_errors.clear()
-                console_errors.clear()
-                url = f"{base_url}{route}"
-                page.goto(url, wait_until="networkidle", timeout=15000)
+            # SCENARIO A: Cold load + Play / Pause / Play toggle verification
+            print("  -- Scenario A: Cold load + Play / Pause / Play toggle --")
+            for route, expected_src in [
+                ("/", "/audio/home.mp3"),
+                ("/herramientas", "/audio/herramientas.mp3"),
+                ("/guias/01-guia-introductoria-al-reglamento-de-ia", "/audio/guia-01.mp3"),
+            ]:
+                ctx = browser.new_context(viewport={"width": 1366, "height": 820})
+                pg = ctx.new_page()
+                errs: list[str] = []
+                pg.on("pageerror", lambda e: errs.append(str(e)))
+                pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
 
-                # Wait up to 4s for audio to buffer and advance currentTime > 0
-                audio_state = None
-                for _ in range(20):
-                    audio_state = page.evaluate(
-                        """(expectedSrc) => {
-                            const els = Array.from(document.querySelectorAll('audio'));
-                            const playing = els.filter(a => !a.paused);
-                            const target = els.find(a => (a.getAttribute('src') || '').includes(expectedSrc)) || els[0];
-                            if (!target) return { found: false, count: els.length, playingCount: playing.length };
-                            return {
-                                found: true,
-                                count: els.length,
-                                playingCount: playing.length,
-                                src: target.getAttribute('src'),
-                                paused: target.paused,
-                                currentTime: target.currentTime,
-                                duration: target.duration,
-                                readyState: target.readyState,
-                                error: target.error ? target.error.code : null,
-                            };
-                        }""",
-                        expected_src,
-                    )
-                    if (
-                        audio_state
-                        and audio_state.get("found")
-                        and not audio_state.get("paused")
-                        and (audio_state.get("currentTime") or 0) > 0.05
-                        and (audio_state.get("duration") or 0) > 5
-                    ):
-                        break
-                    time.sleep(0.2)
-
-                ok = (
-                    audio_state
-                    and audio_state.get("found")
-                    and audio_state.get("error") is None
-                    and not audio_state.get("paused")
-                    and (audio_state.get("currentTime") or 0) > 0.05
-                    and (audio_state.get("duration") or 0) > 5
-                    and (audio_state.get("playingCount") or 0) == 1
-                    and len(page_errors) == 0
-                    and len(console_errors) == 0
-                )
-
-                status = "OK  " if ok else "FAIL"
-                ct = audio_state.get("currentTime", 0) if audio_state else 0
-                dur = audio_state.get("duration", 0) if audio_state else 0
-                pc = audio_state.get("playingCount", 0) if audio_state else 0
+                pg.goto(f"{base_url}{route}", wait_until="load", timeout=15000)
+                time.sleep(0.5)
+                btn = pg.locator('button[aria-label*="audio"]').first
+                is_already_playing = pg.evaluate("() => window.__fenixAudioEngine?.getSnapshot()?.playing === true")
+                if not is_already_playing:
+                    btn.click()
+                st1 = wait_for_playing(pg, expected_src)
+                # Now test Pause -> Play toggle!
+                btn.click()
+                time.sleep(0.25)
+                paused_ok = pg.evaluate("() => window.__fenixAudioEngine?.getSnapshot()?.playing === false")
+                btn.click()
+                st2 = wait_for_playing(pg, expected_src)
+                ok = bool(st1 and st1.get("playing") and paused_ok and st2 and st2.get("playing") and not errs)
                 print(
-                    f"  [{status}] {idx:02d}/{len(routes):02d} {route:<45} "
-                    f"t={ct:.2f}s/{dur:.1f}s playing={pc} errs={len(page_errors)+len(console_errors)}"
+                    f"  [{'OK  ' if ok else 'FAIL'}] Play/Pause/Play {route:<42} "
+                    f"t={st2.get('currentTime', 0) if st2 else 0:.2f}s errs={len(errs)}"
                 )
-
                 if not ok:
-                    errors.append(
-                        f"FAIL {route}: state={audio_state}, page_errors={page_errors}, console_errors={console_errors}"
-                    )
+                    errors.append(f"Scenario A FAIL {route}: st1={st1}, paused_ok={paused_ok}, st2={st2}, errs={errs}")
+                ctx.close()
 
-            # Extra E2E check: on /herramientas, clicking a tool card switches audio cleanly with 1 voice playing
-            page.goto(f"{base_url}/herramientas", wait_until="networkidle", timeout=15000)
-            time.sleep(0.6)
-            page.get_by_text("Simulador de Matriz de Riesgos").first.click()
-            tool_ok = False
-            tool_state = None
-            for _ in range(20):
-                tool_state = page.evaluate(
-                    """() => {
-                        const els = Array.from(document.querySelectorAll('audio'));
-                        const playing = els.filter(a => !a.paused);
-                        const matriz = els.find(a => (a.getAttribute('src') || '').includes('tool-matriz.mp3'));
-                        return {
-                            total: els.length,
-                            playingCount: playing.length,
-                            matrizPlaying: matriz ? !matriz.paused : false,
-                            matrizTime: matriz ? matriz.currentTime : 0,
-                        };
-                    }"""
+            # SCENARIO B: Real ClientRouter SPA Navigation Chain (strict autoplay policy!)
+            print("  -- Scenario B: Real ClientRouter SPA auto-play chain --")
+            ctx = browser.new_context(viewport={"width": 1366, "height": 820})
+            pg = ctx.new_page()
+            errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+
+            pg.goto(f"{base_url}/", wait_until="load", timeout=15000)
+            time.sleep(0.5)
+            init_btn = pg.locator('button[aria-label*="audio"]').first
+            if not pg.evaluate("() => window.__fenixAudioEngine?.getSnapshot()?.playing === true"):
+                init_btn.click()
+            st = wait_for_playing(pg, "/audio/home.mp3")
+            if not (st and st.get("playing")):
+                errors.append(f"Scenario B initial play failed: {st}")
+
+            # 1. Navigate via navbar to /guias -> should auto-play guia-01.mp3
+            pg.locator('header nav a[href="/guias"]').click()
+            st = wait_for_playing(pg, "/audio/guia-01.mp3")
+            ok = bool(st and st.get("playing") and (st.get("currentTime") or 0) > 0.05)
+            print(f"  [{'OK  ' if ok else 'FAIL'}] SPA nav -> /guias (auto-play guia-01.mp3)           t={st.get('currentTime', 0) if st else 0:.2f}s")
+            if not ok:
+                errors.append(f"Scenario B /guias auto-play FAIL: {st}")
+
+            # 2. Click into Guide 01 -> should auto-play guia-01.mp3
+            pg.locator('a[href*="01-guia-introductoria"]').first.click()
+            st = wait_for_playing(pg, "/audio/guia-01.mp3")
+            ok = bool(st and st.get("playing") and (st.get("currentTime") or 0) > 0.05)
+            print(f"  [{'OK  ' if ok else 'FAIL'}] SPA nav -> /guias/01 (auto-play guia-01.mp3)        t={st.get('currentTime', 0) if st else 0:.2f}s")
+            if not ok:
+                errors.append(f"Scenario B /guias/01 auto-play FAIL: {st}")
+
+            # 3. Navigate via navbar to /herramientas -> should auto-play herramientas.mp3
+            pg.locator('header nav a[href="/herramientas"]').click()
+            st = wait_for_playing(pg, "/audio/herramientas.mp3")
+            ok = bool(st and st.get("playing") and (st.get("currentTime") or 0) > 0.05)
+            print(f"  [{'OK  ' if ok else 'FAIL'}] SPA nav -> /herramientas (auto-play herramientas)   t={st.get('currentTime', 0) if st else 0:.2f}s")
+            if not ok:
+                errors.append(f"Scenario B /herramientas auto-play FAIL: {st}")
+
+            # 4. Click Matriz card on /herramientas -> should switch to tool-matriz.mp3 immediately
+            pg.get_by_text("Simulador de Matriz de Riesgos").first.click()
+            st = wait_for_playing(pg, "/audio/tool-matriz.mp3")
+            ok = bool(st and st.get("playing") and (st.get("currentTime") or 0) > 0.05)
+            print(f"  [{'OK  ' if ok else 'FAIL'}] Card click -> tool-matriz.mp3                       t={st.get('currentTime', 0) if st else 0:.2f}s")
+            if not ok:
+                errors.append(f"Scenario B Matriz card click FAIL: {st}")
+
+            # 5. Navigate via navbar to /descargas -> should auto-play descargas.mp3
+            pg.locator('header nav a[href="/descargas"]').click()
+            st = wait_for_playing(pg, "/audio/descargas.mp3")
+            ok = bool(st and st.get("playing") and (st.get("currentTime") or 0) > 0.05)
+            print(f"  [{'OK  ' if ok else 'FAIL'}] SPA nav -> /descargas (auto-play descargas.mp3)     t={st.get('currentTime', 0) if st else 0:.2f}s")
+            if not ok:
+                errors.append(f"Scenario B /descargas auto-play FAIL: {st}")
+
+            if errs:
+                errors.append(f"Scenario B console/page errors: {errs}")
+            ctx.close()
+
+            # SCENARIO C: Sweep all 25 audio pages with Play verification
+            print("  -- Scenario C: All 25 pages direct playback & 0 errors --")
+            ctx2 = browser.new_context(viewport={"width": 1366, "height": 820})
+            pg2 = ctx2.new_page()
+            for idx, (route, expected_src) in enumerate(routes, start=1):
+                p_errs: list[str] = []
+                pg2.on("pageerror", lambda e, pe=p_errs: pe.append(str(e)))
+                pg2.goto(f"{base_url}{route}", wait_until="load", timeout=15000)
+                time.sleep(0.4)
+                b2 = pg2.locator('button[aria-label*="audio"]').first
+                if not pg2.evaluate("() => window.__fenixAudioEngine?.getSnapshot()?.playing === true"):
+                    b2.click()
+                st = wait_for_playing(pg2, expected_src)
+                ok = bool(st and st.get("playing") and (st.get("currentTime") or 0) > 0.05 and not p_errs)
+                print(
+                    f"  [{'OK  ' if ok else 'FAIL'}] {idx:02d}/{len(routes):02d} {route:<45} "
+                    f"t={st.get('currentTime', 0) if st else 0:.2f}s/{st.get('duration', 0) if st else 0:.1f}s"
                 )
-                if (
-                    tool_state
-                    and tool_state.get("playingCount") == 1
-                    and tool_state.get("matrizPlaying")
-                    and (tool_state.get("matrizTime") or 0) > 0.05
-                ):
-                    tool_ok = True
-                    break
-                time.sleep(0.2)
-            print(
-                f"  [{'OK  ' if tool_ok else 'FAIL'}] /herramientas card-click -> tool-matriz.mp3 "
-                f"state={tool_state}"
-            )
-            if not tool_ok:
-                errors.append(f"FAIL /herramientas card-click audio switch: {tool_state}")
-
+                if not ok:
+                    errors.append(f"Scenario C FAIL {route}: st={st}, errs={p_errs}")
+            ctx2.close()
             browser.close()
     finally:
         httpd.shutdown()
@@ -303,7 +313,7 @@ def main() -> int:
             print(f"  [ERROR] {e}")
         return 1
 
-    print(f"\nALL AUDIO TESTS PASSED ({len(routes)} pages + {len(EXPECTED_MP3S)} MP3s + tool switch)!")
+    print(f"\nALL AUDIO TESTS PASSED ({len(routes)} pages + {len(EXPECTED_MP3S)} MP3s + SPA autoplay + Play click)!")
     return 0
 
 

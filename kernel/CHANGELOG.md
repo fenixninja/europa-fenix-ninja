@@ -1,5 +1,9 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.8.2 — 2026-12-09
+- Nuevo motor de audio singleton global (`src/lib/audioEngine.ts`, persistente en `window.__fenixAudioEngine`): elimina definitivamente las colisiones entre islas Astro y el bloqueo de autoplay de Brave al navegar con `ClientRouter`, garantizando Play/Pause instantáneo y voz única en toda la web.
+- Suite `scripts/test_audio_all_pages.py` actualizada para probar Brave con política **estricta real** (sin bypass de autoplay): Escenario A (`Play/Pause/Play`), Escenario B (cadena SPA `/` → `/guias` → `/guias/01` → `/herramientas` → tarjeta Matriz → `/descargas`) y Escenario C (las 25 páginas).
+
 ## v2.8.1 — 2026-12-09
 - Corrección de raíz en `GuideAudioPlayer.tsx` y `ToolsCommandCenter.tsx`: llamada directa a `audio.play()` en montaje (evitando esperar un `canplay` que Brave/Chrome difería cuando `readyState < 2`), eliminación del desmontaje (`key={activeTool.id}`) en la consola de `/herramientas` y aislamiento del listener de desbloqueo frente al botón Play.
 - Nueva suite automatizada E2E de audio `scripts/test_audio_all_pages.py` (`npm run test:audio`), ejecutada y verificada en **Brave real** sobre las **25 páginas con audio + 28 MP3 + cambio de tarjeta en `/herramientas`** (`25/25 OK`, `playing=1`, `0` errores JS/hidratación).

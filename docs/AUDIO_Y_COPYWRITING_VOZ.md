@@ -80,11 +80,11 @@ ElevenLabs `eleven_v4` interpreta etiquetas entre corchetes `[ ]` como instrucci
   - En ancho completo (Home, Puntos Ciegos y página de guía) usa diseño horizontal en desktop (`md:flex-row`).
   - Dentro de contenedores estrechos o sidebars (como la Consola Fenix de `InteractiveCatalogDeck`), **`compact={true}` apila obligatoriamente en 2 filas** (cabecera `Play + VOZ FENIX + título` arriba y franja de controles `-10s / +10s / 1x / CC / Texto` debajo) para evitar cualquier solapamiento en paneles de ~380 px.
 - **Barra de progreso fluida a 60 fps:** lectura inmediata de `el.duration` en hidratación + eventos `loadedmetadata`, `durationchange`, `canplay`, `timeupdate` + bucle `requestAnimationFrame` durante reproducción.
-- **Reproducción automática inteligente (sin botones extra en el header):**
-  - `BaseLayout.astro` incorpora `<ClientRouter />` de Astro para mantener la sesión de usuario entre páginas sin recargas completas.
-  - Al cargar una página o pulsar una tarjeta en `/herramientas` o `/guias`, el audio arranca automáticamente si el botón interno **`Auto`** del reproductor está activo (activado por defecto en `localStorage`, clave `fenix_auto_voice_v1`).
-  - **Desbloqueo en primer clic:** si el navegador bloquea el autoplay en la primera carga en frío (`NotAllowedError`), el reproductor muestra el aviso pulsante `CLIC PARA ACTIVAR VOZ` y arranca automáticamente con el primer clic o tecla del usuario.
-  - **Bloqueo de voz única (`fenix-audio-playing`):** al empezar a sonar cualquier reproductor, todos los demás en la misma página se pausan automáticamente para que nunca se solapen dos voces.
+- **Motor Singleton Global (`src/lib/audioEngine.ts` + `<ClientRouter />` en `BaseLayout.astro`):**
+  - Toda la plataforma comparte **un único objeto `HTMLAudioElement` persistente en `window.__fenixAudioEngine`**.
+  - Garantiza físicamente que **nunca puedan solaparse dos voces** entre islas Astro (incluso en `/herramientas` con dos reproductores simultáneos).
+  - Mantiene el desbloqueo de usuario de Brave/Chrome/Safari entre navegaciones SPA (`ClientRouter`), logrando reproducción automática continua tras el primer clic del visitante y respuesta instantánea del botón Play/Pause sin colisiones.
+  - Botón interno **`Auto`** persistente en `localStorage` (`fenix_auto_voice_v1`, sin botones extra en el header) y aviso `CLIC PARA ACTIVAR VOZ` si el navegador bloquea la primera carga en frío.
 - **Subtítulos tipo Reel / Karaoke (0 créditos extra):**
   - Divide el texto limpio en bloques de 5–7 palabras respetando pausas naturales (`.` `?` `!` `,` `...`).
   - Calcula el peso temporal de cada palabra por longitud fonética y puntuación.

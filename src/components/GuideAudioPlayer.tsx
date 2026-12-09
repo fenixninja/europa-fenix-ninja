@@ -1,17 +1,6 @@
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Play, Pause, RotateCcw, FastForward, Volume2, VolumeX, FileText, ChevronDown, ChevronUp, Subtitles } from "lucide-react";
-
-const AUTO_VOICE_KEY = "fenix_auto_voice_v1";
-
-function readAutoVoicePref(): boolean {
-  try {
-    const raw = localStorage.getItem(AUTO_VOICE_KEY);
-    if (raw === "false") return false;
-    return true;
-  } catch {
-    return true;
-  }
-}
+import { getAudioEngine, type AudioSnapshot } from "../lib/audioEngine";
 
 interface Props {
   audioUrl: string;
@@ -45,7 +34,6 @@ function buildTimedSubtitles(rawScript: string): { cleanText: string; words: Tim
   const cleanText = rawScript.replace(/\[[^\]]+\]\s*/g, "").replace(/\s+/g, " ").trim();
   const tokens = cleanText.split(" ").filter(Boolean);
 
-  // Compute phonetic/punctuation weights for natural Spanish pacing
   const weights = tokens.map((tok) => {
     const letters = tok.replace(/[^a-zA-ZáéíóúüñÁÉÍÓÚÜÑ0-9]/g, "").length;
     let w = Math.max(2.2, letters * 0.95);
@@ -57,7 +45,6 @@ function buildTimedSubtitles(rawScript: string): { cleanText: string; words: Tim
 
   const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
 
-  // Group into Reel-style chunks (5-7 words, breaking naturally on punctuation)
   const chunks: TimedWord[][] = [];
   const words: TimedWord[] = [];
   let acc = 0;
@@ -108,223 +95,67 @@ export default function GuideAudioPlayer({
   onPlayingChange,
   onListened,
 }: Props) {
-  const instanceId = useId();
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const prevUrlRef = useRef<string>(audioUrl);
   const listenedFiredRef = useRef(false);
-  const [playing, setPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
+  const [snap, setSnap] = useState<AudioSnapshot>({
+    url: "",
+    playing: false,
+    currentTime: 0,
+    duration: 0,
+    playbackRate: 1,
+    waitingUnlock: false,
+    autoVoice: true,
+  });
   const [speedIdx, setSpeedIdx] = useState(0);
   const [showScript, setShowScript] = useState(false);
   const [captionsOn, setCaptionsOn] = useState(true);
-  const [autoVoice, setAutoVoice] = useState(true);
-  const [waitingUnlock, setWaitingUnlock] = useState(false);
 
   const { cleanText, words, chunks } = useMemo(() => buildTimedSubtitles(script), [script]);
 
+  const isThisTrack = snap.url === audioUrl;
+  const playing = isThisTrack && snap.playing;
+  const currentTime = isThisTrack ? snap.currentTime : 0;
+  const duration = isThisTrack ? snap.duration : 0;
+  const waitingUnlock = isThisTrack && snap.waitingUnlock && !playing;
+  const autoVoice = snap.autoVoice;
+
+  // Subscribe to singleton audio engine
   useEffect(() => {
-    setAutoVoice(readAutoVoicePref());
-    const onPrefChange = (ev: Event) => {
-      const val = (ev as CustomEvent<boolean>).detail;
-      if (typeof val === "boolean") setAutoVoice(val);
-    };
-    window.addEventListener("fenix-auto-voice-changed", onPrefChange);
-    return () => window.removeEventListener("fenix-auto-voice-changed", onPrefChange);
-  }, []);
-
-  // Single-audio lock: pause this player if another GuideAudioPlayer starts playing
-  useEffect(() => {
-    const onOtherPlaying = (ev: Event) => {
-      const otherId = (ev as CustomEvent<{ id: string }>).detail?.id;
-      if (otherId && otherId !== instanceId && audioRef.current) {
-        audioRef.current.pause();
-        setWaitingUnlock(false);
-      }
-    };
-    window.addEventListener("fenix-audio-playing", onOtherPlaying);
-    return () => window.removeEventListener("fenix-audio-playing", onOtherPlaying);
-  }, [instanceId]);
-
-  const toggleAutoVoice = () => {
-    const next = !autoVoice;
-    setAutoVoice(next);
-    if (!next) setWaitingUnlock(false);
-    try {
-      localStorage.setItem(AUTO_VOICE_KEY, String(next));
-    } catch {
-      // Ignore storage errors
-    }
-    window.dispatchEvent(new CustomEvent("fenix-auto-voice-changed", { detail: next }));
-  };
-
-  useEffect(() => {
-    const el = audioRef.current;
-    if (!el) return;
-
-    const syncDuration = () => {
-      if (Number.isFinite(el.duration) && el.duration > 0) {
-        setDuration(el.duration);
-      }
-    };
-
-    const syncAll = () => {
-      syncDuration();
-      const ct = el.currentTime || 0;
-      setCurrentTime(ct);
-      if (!listenedFiredRef.current && Number.isFinite(el.duration) && el.duration > 0 && ct / el.duration >= 0.7) {
+    const engine = getAudioEngine();
+    const unsub = engine.subscribe((next) => {
+      setSnap(next);
+      const activePlaying = next.url === audioUrl && next.playing;
+      onPlayingChange?.(activePlaying);
+      if (
+        next.url === audioUrl &&
+        !listenedFiredRef.current &&
+        next.duration > 0 &&
+        next.currentTime / next.duration >= 0.7
+      ) {
         listenedFiredRef.current = true;
         onListened?.();
       }
-    };
-
-    const onPlay = () => {
-      syncDuration();
-      setPlaying(true);
-      setWaitingUnlock(false);
-      onPlayingChange?.(true);
-      window.dispatchEvent(new CustomEvent("fenix-audio-playing", { detail: { id: instanceId } }));
-    };
-    const onPause = () => {
-      setPlaying(false);
-      onPlayingChange?.(false);
-    };
-    const onEnd = () => {
-      setPlaying(false);
-      onPlayingChange?.(false);
-      syncDuration();
-      setCurrentTime(el.duration || 0);
-      if (!listenedFiredRef.current) {
-        listenedFiredRef.current = true;
-        onListened?.();
-      }
-    };
-
-    // Hydrate immediately if metadata is already loaded before React mounted
-    syncAll();
-
-    el.addEventListener("loadedmetadata", syncDuration);
-    el.addEventListener("durationchange", syncDuration);
-    el.addEventListener("canplay", syncDuration);
-    el.addEventListener("timeupdate", syncAll);
-    el.addEventListener("play", onPlay);
-    el.addEventListener("pause", onPause);
-    el.addEventListener("ended", onEnd);
-
-    return () => {
-      el.removeEventListener("loadedmetadata", syncDuration);
-      el.removeEventListener("durationchange", syncDuration);
-      el.removeEventListener("canplay", syncDuration);
-      el.removeEventListener("timeupdate", syncAll);
-      el.removeEventListener("play", onPlay);
-      el.removeEventListener("pause", onPause);
-      el.removeEventListener("ended", onEnd);
-    };
+    });
+    return unsub;
   }, [audioUrl]);
 
-  // Reset when track changes & auto-play seamlessly (with canplay retry + first-interaction unlock fallback)
+  // Auto-play on mount / track change / explicit card signal
   useEffect(() => {
-    const el = audioRef.current;
-    if (!el) return;
-    let cancelled = false;
     listenedFiredRef.current = false;
-
-    const urlChanged = prevUrlRef.current !== audioUrl;
-    prevUrlRef.current = audioUrl;
-
-    if (urlChanged) {
-      el.pause();
-      el.currentTime = 0;
-      setCurrentTime(0);
-      setPlaying(false);
-      setWaitingUnlock(false);
-      onPlayingChange?.(false);
-      el.load();
+    const engine = getAudioEngine();
+    if (autoPlaySignal > 0) {
+      engine.playUrl(audioUrl, true);
+    } else if (autoPlayOnMount) {
+      engine.autoPlayIfAllowed(audioUrl);
     }
-
-    const stopOnNav = () => {
-      cancelled = true;
-      el.pause();
-    };
-    document.addEventListener("astro:before-swap", stopOnNav, { once: true });
-
-    const shouldAutoPlay = autoPlaySignal > 0 || (autoPlayOnMount && readAutoVoicePref());
-    if (!shouldAutoPlay) {
-      return () => {
-        cancelled = true;
-        document.removeEventListener("astro:before-swap", stopOnNav);
-        el.pause();
-      };
-    }
-
-    const unlockAndPlay = (ev: Event) => {
-      // Never collide with clicks inside the player itself (Play/Pause/Auto/Seek buttons)
-      if (ev.target instanceof Node && containerRef.current?.contains(ev.target)) {
-        return;
-      }
-      window.removeEventListener("click", unlockAndPlay);
-      window.removeEventListener("keydown", unlockAndPlay);
-      if (cancelled || !audioRef.current) return;
-      if (!readAutoVoicePref() && autoPlaySignal === 0) {
-        setWaitingUnlock(false);
-        return;
-      }
-      setWaitingUnlock(false);
-      audioRef.current.play().catch(() => {
-        if (!cancelled) setPlaying(false);
-      });
-    };
-
-    const tryPlay = () => {
-      if (cancelled || !audioRef.current) return;
-      const audioEl = audioRef.current;
-      // Ensure browser starts loading if preload was deferred
-      if (audioEl.readyState === 0 && audioEl.networkState === 0) {
-        audioEl.load();
-      }
-      const promise = audioEl.play();
-      if (promise !== undefined) {
-        promise.catch((err: unknown) => {
-          if (cancelled) return;
-          const name = err instanceof Error ? err.name : "";
-          if (name === "AbortError" && audioRef.current) {
-            audioRef.current.addEventListener("canplay", tryPlay, { once: true });
-            return;
-          }
-          setPlaying(false);
-          setWaitingUnlock(true);
-          window.addEventListener("click", unlockAndPlay);
-          window.addEventListener("keydown", unlockAndPlay, { once: true });
-        });
-      }
-    };
-
-    // Always invoke play() immediately: calling play() triggers buffering and uses active user gesture
-    tryPlay();
-
-    return () => {
-      cancelled = true;
-      el.removeEventListener("canplay", tryPlay);
-      document.removeEventListener("astro:before-swap", stopOnNav);
-      window.removeEventListener("click", unlockAndPlay);
-      window.removeEventListener("keydown", unlockAndPlay);
-      el.pause();
-    };
   }, [audioUrl, autoPlaySignal, autoPlayOnMount]);
 
-  // Smooth 60fps progress & subtitle loop while playing
+  // Smooth 60fps progress & subtitle loop while this track is playing
   useEffect(() => {
     if (!playing) return;
     let rafId = 0;
+    const engine = getAudioEngine();
     const tick = () => {
-      const el = audioRef.current;
-      if (el) {
-        if (Number.isFinite(el.duration) && el.duration > 0) {
-          setDuration(el.duration);
-        }
-        setCurrentTime(el.currentTime || 0);
-      }
+      setSnap(engine.getSnapshot());
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
@@ -332,37 +163,26 @@ export default function GuideAudioPlayer({
   }, [playing]);
 
   const togglePlay = () => {
-    const el = audioRef.current;
-    if (!el) return;
-    setWaitingUnlock(false);
-    if (!el.paused) {
-      el.pause();
-    } else {
-      el.play().catch(() => setPlaying(false));
-    }
+    getAudioEngine().toggle(audioUrl);
   };
 
   const skip = (delta: number) => {
-    const el = audioRef.current;
-    if (!el) return;
-    const dur = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : duration;
-    const next = Math.max(0, Math.min(dur || 0, el.currentTime + delta));
-    el.currentTime = next;
-    setCurrentTime(next);
+    getAudioEngine().skip(audioUrl, delta);
   };
 
   const cycleSpeed = () => {
     const next = (speedIdx + 1) % SPEEDS.length;
     setSpeedIdx(next);
-    if (audioRef.current) {
-      audioRef.current.playbackRate = SPEEDS[next];
-    }
+    getAudioEngine().setPlaybackRate(SPEEDS[next]);
+  };
+
+  const toggleAutoVoice = () => {
+    getAudioEngine().setAutoVoice(!autoVoice);
   };
 
   const ratio = duration > 0 ? Math.max(0, Math.min(1, currentTime / duration)) : 0;
   const pct = ratio * 100;
 
-  // Find active word & Reel chunk
   const activeWordIdx = useMemo(() => {
     if (words.length === 0) return -1;
     if (ratio <= 0 && !playing) return 0;
@@ -376,9 +196,12 @@ export default function GuideAudioPlayer({
   }, [activeWordIdx, words, chunks]);
 
   return (
-    <div ref={containerRef} className={`border border-crimson-600/50 bg-void-800 ${compact ? "p-4" : "p-5"} shadow-[0_0_24px_rgba(220,38,38,0.12)] animate-fade-in-up`}>
-      <audio ref={audioRef} src={audioUrl} preload="auto" />
-
+    <div
+      data-fenix-audio-player
+      data-audio-src={audioUrl}
+      data-audio-playing={playing ? "true" : "false"}
+      className={`border border-crimson-600/50 bg-void-800 ${compact ? "p-4" : "p-5"} shadow-[0_0_24px_rgba(220,38,38,0.12)] animate-fade-in-up`}
+    >
       <div className={`flex flex-col ${compact ? "gap-3" : "md:flex-row md:items-center justify-between gap-4"}`}>
         <div className="flex items-center gap-3.5 min-w-0">
           <button
@@ -394,7 +217,7 @@ export default function GuideAudioPlayer({
             <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-crimson-500">
               <Volume2 className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">{eyebrow}</span>
-              {waitingUnlock && !playing && (
+              {waitingUnlock && (
                 <span className="px-1.5 py-0.5 bg-crimson-600/20 border border-crimson-600 text-[9px] text-white animate-pulse whitespace-nowrap">
                   CLIC PARA ACTIVAR VOZ
                 </span>
@@ -491,14 +314,10 @@ export default function GuideAudioPlayer({
           tabIndex={0}
           className="relative flex-1 h-2.5 bg-void-900 border border-neutral-800 hover:border-crimson-600/60 cursor-pointer group"
           onClick={(e) => {
-            const el = audioRef.current;
-            if (!el) return;
-            const dur = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : duration;
-            if (!dur) return;
+            if (!duration) return;
             const rect = e.currentTarget.getBoundingClientRect();
             const clickRatio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-            el.currentTime = clickRatio * dur;
-            setCurrentTime(clickRatio * dur);
+            getAudioEngine().seek(audioUrl, clickRatio * duration);
           }}
         >
           <div
@@ -512,32 +331,31 @@ export default function GuideAudioPlayer({
             />
           )}
         </div>
-        <span className="text-[11px] font-mono text-neutral-400 w-10 text-right tabular-nums">
+        <span className="text-[11px] font-mono text-neutral-500 w-10 text-right tabular-nums">
           {fmtTime(duration)}
         </span>
       </div>
 
-      {/* Subtítulos estilo Reel / Karaoke en vivo */}
-      {captionsOn && (playing || currentTime > 0) && activeChunk.length > 0 && (
-        <div
-          className="mt-4 border border-crimson-600/35 bg-void-900/95 px-4 py-3.5 text-center min-h-[60px] flex items-center justify-center relative overflow-hidden"
-          aria-live="polite"
-        >
-          <div className="absolute left-0 top-0 bottom-0 w-1 bg-crimson-600" />
-          <p className="font-display font-bold text-sm sm:text-base md:text-lg tracking-wide leading-snug flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-            {activeChunk.map((w, i) => {
-              const isPast = ratio >= w.endRatio;
-              const isActive = ratio >= w.startRatio && ratio < w.endRatio;
+      {/* Reel-style Karaoke Live Subtitles */}
+      {captionsOn && activeChunk.length > 0 && (
+        <div className="mt-4 border border-neutral-800/90 border-l-2 border-l-crimson-600 bg-void-900/95 px-4 py-3.5 min-h-[64px] flex items-center justify-center text-center">
+          <p className="font-display text-sm sm:text-base md:text-lg font-bold tracking-wide leading-snug flex flex-wrap justify-center gap-x-1.5 gap-y-1">
+            {activeChunk.map((w, idx) => {
+              const globalIdx = words.indexOf(w);
+              const isCurrent = playing && globalIdx === activeWordIdx;
+              const isPast = playing && globalIdx < activeWordIdx;
               return (
                 <span
-                  key={`${w.chunkIdx}-${i}`}
-                  className={`transition-all duration-150 ${
-                    isActive
-                      ? "text-crimson-500 scale-105 drop-shadow-[0_0_12px_rgba(239,68,68,0.75)]"
+                  key={`${w.text}-${idx}`}
+                  className={
+                    isCurrent
+                      ? "text-crimson-500 scale-105 transition-transform duration-100 drop-shadow-[0_0_10px_rgba(239,68,68,0.85)]"
                       : isPast
-                        ? "text-white"
-                        : "text-neutral-500"
-                  }`}
+                        ? "text-white transition-colors duration-150"
+                        : playing
+                          ? "text-neutral-500 transition-colors duration-150"
+                          : "text-neutral-300"
+                  }
                 >
                   {w.text}
                 </span>
@@ -547,13 +365,9 @@ export default function GuideAudioPlayer({
         </div>
       )}
 
-      {/* Full text toggle */}
       {showScript && (
-        <div className="mt-4 pt-3 border-t border-neutral-800 text-xs text-neutral-300 leading-relaxed">
-          <div className="text-[10px] font-mono uppercase tracking-widest text-crimson-500 mb-1">
-            Texto completo
-          </div>
-          <p>{cleanText}</p>
+        <div className="mt-4 pt-4 border-t border-neutral-800 text-sm text-neutral-300 leading-relaxed">
+          {cleanText}
         </div>
       )}
     </div>
