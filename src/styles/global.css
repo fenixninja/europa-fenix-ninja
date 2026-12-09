@@ -410,6 +410,31 @@
   box-shadow: 0 0 22px rgba(220, 38, 38, 0.35);
 }
 
+.fenix-border-beam-hover {
+  position: relative;
+  padding: 1px;
+  background: transparent;
+  transition: box-shadow 0.25s ease;
+}
+
+.fenix-border-beam-hover:hover,
+.fenix-border-beam-hover[data-active="true"] {
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(220, 38, 38, 0.12) 0deg,
+    rgba(220, 38, 38, 0.12) 285deg,
+    #dc2626 328deg,
+    #ffffff 352deg,
+    rgba(220, 38, 38, 0.12) 360deg
+  );
+  animation: fenix-beam-spin 2.4s linear infinite;
+}
+
+.fenix-border-beam-hover:hover {
+  animation-duration: 1.4s;
+  box-shadow: 0 0 16px rgba(220, 38, 38, 0.28);
+}
+
 /* ===== SPOTLIGHT MAGNÉTICO AL CURSOR (.fenix-spotlight) ===== */
 .fenix-spotlight {
   position: relative;

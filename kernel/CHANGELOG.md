@@ -1,5 +1,9 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.7.1 — 2026-12-09
+- Extendido el **Border Beam** (`.fenix-border-beam-hover`) y el **Scramble Binario** (`[data-scramble]`) a todos los botones de navegación del header en `BaseLayout.astro` (con cero peso de hidratación extra).
+- Accesos del **Footer Táctico HUD** migrados a cápsulas **Split-Channel con Spotlight Magnético** (`[data-spotlight-dock]`) + Scramble Binario, incluyendo accesos directos a `CV`, `LinkedIn`, `Ninja` y `Binario`.
+
 ## v2.7.0 — 2026-12-09
 - Nuevo componente reutilizable de frontera `src/components/FenixFrontierLinks.tsx` integrado en `/sobre-mi`:
   - Botón **CV (`fenixbinario.com/aboutme/`)** con haz láser perimetral giratorio (`.fenix-border-beam` vía `@property` + `conic-gradient`), expansión horizontal suave en hover y decodificador binario (`useBinaryScramble`).

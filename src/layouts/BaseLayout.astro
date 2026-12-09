@@ -91,20 +91,26 @@ function isActive(href: string, path: string): boolean {
             </div>
           </a>
 
-          <!-- Desktop Nav -->
-          <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0" aria-label="Navegación principal">
+          <!-- Desktop Nav (Border Beam + Binary Scramble) -->
+          <nav class="hidden lg:flex items-center gap-1 min-w-0" aria-label="Navegación principal">
             {navLinks.map((link) => {
               const active = isActive(link.href, currentPath);
               return (
                 <a
                   href={link.href}
-                  class={`px-2 xl:px-3 py-2 text-[11px] xl:text-xs font-mono uppercase tracking-wider transition-colors border whitespace-nowrap ${
-                    active
-                      ? "bg-crimson-600/15 text-crimson-500 border-crimson-600"
-                      : "border-transparent text-neutral-400 hover:text-white hover:border-neutral-800 hover:bg-void-800"
-                  }`}
+                  data-active={active ? "true" : "false"}
+                  class="fenix-border-beam-hover inline-block whitespace-nowrap"
                 >
-                  {link.label}
+                  <span
+                    data-scramble={link.label}
+                    class={`block px-2 xl:px-3 py-1.5 text-[11px] xl:text-xs font-mono uppercase tracking-wider transition-colors whitespace-nowrap ${
+                      active
+                        ? "bg-void-800 text-crimson-400 font-bold"
+                        : "bg-void-900/95 text-neutral-400 hover:text-white hover:bg-void-800"
+                    }`}
+                  >
+                    {link.label}
+                  </span>
                 </a>
               );
             })}
@@ -171,17 +177,50 @@ function isActive(href: string, path: string): boolean {
         id="fenix-hud-footer-drawer"
         class="pointer-events-none opacity-0 translate-y-2 group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0 group-data-[open=true]:pointer-events-auto group-data-[open=true]:opacity-100 group-data-[open=true]:translate-y-0 transition-all duration-200 border-t border-crimson-600/60 bg-void-800/95 backdrop-blur-md shadow-[0_-12px_30px_rgba(0,0,0,0.7)]"
       >
-        <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase">
-            <a href="/guias" class="px-2.5 py-1 border border-neutral-800 bg-void-900 text-neutral-300 hover:border-crimson-600 hover:text-white transition-colors">Guías (16)</a>
-            <a href="/herramientas" class="px-2.5 py-1 border border-neutral-800 bg-void-900 text-neutral-300 hover:border-crimson-600 hover:text-white transition-colors">Herramientas</a>
-            <a href="/puntos-ciegos" class="px-2.5 py-1 border border-neutral-800 bg-void-900 text-neutral-300 hover:border-crimson-600 hover:text-white transition-colors">Puntos Ciegos</a>
-            <a href="/descargas" class="px-2.5 py-1 border border-neutral-800 bg-void-900 text-neutral-300 hover:border-crimson-600 hover:text-white transition-colors">Descargas</a>
-            <a href="/sobre-mi" class="px-2.5 py-1 border border-crimson-600/40 bg-crimson-600/10 text-crimson-400 hover:bg-crimson-600 hover:text-white transition-colors">Fenix</a>
-            <a href="https://www.linkedin.com/in/fenixbinario/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 border border-neutral-800 bg-void-900 text-neutral-400 hover:border-white hover:text-white transition-colors">LinkedIn</a>
+        <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          {/* Split-Channel Spotlight Dock (mismo estilo que GitHub en /sobre-mi) */}
+          <div class="flex flex-wrap items-center gap-2">
+            <div
+              data-spotlight-dock
+              class="fenix-spotlight inline-flex flex-wrap items-stretch border border-neutral-800 hover:border-crimson-600/60 bg-void-900 text-[11px] font-mono uppercase transition-colors"
+            >
+              <a href="/guias" class="relative z-10 px-2.5 py-1.5 text-neutral-300 hover:text-white hover:bg-crimson-600/20 border-r border-neutral-800 transition-colors">
+                <span data-scramble="Guías">Guías</span>
+              </a>
+              <a href="/herramientas" class="relative z-10 px-2.5 py-1.5 text-neutral-300 hover:text-white hover:bg-crimson-600/20 border-r border-neutral-800 transition-colors">
+                <span data-scramble="Herramientas">Herramientas</span>
+              </a>
+              <a href="/puntos-ciegos" class="relative z-10 px-2.5 py-1.5 text-neutral-300 hover:text-white hover:bg-crimson-600/20 border-r border-neutral-800 transition-colors">
+                <span data-scramble="P. Ciegos">P. Ciegos</span>
+              </a>
+              <a href="/descargas" class="relative z-10 px-2.5 py-1.5 text-neutral-300 hover:text-white hover:bg-crimson-600/20 border-r border-neutral-800 transition-colors">
+                <span data-scramble="Descargas">Descargas</span>
+              </a>
+              <a href="/sobre-mi" class="relative z-10 px-2.5 py-1.5 text-crimson-400 hover:text-white hover:bg-crimson-600/25 transition-colors font-bold">
+                <span data-scramble="Fenix">Fenix</span>
+              </a>
+            </div>
+
+            <div
+              data-spotlight-dock
+              class="fenix-spotlight inline-flex flex-wrap items-stretch border border-neutral-800 hover:border-crimson-600/60 bg-void-900 text-[11px] font-mono uppercase transition-colors"
+            >
+              <a href="https://fenixbinario.com/aboutme/" target="_blank" rel="noopener noreferrer" class="relative z-10 px-2.5 py-1.5 text-crimson-400 hover:text-white hover:bg-crimson-600/20 border-r border-neutral-800 transition-colors">
+                <span data-scramble="CV">CV</span> ↗
+              </a>
+              <a href="https://www.linkedin.com/in/fenixbinario/" target="_blank" rel="noopener noreferrer" class="relative z-10 px-2.5 py-1.5 text-neutral-300 hover:text-white hover:bg-crimson-600/20 border-r border-neutral-800 transition-colors">
+                <span data-scramble="LinkedIn">LinkedIn</span> ↗
+              </a>
+              <a href="https://github.com/fenixninja" target="_blank" rel="noopener noreferrer" class="relative z-10 px-2.5 py-1.5 text-neutral-300 hover:text-white hover:bg-crimson-600/20 border-r border-neutral-800 transition-colors">
+                <span data-scramble="Ninja">Ninja</span> ↗
+              </a>
+              <a href="https://github.com/fenixbinario" target="_blank" rel="noopener noreferrer" class="relative z-10 px-2.5 py-1.5 text-neutral-300 hover:text-white hover:bg-crimson-600/20 transition-colors">
+                <span data-scramble="Binario">Binario</span> ↗
+              </a>
+            </div>
           </div>
 
-          <p class="text-[11px] text-neutral-400 leading-relaxed max-w-2xl">
+          <p class="text-[11px] text-neutral-400 leading-relaxed max-w-xl">
             Guías, checklists y ejemplo 05.01 obra de <strong class="text-white">AESIA / SEDIA</strong> (Ministerio para la Transformación Digital), licencia <strong class="text-white">Creative Commons Atribución 4.0 Internacional (CC-BY 4.0)</strong>. Análisis dual y herramientas por{" "}
             <a href="https://fenix.ninja" target="_blank" rel="noopener noreferrer" class="text-crimson-500 hover:underline">fenix.ninja</a>.
           </p>
@@ -234,6 +273,52 @@ function isActive(href: string, path: string): boolean {
             footer.setAttribute("data-open", String(!isOpen));
           });
         }
+
+        // Binary Scramble on hover for header & footer buttons
+        const GLYPHS = "0101#X/[]";
+        document.querySelectorAll<HTMLElement>("[data-scramble]").forEach((el) => {
+          if (el.dataset.scrambleBound) return;
+          el.dataset.scrambleBound = "1";
+          const target = el.dataset.scramble || el.textContent || "";
+          const triggerEl = el.closest("a") || el;
+          let timer: number | null = null;
+          triggerEl.addEventListener("mouseenter", () => {
+            if (timer) window.clearInterval(timer);
+            let step = 0;
+            const total = target.length + 3;
+            timer = window.setInterval(() => {
+              step += 1;
+              const locked = Math.max(0, step - 2);
+              el.textContent = target
+                .split("")
+                .map((ch, idx) => {
+                  if (ch === " " || ch === "(" || ch === ")" || ch === ".") return ch;
+                  if (idx < locked) return ch;
+                  return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+                })
+                .join("");
+              if (step >= total) {
+                if (timer) window.clearInterval(timer);
+                el.textContent = target;
+              }
+            }, 26);
+          });
+          triggerEl.addEventListener("mouseleave", () => {
+            if (timer) window.clearInterval(timer);
+            el.textContent = target;
+          });
+        });
+
+        // Magnetic Spotlight tracking for Split-Channel footer docks
+        document.querySelectorAll<HTMLElement>("[data-spotlight-dock]").forEach((dock) => {
+          if (dock.dataset.spotBound) return;
+          dock.dataset.spotBound = "1";
+          dock.addEventListener("mousemove", (ev) => {
+            const rect = dock.getBoundingClientRect();
+            dock.style.setProperty("--mx", `${ev.clientX - rect.left}px`);
+            dock.style.setProperty("--my", `${ev.clientY - rect.top}px`);
+          });
+        });
       };
       initLayoutControls();
       document.addEventListener("astro:page-load", initLayoutControls);
