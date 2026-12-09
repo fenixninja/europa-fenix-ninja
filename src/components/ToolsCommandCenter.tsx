@@ -117,8 +117,20 @@ const AUDIO_MAP: Record<
 
 export default function ToolsCommandCenter() {
   const [selectedId, setSelectedId] = useState<ToolSpec["id"]>("clasificador");
+  const [toolAudioSignal, setToolAudioSignal] = useState(0);
   const [checklistAnswered, setChecklistAnswered] = useState(0);
   const [toolSpentMap, setToolSpentMap] = useState<Record<string, number>>({});
+
+  const selectTool = (id: ToolSpec["id"]) => {
+    setSelectedId(id);
+    try {
+      if (localStorage.getItem("fenix_auto_voice_v1") !== "false") {
+        setToolAudioSignal((n) => n + 1);
+      }
+    } catch {
+      setToolAudioSignal((n) => n + 1);
+    }
+  };
 
   const toolIds = useMemo(() => TOOLS.map((t) => t.id), []);
   const { times: cardFocusTimes, isLive } = useFocusTimer("tools-hub-cards", selectedId, toolIds);
@@ -160,7 +172,7 @@ export default function ToolsCommandCenter() {
               <button
                 key={p.id}
                 type="button"
-                onClick={() => setSelectedId(p.targetTool)}
+                onClick={() => selectTool(p.targetTool)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-mono uppercase border transition-colors cursor-pointer ${
                   activeTool.painId === p.id
                     ? "border-crimson-600 bg-crimson-600/20 text-white font-bold"
@@ -202,11 +214,11 @@ export default function ToolsCommandCenter() {
                 key={t.id}
                 role="button"
                 tabIndex={0}
-                onClick={() => setSelectedId(t.id)}
+                onClick={() => selectTool(t.id)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    setSelectedId(t.id);
+                    selectTool(t.id);
                   }
                 }}
                 className={`relative overflow-hidden border p-5 flex flex-col justify-between gap-4 transition-all duration-300 cursor-pointer group ${
@@ -296,6 +308,8 @@ export default function ToolsCommandCenter() {
 
           <GuideAudioPlayer
             compact
+            autoPlayOnMount={false}
+            autoPlaySignal={toolAudioSignal}
             audioUrl={AUDIO_MAP[activeTool.id].audioUrl}
             title={AUDIO_MAP[activeTool.id].audioTitle}
             script={AUDIO_MAP[activeTool.id].audioScript}

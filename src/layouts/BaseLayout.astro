@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 import GlobalFocusHud from "../components/GlobalFocusHud";
 
@@ -63,6 +64,7 @@ function isActive(href: string, path: string): boolean {
       href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <ClientRouter />
   </head>
   <body class="min-h-screen flex flex-col bg-void-900 text-neutral-400 font-body antialiased selection:bg-crimson-600 selection:text-white overflow-x-hidden relative">
     <!-- Capas de fondo oficiales unicornstamers.com -->
@@ -206,14 +208,19 @@ function isActive(href: string, path: string): boolean {
     </footer>
 
     <script>
-      const btn = document.getElementById("mobile-menu-btn");
-      const menu = document.getElementById("mobile-menu");
-      if (btn && menu) {
-        btn.addEventListener("click", () => {
-          const open = menu.classList.toggle("hidden") === false;
-          btn.setAttribute("aria-expanded", String(open));
-        });
-      }
+      const initMobileMenu = () => {
+        const btn = document.getElementById("mobile-menu-btn");
+        const menu = document.getElementById("mobile-menu");
+        if (btn && menu && !btn.dataset.bound) {
+          btn.dataset.bound = "1";
+          btn.addEventListener("click", () => {
+            const open = menu.classList.toggle("hidden") === false;
+            btn.setAttribute("aria-expanded", String(open));
+          });
+        }
+      };
+      initMobileMenu();
+      document.addEventListener("astro:page-load", initMobileMenu);
     </script>
   </body>
 </html>

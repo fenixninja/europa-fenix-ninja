@@ -1,5 +1,9 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.0.1 — 2026-12-09
+- Reproducción automática inteligente de la voz de Fénix sin añadir botones al header: `<ClientRouter />` en `BaseLayout.astro` para mantener el contexto de audio entre páginas, desbloqueo automático en el primer clic/tecla cuando el navegador bloquea la carga en frío (`NotAllowedError`), botón `Auto` persistente dentro de `GuideAudioPlayer.tsx` (`localStorage`) y bloqueo global `fenix-audio-playing` para evitar solapamientos entre reproductores.
+- Autoplay instantáneo al seleccionar herramientas en `ToolsCommandCenter.tsx` (`/herramientas`) y módulos en `InteractiveCatalogDeck.tsx` (`/guias`).
+
 ## v2.0.0 — 2026-12-09
 - Generados 4 nuevos audios persuasivos `eleven_v4` con voz clonada `Fenix` (`tool-clasificador.mp3`, `tool-checklists.mp3`, `tool-matriz.mp3`, `tool-plazos.mp3`; 23 archivos MP3 activos en `public/audio/`) explicando para qué sirve cada herramienta, qué entregable `.MD` se descarga y cómo integrarlo en el flujo real del equipo.
 - `<GuideAudioPlayer />` integrado en las 4 páginas individuales (`/herramientas/clasificador`, `/herramientas/checklists`, `/herramientas/matriz-riesgos`, `/herramientas/plazos`) y en modo `compact` dentro de la Consola de Inspección sticky de `/herramientas` (`ToolsCommandCenter.tsx`).

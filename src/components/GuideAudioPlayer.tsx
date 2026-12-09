@@ -1,11 +1,24 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Play, Pause, RotateCcw, FastForward, Volume2, FileText, ChevronDown, ChevronUp, Subtitles } from "lucide-react";
+import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import { Play, Pause, RotateCcw, FastForward, Volume2, VolumeX, FileText, ChevronDown, ChevronUp, Subtitles } from "lucide-react";
+
+const AUTO_VOICE_KEY = "fenix_auto_voice_v1";
+
+function readAutoVoicePref(): boolean {
+  try {
+    const raw = localStorage.getItem(AUTO_VOICE_KEY);
+    if (raw === "false") return false;
+    return true;
+  } catch {
+    return true;
+  }
+}
 
 interface Props {
   audioUrl: string;
   title: string;
   script: string;
   autoPlaySignal?: number;
+  autoPlayOnMount?: boolean;
   compact?: boolean;
   onPlayingChange?: (playing: boolean) => void;
   onListened?: () => void;
@@ -88,10 +101,12 @@ export default function GuideAudioPlayer({
   title,
   script,
   autoPlaySignal = 0,
+  autoPlayOnMount = true,
   compact = false,
   onPlayingChange,
   onListened,
 }: Props) {
+  const instanceId = useId();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const listenedFiredRef = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -100,8 +115,45 @@ export default function GuideAudioPlayer({
   const [speedIdx, setSpeedIdx] = useState(0);
   const [showScript, setShowScript] = useState(false);
   const [captionsOn, setCaptionsOn] = useState(true);
+  const [autoVoice, setAutoVoice] = useState(true);
+  const [waitingUnlock, setWaitingUnlock] = useState(false);
 
   const { cleanText, words, chunks } = useMemo(() => buildTimedSubtitles(script), [script]);
+
+  useEffect(() => {
+    setAutoVoice(readAutoVoicePref());
+    const onPrefChange = (ev: Event) => {
+      const val = (ev as CustomEvent<boolean>).detail;
+      if (typeof val === "boolean") setAutoVoice(val);
+    };
+    window.addEventListener("fenix-auto-voice-changed", onPrefChange);
+    return () => window.removeEventListener("fenix-auto-voice-changed", onPrefChange);
+  }, []);
+
+  // Single-audio lock: pause this player if another GuideAudioPlayer starts playing
+  useEffect(() => {
+    const onOtherPlaying = (ev: Event) => {
+      const otherId = (ev as CustomEvent<{ id: string }>).detail?.id;
+      if (otherId && otherId !== instanceId && audioRef.current) {
+        audioRef.current.pause();
+        setWaitingUnlock(false);
+      }
+    };
+    window.addEventListener("fenix-audio-playing", onOtherPlaying);
+    return () => window.removeEventListener("fenix-audio-playing", onOtherPlaying);
+  }, [instanceId]);
+
+  const toggleAutoVoice = () => {
+    const next = !autoVoice;
+    setAutoVoice(next);
+    if (!next) setWaitingUnlock(false);
+    try {
+      localStorage.setItem(AUTO_VOICE_KEY, String(next));
+    } catch {
+      // Ignore storage errors
+    }
+    window.dispatchEvent(new CustomEvent("fenix-auto-voice-changed", { detail: next }));
+  };
 
   useEffect(() => {
     const el = audioRef.current;
@@ -126,7 +178,9 @@ export default function GuideAudioPlayer({
     const onPlay = () => {
       syncDuration();
       setPlaying(true);
+      setWaitingUnlock(false);
       onPlayingChange?.(true);
+      window.dispatchEvent(new CustomEvent("fenix-audio-playing", { detail: { id: instanceId } }));
     };
     const onPause = () => {
       setPlaying(false);
@@ -165,21 +219,59 @@ export default function GuideAudioPlayer({
     };
   }, [audioUrl]);
 
-  // Reset when track changes & optionally auto-play if triggered from card ▶
+  // Reset when track changes & auto-play seamlessly (with first-interaction unlock fallback)
   useEffect(() => {
     const el = audioRef.current;
     if (!el) return;
+    let cancelled = false;
     listenedFiredRef.current = false;
     el.pause();
     el.currentTime = 0;
     setCurrentTime(0);
     setPlaying(false);
+    setWaitingUnlock(false);
     onPlayingChange?.(false);
     el.load();
-    if (autoPlaySignal > 0) {
-      el.play().catch(() => setPlaying(false));
-    }
-  }, [audioUrl, autoPlaySignal]);
+
+    const shouldAutoPlay = autoPlaySignal > 0 || (autoPlayOnMount && readAutoVoicePref());
+    if (!shouldAutoPlay) return;
+
+    const unlockAndPlay = () => {
+      window.removeEventListener("pointerdown", unlockAndPlay);
+      window.removeEventListener("keydown", unlockAndPlay);
+      if (cancelled || !audioRef.current) return;
+      if (!readAutoVoicePref() && autoPlaySignal === 0) {
+        setWaitingUnlock(false);
+        return;
+      }
+      audioRef.current.play().catch(() => {
+        if (!cancelled) setPlaying(false);
+      });
+    };
+
+    const tryPlay = () => {
+      if (cancelled || !audioRef.current) return;
+      const promise = audioRef.current.play();
+      if (promise !== undefined) {
+        promise.catch(() => {
+          if (cancelled) return;
+          setPlaying(false);
+          setWaitingUnlock(true);
+          window.addEventListener("pointerdown", unlockAndPlay, { once: true });
+          window.addEventListener("keydown", unlockAndPlay, { once: true });
+        });
+      }
+    };
+
+    tryPlay();
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("pointerdown", unlockAndPlay);
+      window.removeEventListener("keydown", unlockAndPlay);
+      el.pause();
+    };
+  }, [audioUrl, autoPlaySignal, autoPlayOnMount]);
 
   // Smooth 60fps progress & subtitle loop while playing
   useEffect(() => {
@@ -261,6 +353,11 @@ export default function GuideAudioPlayer({
             <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-crimson-500">
               <Volume2 className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">VOZ FENIX // AUDIO</span>
+              {waitingUnlock && !playing && (
+                <span className="px-1.5 py-0.5 bg-crimson-600/20 border border-crimson-600 text-[9px] text-white animate-pulse whitespace-nowrap">
+                  CLIC PARA ACTIVAR VOZ
+                </span>
+              )}
               <span className="inline-flex items-end gap-0.5 h-3 ml-1 shrink-0" aria-hidden="true">
                 {[0, 1, 2, 3, 4].map((bar) => (
                   <span
@@ -315,6 +412,19 @@ export default function GuideAudioPlayer({
             title="Activar o desactivar subtítulos estilo Reel"
           >
             <Subtitles className="w-3.5 h-3.5" /> CC
+          </button>
+          <button
+            type="button"
+            onClick={toggleAutoVoice}
+            className={`px-2.5 py-1.5 border text-xs font-mono uppercase transition-colors inline-flex items-center gap-1 cursor-pointer ${
+              autoVoice
+                ? "border-crimson-600 bg-crimson-600/20 text-white"
+                : "border-neutral-800 bg-void-900 text-neutral-500 hover:text-white"
+            }`}
+            title="Activar o desactivar reproducción automática al navegar"
+          >
+            {autoVoice ? <Volume2 className="w-3 h-3 text-crimson-500" /> : <VolumeX className="w-3 h-3" />}
+            Auto
           </button>
           <button
             type="button"
