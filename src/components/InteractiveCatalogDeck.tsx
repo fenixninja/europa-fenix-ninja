@@ -54,6 +54,21 @@ export default function InteractiveCatalogDeck({
 
   const categories = useMemo(() => Array.from(new Set(items.map((i) => i.category))), [items]);
 
+  // Support deep-link filters from clickable tags (?cat=..., ?mission=..., ?q=...)
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const cat = params.get("cat");
+      const mission = params.get("mission");
+      const q = params.get("q");
+      if (cat && categories.includes(cat)) setActiveCategory(cat);
+      if (mission && missions.some((m) => m.id === mission)) setActiveMission(mission);
+      if (q) setSearch(q);
+    } catch {
+      // Ignore URL parse errors
+    }
+  }, [categories, missions]);
+
   useEffect(() => {
     if (!progressStorageKey) return;
     const sync = () => {

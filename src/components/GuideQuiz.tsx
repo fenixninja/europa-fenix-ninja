@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { Award, CheckCircle2, XCircle, RotateCcw, Zap } from "lucide-react";
 import type { QuizQuestion } from "../data/guideInteractions";
+import {
+  GUIDE_PROGRESS_STORAGE_KEY,
+  readGuideProgressMap,
+  updateGuideProgress,
+  type GuideProgressRecord,
+} from "../lib/radarProgress";
 
-export const GUIDE_PROGRESS_STORAGE_KEY = "europa_fenix_guide_progress_v1";
-
-export interface GuideMasteryRecord {
-  score: number;
-  total: number;
-  mastered: boolean;
-  updatedAt: string;
-}
+export { GUIDE_PROGRESS_STORAGE_KEY };
+export type GuideMasteryRecord = GuideProgressRecord;
 
 interface Props {
   guideNumber: string;
@@ -21,16 +21,9 @@ export default function GuideQuiz({ guideNumber, questions }: Props) {
   const [savedMastery, setSavedMastery] = useState<GuideMasteryRecord | null>(null);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(GUIDE_PROGRESS_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Record<string, GuideMasteryRecord>;
-        if (parsed[guideNumber]) {
-          setSavedMastery(parsed[guideNumber]);
-        }
-      }
-    } catch {
-      // Ignore storage errors
+    const map = readGuideProgressMap();
+    if (map[guideNumber]) {
+      setSavedMastery(map[guideNumber]);
     }
   }, [guideNumber]);
 
@@ -44,22 +37,12 @@ export default function GuideQuiz({ guideNumber, questions }: Props) {
 
   useEffect(() => {
     if (!finished) return;
-    const record: GuideMasteryRecord = {
+    const saved = updateGuideProgress(guideNumber, {
       score: correctCount,
       total: questions.length,
       mastered: masteredNow,
-      updatedAt: new Date().toISOString(),
-    };
-    setSavedMastery(record);
-    try {
-      const raw = localStorage.getItem(GUIDE_PROGRESS_STORAGE_KEY);
-      const map = raw ? (JSON.parse(raw) as Record<string, GuideMasteryRecord>) : {};
-      map[guideNumber] = record;
-      localStorage.setItem(GUIDE_PROGRESS_STORAGE_KEY, JSON.stringify(map));
-      window.dispatchEvent(new CustomEvent("guide-progress-updated"));
-    } catch {
-      // Ignore storage errors
-    }
+    });
+    setSavedMastery(saved);
   }, [finished, correctCount, masteredNow, guideNumber, questions.length]);
 
   const reset = () => {

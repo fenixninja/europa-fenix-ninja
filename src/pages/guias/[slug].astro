@@ -1,66 +1,82 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import GuideViewer, { type GuideData } from "../../components/GuideViewer";
+import GuideViewer, { type CompactGuideNav, type GuideData } from "../../components/GuideViewer";
+import { GUIDE_CATALOG_META } from "../../data/guideCatalogMeta";
 import guides from "../../data/generated/guides.json";
 
 export function getStaticPaths() {
+  const allGuides: CompactGuideNav[] = (guides as GuideData[]).map((g) => ({
+    number: g.number,
+    slug: g.slug,
+    shortTitle: GUIDE_CATALOG_META[g.number]?.shortTitle || g.title,
+    impactTag: GUIDE_CATALOG_META[g.number]?.impactTag || g.category,
+    category: g.category,
+  }));
+
   return (guides as GuideData[]).map((guide, index) => ({
     params: { slug: guide.slug },
     props: {
       guide,
-      prev: index > 0 ? guides[index - 1] : null,
-      next: index < guides.length - 1 ? guides[index + 1] : null,
+      allGuides,
+      catalogMeta: GUIDE_CATALOG_META[guide.number],
+      prev: index > 0 ? allGuides[index - 1] : null,
+      next: index < allGuides.length - 1 ? allGuides[index + 1] : null,
     },
   }));
 }
 
-const { guide, prev, next } = Astro.props;
+const { guide, allGuides, catalogMeta, prev, next } = Astro.props;
+const displayTitle = catalogMeta?.shortTitle || guide.title;
 ---
 
 <BaseLayout
-  title={`Guía ${guide.number}: ${guide.title}`}
-  description={`Análisis dual (Legal/Compliance e Ingeniería/ML) y puntos ciegos de la Guía ${guide.number} de AESIA sobre el Reglamento de IA (EU AI Act).`}
+  title={`${guide.number}: ${displayTitle}`}
+  description={`Análisis dual (Legal/Compliance e Ingeniería/ML), audio Fenix, flashcards 3D y test práctico del módulo ${guide.number} sobre el Reglamento de IA (EU AI Act).`}
 >
-  <article class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10">
-    <nav class="text-xs font-mono uppercase text-neutral-500 mb-6 flex items-center gap-2">
+  <article class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
+    <nav class="text-xs font-mono uppercase text-neutral-500 mb-4 flex items-center gap-2">
       <a href="/" class="hover:text-crimson-500 transition-colors">Inicio</a>
       <span>/</span>
-      <a href="/guias" class="hover:text-crimson-500 transition-colors">Guías</a>
+      <a href="/guias" class="hover:text-crimson-500 transition-colors">Módulos</a>
       <span>/</span>
-      <span class="text-white">Guía {guide.number}</span>
+      <span class="text-white">{guide.number}</span>
     </nav>
 
-    <header class="mb-8">
-      <div class="flex flex-wrap items-center gap-2 mb-3">
-        <span class="font-display font-bold text-xs px-3 py-1 bg-crimson-600/15 text-crimson-500 border border-crimson-600/40">
-          GUÍA {guide.number}
-        </span>
-        <span class="text-xs font-mono uppercase px-2.5 py-1 bg-void-800 border border-neutral-800 text-neutral-300">
-          {guide.category}
-        </span>
-      </div>
+    <header class="mb-6">
       <h1 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight leading-snug">
-        {guide.title}
+        <span class="text-crimson-600 mr-2">{guide.number}</span>
+        {displayTitle}
       </h1>
+      {catalogMeta?.hook && (
+        <p class="text-sm sm:text-base text-neutral-400 mt-2 max-w-3xl leading-relaxed">
+          {catalogMeta.hook}
+        </p>
+      )}
     </header>
 
-    <GuideViewer client:load guide={guide} />
+    <GuideViewer
+      client:load
+      guide={guide}
+      allGuides={allGuides}
+      impactTag={catalogMeta?.impactTag}
+      missions={catalogMeta?.missions || []}
+    />
 
-    <!-- Prev / Next Navigation -->
-    <div class="mt-12 pt-6 border-t border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <!-- Prev / Next Footer Navigation -->
+    <div class="mt-10 pt-6 border-t border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
       {prev ? (
         <a href={`/guias/${prev.slug}`} class="card-cyber p-4 block">
-          <div class="text-[11px] font-mono text-crimson-500">← GUÍA ANTERIOR</div>
+          <div class="text-[11px] font-mono text-crimson-500">← MÓDULO ANTERIOR</div>
           <div class="text-sm font-bold text-white mt-1">
-            {prev.number}. {prev.title}
+            {prev.number}. {prev.shortTitle}
           </div>
         </a>
       ) : <div />}
       {next ? (
         <a href={`/guias/${next.slug}`} class="card-cyber p-4 block text-right">
-          <div class="text-[11px] font-mono text-crimson-500">SIGUIENTE GUÍA →</div>
+          <div class="text-[11px] font-mono text-crimson-500">SIGUIENTE MÓDULO →</div>
           <div class="text-sm font-bold text-white mt-1">
-            {next.number}. {next.title}
+            {next.number}. {next.shortTitle}
           </div>
         </a>
       ) : <div />}

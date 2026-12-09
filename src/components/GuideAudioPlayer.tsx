@@ -8,6 +8,7 @@ interface Props {
   autoPlaySignal?: number;
   compact?: boolean;
   onPlayingChange?: (playing: boolean) => void;
+  onListened?: () => void;
 }
 
 interface TimedWord {
@@ -89,8 +90,10 @@ export default function GuideAudioPlayer({
   autoPlaySignal = 0,
   compact = false,
   onPlayingChange,
+  onListened,
 }: Props) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const listenedFiredRef = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -112,7 +115,12 @@ export default function GuideAudioPlayer({
 
     const syncAll = () => {
       syncDuration();
-      setCurrentTime(el.currentTime || 0);
+      const ct = el.currentTime || 0;
+      setCurrentTime(ct);
+      if (!listenedFiredRef.current && Number.isFinite(el.duration) && el.duration > 0 && ct / el.duration >= 0.7) {
+        listenedFiredRef.current = true;
+        onListened?.();
+      }
     };
 
     const onPlay = () => {
@@ -129,6 +137,10 @@ export default function GuideAudioPlayer({
       onPlayingChange?.(false);
       syncDuration();
       setCurrentTime(el.duration || 0);
+      if (!listenedFiredRef.current) {
+        listenedFiredRef.current = true;
+        onListened?.();
+      }
     };
 
     // Hydrate immediately if metadata is already loaded before React mounted
@@ -157,6 +169,7 @@ export default function GuideAudioPlayer({
   useEffect(() => {
     const el = audioRef.current;
     if (!el) return;
+    listenedFiredRef.current = false;
     el.pause();
     el.currentTime = 0;
     setCurrentTime(0);

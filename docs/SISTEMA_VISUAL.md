@@ -100,4 +100,14 @@ Para aplicar este mismo Cockpit en cualquier otra página (`/casos`, `/puntos-ci
 
 Para eliminar el scroll vertical innecesario en la portada (`/`), la Home utiliza un layout **Centro de Mando (`max-w-[1440px]`, 12 columnas)**:
 - **Izquierda (`7` cols):** Hero compacto + 2 CTAs inclinados + Audio de bienvenida `Fenix` + módulo de 3 pestañas [HomeCommandTabs.tsx](../src/components/HomeCommandTabs.tsx) (`Suite Interactiva (4)` | `Plazos 2025–2030` | `Puntos Ciegos`).
-- **Derecha (`5` cols):** gráfico de radar SVG interactivo y reutilizable [ComplianceRadar.tsx](../src/components/ComplianceRadar.tsx) sobre los 6 pilares del RIA (`Riesgos`, `Datos`, `Transparencia`, `Supervisión`, `Ciber IA`, `Logs & Inc.`), con 3 presets de simulación (`Startup LLM`, `SaaS RRHH`, `Salud / Crítico`), modo `Mi Estado` conectado a `localStorage`, vértices clicables y alerta automática de `Brecha #1`.
+- **Derecha (`5` cols):** gráfico de radar SVG interactivo y reutilizable [ComplianceRadar.tsx](../src/components/ComplianceRadar.tsx) sobre los 6 pilares del RIA (`Riesgos`, `Datos`, `Transparencia`, `Supervisión`, `Ciber IA`, `Logs & Inc.`), con 3 presets de simulación (`Startup LLM`, `SaaS RRHH`, `Salud / Crítico`), modo `Mi Estado` conectado a `localStorage` (`src/lib/radarProgress.ts`), **Test Express de 60 segundos** (6 preguntas inline que dibujan el polígono en vivo), vértices clicables y alerta automática de `Brecha #1`.
+
+---
+
+## 7. Interior de cada Módulo (`/guias/[slug]`): Workspace por Pestañas + Radar Vivo
+
+Para eliminar el scroll infinito dentro de los módulos y motivar al usuario a completar la comprensión:
+- **Navegación rápida superior:** botones `← Anterior`, selector desplegable `01..16` (con `✓` verde en los dominados) y `Siguiente →`, sin tener que bajar al footer.
+- **Etiquetas clicables con deep-link:** `Categoría`, `impactTag` y `Misiones` enlazan a `/guias?cat=...`, `/guias?q=...` o `/guias?mission=...` prefiltrando el Cockpit automáticamente.
+- **3 Micro-hitos + Pilar del Radar en vivo:** `1. Audio` (auto-completado al escuchar ≥70%), `2. Marcar leído` y `3. Hacer Test`. Cada hito sube en tiempo real la barra del pilar del Radar asignado al módulo (`src/lib/radarProgress.ts`).
+- **Workspace enfocado en pestañas:** arranca en `Legal / Dirección` (con transiciones fluidas hacia `Ingeniería / ML`, `Flashcards & Test`, `Puntos Ciegos` y opción `Todo`), más módulos hermanos del mismo pilar del Radar al pie.

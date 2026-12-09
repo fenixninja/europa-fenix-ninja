@@ -1,5 +1,10 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v1.5.0 — 2026-12-09
+- Motor compartido de progreso y Radar (`src/lib/radarProgress.ts`) conectando Home (`ComplianceRadar.tsx`), los 16 módulos (`GuideViewer.tsx`) y los 12 checklists en `localStorage`.
+- Test Express de 60 segundos integrado en `ComplianceRadar.tsx` con CTA claro en `Mi Estado`, 6 preguntas prácticas (1 por pilar) y polígono SVG animándose en vivo al responder.
+- Rediseño del interior de `/guias/[slug]` a Workspace por pestañas (sin scroll largo), barra superior de salto entre módulos (`← | 01..16 | →`), etiquetas clicables con deep-link a `/guias?cat/mission/q`, 3 micro-hitos (`Audio`, `Leído`, `Test`), widget en vivo del pilar del Radar y módulos relacionados.
+
 ## v1.4.0 — 2026-12-09
 - Rediseño de la Home (`/`) a Centro de Mando en 1 pantalla (`max-w-[1440px]`), eliminando el scroll largo mediante el módulo de 3 pestañas `HomeCommandTabs.tsx`.
 - Nuevo componente reutilizable `ComplianceRadar.tsx`: gráfico de radar SVG interactivo de 6 pilares del EU AI Act con glow carmesí, 3 presets de empresa (`Startup LLM`, `SaaS RRHH`, `Salud / Crítico`), modo `Mi Estado` en vivo desde `localStorage`, vértices clicables y detección automática de `Brecha #1`.

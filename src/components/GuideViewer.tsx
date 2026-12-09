@@ -1,11 +1,34 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { marked } from "marked";
-import { Scale, Cpu, Layers, AlertTriangle, EyeOff, ClipboardCheck, Zap, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  Scale,
+  Cpu,
+  Layers,
+  AlertTriangle,
+  EyeOff,
+  ClipboardCheck,
+  Zap,
+  ChevronLeft,
+  ChevronRight,
+  CheckCircle2,
+  Headphones,
+  BookOpen,
+  Crosshair,
+  ArrowRight,
+  Tag,
+} from "lucide-react";
 import DownloadGate from "./DownloadGate";
 import GuideAudioPlayer from "./GuideAudioPlayer";
 import GuideFlashcards from "./GuideFlashcards";
 import GuideQuiz from "./GuideQuiz";
 import { GUIDE_INTERACTIONS } from "../data/guideInteractions";
+import {
+  computeLiveRadarScores,
+  getAxisForGuide,
+  readGuideProgressMap,
+  updateGuideProgress,
+  type GuideProgressRecord,
+} from "../lib/radarProgress";
 
 export interface GuideData {
   number: string;
@@ -22,25 +45,69 @@ export interface GuideData {
   pdf_download_id: string | null;
 }
 
-type ViewMode = "all" | "legal" | "tech" | "practice";
+export interface CompactGuideNav {
+  number: string;
+  slug: string;
+  shortTitle: string;
+  impactTag: string;
+  category: string;
+}
+
+interface Props {
+  guide: GuideData;
+  allGuides?: CompactGuideNav[];
+  impactTag?: string;
+  missions?: string[];
+}
+
+type ViewTab = "legal" | "tech" | "practice" | "blindspots" | "all";
+
+const MISSION_LABELS: Record<string, string> = {
+  tech: "Ingeniería / ML",
+  legal: "Dirección / Legal",
+  urgent: "Riesgos Urgentes",
+};
 
 function renderMd(md: string): string {
   if (!md) return "";
   return marked.parse(md, { async: false }) as string;
 }
 
-export default function GuideViewer({ guide }: { guide: GuideData }) {
-  const [mode, setMode] = useState<ViewMode>("all");
+export default function GuideViewer({ guide, allGuides = [], impactTag, missions = [] }: Props) {
+  // Default to focused 'legal' tab instead of stacking 4 screens of text
+  const [tab, setTab] = useState<ViewTab>("legal");
   const [readPct, setReadPct] = useState(0);
-  const [legalOpen, setLegalOpen] = useState(true);
-  const [techOpen, setTechOpen] = useState(true);
+  const [progressMap, setProgressMap] = useState<Record<string, GuideProgressRecord>>({});
+  const [radarScore, setRadarScore] = useState<number>(0);
 
   const interaction = GUIDE_INTERACTIONS[guide.number];
+  const radarAxis = useMemo(() => getAxisForGuide(guide.number), [guide.number]);
 
   const legalHtml = useMemo(() => renderMd(guide.legal_md), [guide.legal_md]);
   const techHtml = useMemo(() => renderMd(guide.tech_md), [guide.tech_md]);
   const notInHtml = useMemo(() => renderMd(guide.not_in_checklists_md), [guide.not_in_checklists_md]);
   const blindHtml = useMemo(() => renderMd(guide.blind_spots_md), [guide.blind_spots_md]);
+
+  const currentIdx = allGuides.findIndex((g) => g.number === guide.number);
+  const prevGuide = currentIdx > 0 ? allGuides[currentIdx - 1] : null;
+  const nextGuide = currentIdx >= 0 && currentIdx < allGuides.length - 1 ? allGuides[currentIdx + 1] : null;
+
+  const relatedGuides = useMemo(() => {
+    return allGuides.filter(
+      (g) => g.number !== guide.number && radarAxis.guideNums.includes(g.number)
+    );
+  }, [allGuides, guide.number, radarAxis.guideNums]);
+
+  useEffect(() => {
+    const sync = () => {
+      setProgressMap(readGuideProgressMap());
+      const { values } = computeLiveRadarScores();
+      setRadarScore(values[radarAxis.id] ?? 0);
+    };
+    sync();
+    window.addEventListener("guide-progress-updated", sync);
+    return () => window.removeEventListener("guide-progress-updated", sync);
+  }, [radarAxis.id]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -57,8 +124,24 @@ export default function GuideViewer({ guide }: { guide: GuideData }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const rec = progressMap[guide.number] || {};
+  const audioDone = Boolean(rec.audioDone);
+  const readDone = Boolean(rec.readDone);
+  const quizDone = Boolean(rec.mastered);
+  const milestonesDone = (audioDone ? 1 : 0) + (readDone ? 1 : 0) + (quizDone ? 1 : 0);
+
+  const toggleReadDone = () => {
+    updateGuideProgress(guide.number, { readDone: !readDone });
+  };
+
+  const handleAudioListened = () => {
+    if (!audioDone) {
+      updateGuideProgress(guide.number, { audioDone: true });
+    }
+  };
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Reading progress bar fixed under header */}
       <div className="fixed top-16 left-0 right-0 z-40 h-0.5 bg-neutral-900 pointer-events-none">
         <div
@@ -67,50 +150,197 @@ export default function GuideViewer({ guide }: { guide: GuideData }) {
         />
       </div>
 
-      {/* Audio Briefing ElevenLabs */}
+      {/* TOP QUICK-NAVIGATION BAR (Jump between modules without scrolling to footer) */}
+      {allGuides.length > 0 && (
+        <div className="border border-neutral-800 bg-void-800/95 p-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            {prevGuide ? (
+              <a
+                href={`/guias/${prevGuide.slug}`}
+                className="inline-flex items-center gap-1 border border-neutral-800 hover:border-crimson-600 bg-void-900 px-2.5 py-1.5 text-[11px] font-mono uppercase text-neutral-300 hover:text-white transition-colors"
+                title={prevGuide.shortTitle}
+              >
+                <ChevronLeft className="w-3.5 h-3.5 text-crimson-500" /> {prevGuide.number}
+              </a>
+            ) : (
+              <span className="inline-flex items-center gap-1 border border-neutral-900 bg-void-900/50 px-2.5 py-1.5 text-[11px] font-mono uppercase text-neutral-600">
+                <ChevronLeft className="w-3.5 h-3.5" /> 01
+              </span>
+            )}
+
+            <select
+              aria-label="Cambiar de módulo"
+              value={guide.slug}
+              onChange={(e) => {
+                window.location.href = `/guias/${e.target.value}`;
+              }}
+              className="border border-neutral-800 bg-void-900 px-3 py-1.5 text-xs font-mono text-white focus:border-crimson-600 focus:outline-none max-w-[240px] sm:max-w-[340px]"
+            >
+              {allGuides.map((g) => {
+                const done = progressMap[g.number]?.mastered;
+                return (
+                  <option key={g.number} value={g.slug}>
+                    {g.number} {done ? "✓ " : "· "}{g.shortTitle}
+                  </option>
+                );
+              })}
+            </select>
+
+            {nextGuide ? (
+              <a
+                href={`/guias/${nextGuide.slug}`}
+                className="inline-flex items-center gap-1 border border-neutral-800 hover:border-crimson-600 bg-void-900 px-2.5 py-1.5 text-[11px] font-mono uppercase text-neutral-300 hover:text-white transition-colors"
+                title={nextGuide.shortTitle}
+              >
+                {nextGuide.number} <ChevronRight className="w-3.5 h-3.5 text-crimson-500" />
+              </a>
+            ) : (
+              <span className="inline-flex items-center gap-1 border border-neutral-900 bg-void-900/50 px-2.5 py-1.5 text-[11px] font-mono uppercase text-neutral-600">
+                16 <ChevronRight className="w-3.5 h-3.5" />
+              </span>
+            )}
+          </div>
+
+          {/* Clickable Tag Navigation */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Tag className="w-3.5 h-3.5 text-neutral-500 mr-0.5 hidden sm:block" />
+            <a
+              href={`/guias?cat=${encodeURIComponent(guide.category)}`}
+              className="text-[10px] font-mono uppercase px-2 py-1 border border-neutral-800 bg-void-900 text-neutral-300 hover:border-crimson-600 hover:text-white transition-colors"
+              title="Ver todos los módulos de esta categoría"
+            >
+              {guide.category}
+            </a>
+            {impactTag && (
+              <a
+                href={`/guias?q=${encodeURIComponent(impactTag)}`}
+                className="text-[10px] font-mono uppercase px-2 py-1 border border-crimson-600/40 bg-crimson-600/10 text-crimson-500 hover:bg-crimson-600 hover:text-white transition-colors"
+                title="Filtrar por esta etiqueta"
+              >
+                {impactTag}
+              </a>
+            )}
+            {missions.map((m) => (
+              <a
+                key={m}
+                href={`/guias?mission=${encodeURIComponent(m)}`}
+                className="text-[10px] font-mono uppercase px-2 py-1 border border-neutral-800 bg-void-900 text-neutral-400 hover:border-white hover:text-white transition-colors"
+              >
+                {MISSION_LABELS[m] || m}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* LIVE RADAR PILLAR + 3 MICRO-MILESTONES BAR */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        {/* 3 Micro-Milestones */}
+        <div className="lg:col-span-7 border border-neutral-800 bg-void-800 p-4 flex flex-col justify-between gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
+              PROGRESO DEL MÓDULO {guide.number}
+            </span>
+            <span className="text-xs font-mono font-bold text-crimson-500">
+              {milestonesDone} / 3 HITOS
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            <div
+              className={`border px-3 py-2 flex items-center gap-2 text-[11px] font-mono uppercase ${
+                audioDone
+                  ? "border-green-500/60 bg-green-500/10 text-green-400"
+                  : "border-neutral-800 bg-void-900 text-neutral-400"
+              }`}
+            >
+              <Headphones className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{audioDone ? "Audio ✓" : "1. Audio"}</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={toggleReadDone}
+              className={`border px-3 py-2 flex items-center gap-2 text-[11px] font-mono uppercase transition-colors cursor-pointer text-left ${
+                readDone
+                  ? "border-green-500/60 bg-green-500/10 text-green-400"
+                  : "border-neutral-800 bg-void-900 text-neutral-300 hover:border-crimson-600 hover:text-white"
+              }`}
+              title="Haz clic para marcar esta lectura como comprendida y subir tu Radar"
+            >
+              <BookOpen className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{readDone ? "Leído ✓" : "2. Marcar leído"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setTab("practice")}
+              className={`border px-3 py-2 flex items-center gap-2 text-[11px] font-mono uppercase transition-colors cursor-pointer text-left ${
+                quizDone
+                  ? "border-green-500/60 bg-green-500/10 text-green-400"
+                  : "border-crimson-600/40 bg-crimson-600/10 text-crimson-400 hover:bg-crimson-600 hover:text-white"
+              }`}
+            >
+              <Zap className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{quizDone ? "Test ✓" : "3. Hacer Test"}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Live Radar Pillar Widget */}
+        <div className="lg:col-span-5 border border-crimson-600/40 bg-void-800 p-4 flex flex-col justify-between gap-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-crimson-500">
+              <Crosshair className="w-3.5 h-3.5 animate-pulse" />
+              <span>PILAR RADAR: {radarAxis.label} ({radarAxis.shortRef})</span>
+            </div>
+            <span className="font-display font-bold text-base text-white">{radarScore}%</span>
+          </div>
+          <div className="h-2 w-full bg-void-900 border border-neutral-800 overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-crimson-700 via-crimson-600 to-crimson-500 transition-all duration-500"
+              style={{ width: `${Math.max(4, radarScore)}%` }}
+            />
+          </div>
+          <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
+            <span className="text-neutral-500">Completa hitos aquí para subir este eje</span>
+            <a href="/" className="text-crimson-500 hover:text-white uppercase font-bold">
+              Ver Radar →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Audio Fenix (ElevenLabs v4 + Reel Subtitles) */}
       {interaction && (
         <GuideAudioPlayer
           audioUrl={interaction.audioUrl}
           title={interaction.audioTitle}
           script={interaction.audioScript}
+          onListened={handleAudioListened}
         />
       )}
 
-      {/* Sticky Profile & Mode Switcher */}
+      {/* STICKY TABBED WORKSPACE BAR (Zero Vertical Scroll Bloat) */}
       <div className="sticky top-[66px] z-30 -mx-4 px-4 py-3 bg-void-900/95 backdrop-blur-md border-y border-neutral-800 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 mr-1">
-            Modo ({readPct}%):
-          </span>
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
-            onClick={() => setMode("all")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono uppercase tracking-wider transition-all border ${
-              mode === "all"
-                ? "bg-white text-void-900 border-white font-bold"
-                : "bg-void-800 text-neutral-400 border-neutral-800 hover:border-neutral-600 hover:text-white"
+            onClick={() => setTab("legal")}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono uppercase tracking-wider transition-all border cursor-pointer ${
+              tab === "legal"
+                ? "bg-crimson-600 text-white border-crimson-600 font-bold shadow-[0_0_14px_rgba(220,38,38,0.4)]"
+                : "bg-void-800 text-neutral-400 border-neutral-800 hover:border-crimson-600 hover:text-white"
             }`}
           >
-            <Layers className="w-3.5 h-3.5" /> Completa
+            <Scale className="w-3.5 h-3.5" /> Legal / Dirección
           </button>
           <button
             type="button"
-            onClick={() => setMode("legal")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono uppercase tracking-wider transition-all border ${
-              mode === "legal"
-                ? "bg-crimson-600 text-white border-crimson-600 font-bold shadow-[0_0_15px_rgba(220,38,38,0.4)]"
-                : "bg-void-800 text-neutral-400 border-crimson-600/40 hover:border-crimson-600 hover:text-white"
-            }`}
-          >
-            <Scale className="w-3.5 h-3.5" /> Dirección / Legal
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode("tech")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono uppercase tracking-wider transition-all border ${
-              mode === "tech"
+            onClick={() => setTab("tech")}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono uppercase tracking-wider transition-all border cursor-pointer ${
+              tab === "tech"
                 ? "bg-white text-void-900 border-white font-bold"
-                : "bg-void-800 text-neutral-400 border-neutral-700 hover:border-white hover:text-white"
+                : "bg-void-800 text-neutral-400 border-neutral-800 hover:border-white hover:text-white"
             }`}
           >
             <Cpu className="w-3.5 h-3.5" /> Ingeniería / ML
@@ -118,16 +348,39 @@ export default function GuideViewer({ guide }: { guide: GuideData }) {
           {interaction && (
             <button
               type="button"
-              onClick={() => setMode("practice")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono uppercase tracking-wider transition-all border ${
-                mode === "practice"
-                  ? "bg-crimson-600 text-white border-crimson-600 font-bold shadow-[0_0_15px_rgba(220,38,38,0.4)]"
-                  : "bg-void-800 text-crimson-500 border-crimson-600/50 hover:bg-crimson-600 hover:text-white"
+              onClick={() => setTab("practice")}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono uppercase tracking-wider transition-all border cursor-pointer ${
+                tab === "practice"
+                  ? "bg-crimson-600 text-white border-crimson-600 font-bold shadow-[0_0_14px_rgba(220,38,38,0.4)]"
+                  : "bg-void-800 text-crimson-400 border-crimson-600/40 hover:bg-crimson-600 hover:text-white"
               }`}
             >
-              <Zap className="w-3.5 h-3.5" /> Test + Flashcards
+              <Zap className="w-3.5 h-3.5" /> Flashcards & Test {quizDone ? "✓" : ""}
             </button>
           )}
+          <button
+            type="button"
+            onClick={() => setTab("blindspots")}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono uppercase tracking-wider transition-all border cursor-pointer ${
+              tab === "blindspots"
+                ? "bg-crimson-600 text-white border-crimson-600 font-bold"
+                : "bg-void-800 text-neutral-400 border-neutral-800 hover:border-crimson-600 hover:text-white"
+            }`}
+          >
+            <EyeOff className="w-3.5 h-3.5" /> Puntos Ciegos
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("all")}
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-mono uppercase transition-all border cursor-pointer ${
+              tab === "all"
+                ? "bg-neutral-200 text-void-900 border-neutral-200 font-bold"
+                : "bg-void-900 text-neutral-500 border-neutral-800 hover:text-white"
+            }`}
+            title="Ver todas las secciones apiladas"
+          >
+            <Layers className="w-3 h-3" /> Todo
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -136,90 +389,139 @@ export default function GuideViewer({ guide }: { guide: GuideData }) {
               href={`/herramientas/checklists?id=${guide.checklist_id}`}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider bg-crimson-600/15 text-crimson-500 border border-crimson-600/50 hover:bg-crimson-600 hover:text-white transition-colors"
             >
-              <ClipboardCheck className="w-3.5 h-3.5" /> Evaluar Checklist
+              <ClipboardCheck className="w-3.5 h-3.5" /> Checklist Web
             </a>
           )}
           {guide.pdf_download_id && (
-            <DownloadGate assetId={guide.pdf_download_id} label="Guía PDF" compact />
+            <DownloadGate assetId={guide.pdf_download_id} label="PDF" compact />
           )}
           {guide.checklist_id && (
-            <DownloadGate assetId={`xlsx-${guide.checklist_id}`} label="Checklist XLSX" compact />
+            <DownloadGate assetId={`xlsx-${guide.checklist_id}`} label="XLSX" compact />
           )}
         </div>
       </div>
 
-      {/* Quick Metadata Grid */}
-      {mode !== "practice" && Object.keys(guide.meta).length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 animate-fade-in-up">
-          {Object.entries(guide.meta)
-            .slice(0, 6)
-            .map(([k, v]) => (
-              <div key={k} className="border border-neutral-800 hover:border-crimson-600/50 bg-void-800 p-3.5 transition-colors">
-                <div className="text-[11px] font-mono uppercase tracking-widest text-crimson-500 mb-1">
-                  {k}
-                </div>
-                <div className="text-xs text-neutral-300 leading-relaxed">{v}</div>
+      {/* TAB 1: LEGAL / DIRECCIÓN */}
+      {(tab === "legal" || tab === "all") && (
+        <div className="space-y-5 animate-fade-in-up">
+          {Object.keys(guide.meta).length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {Object.entries(guide.meta)
+                .slice(0, 6)
+                .map(([k, v]) => (
+                  <div key={k} className="border border-neutral-800 bg-void-800 p-3">
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-crimson-500 mb-1">
+                      {k}
+                    </div>
+                    <div className="text-xs text-neutral-300 leading-relaxed">{v}</div>
+                  </div>
+                ))}
+            </div>
+          )}
+
+          {legalHtml && (
+            <section className="border border-crimson-600/40 bg-void-800 p-6 sm:p-8">
+              <div className="flex items-center gap-2.5 pb-3 border-b border-crimson-600/30 mb-4">
+                <Scale className="w-5 h-5 text-crimson-500" />
+                <h2 className="font-display font-bold text-sm sm:text-base uppercase tracking-wider text-white">
+                  Para Dirección, Legal y Compliance
+                </h2>
               </div>
-            ))}
+              <div className="prose-ria" dangerouslySetInnerHTML={{ __html: legalHtml }} />
+              {tab === "legal" && (
+                <div className="mt-6 pt-4 border-t border-neutral-800 flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={toggleReadDone}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 border text-xs font-mono uppercase cursor-pointer transition-colors ${
+                      readDone
+                        ? "border-green-500/60 bg-green-500/15 text-green-400"
+                        : "border-neutral-700 bg-void-900 text-neutral-200 hover:border-crimson-600"
+                    }`}
+                  >
+                    <CheckCircle2 className="w-4 h-4" />
+                    {readDone ? "Lectura marcada como comprendida" : "Marcar lectura comprendida"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTab("tech")}
+                    className="inline-flex items-center gap-1.5 text-xs font-mono uppercase font-bold text-crimson-500 hover:text-white cursor-pointer"
+                  >
+                    Siguiente paso: Vista Ingeniería / ML <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
+            </section>
+          )}
         </div>
       )}
 
-      {/* Legal / Management Section (collapsible) */}
-      {(mode === "all" || mode === "legal") && legalHtml && (
-        <section className="border border-crimson-600/40 bg-void-800 p-6 sm:p-8 animate-fade-in-up">
-          <button
-            type="button"
-            onClick={() => setLegalOpen((o) => !o)}
-            className="w-full flex items-center justify-between gap-2.5 pb-3 border-b border-crimson-600/30 text-left"
-          >
-            <div className="flex items-center gap-2.5">
-              <Scale className="w-5 h-5 text-crimson-500" />
-              <h2 className="font-display font-bold text-sm sm:text-base uppercase tracking-wider text-white">
-                Para Dirección, Legal y Compliance
-              </h2>
-            </div>
-            <span className="text-xs font-mono text-crimson-500 inline-flex items-center gap-1">
-              {legalOpen ? <>OCULTAR <ChevronUp className="w-4 h-4" /></> : <>DESPLEGAR <ChevronDown className="w-4 h-4" /></>}
-            </span>
-          </button>
-          {legalOpen && <div className="prose-ria mt-4" dangerouslySetInnerHTML={{ __html: legalHtml }} />}
-        </section>
-      )}
-
-      {/* Tech / Engineering Section (collapsible) */}
-      {(mode === "all" || mode === "tech") && techHtml && (
+      {/* TAB 2: INGENIERÍA / ML */}
+      {(tab === "tech" || tab === "all") && techHtml && (
         <section className="border border-neutral-700 bg-void-800 p-6 sm:p-8 animate-fade-in-up">
-          <button
-            type="button"
-            onClick={() => setTechOpen((o) => !o)}
-            className="w-full flex items-center justify-between gap-2.5 pb-3 border-b border-neutral-700 text-left"
-          >
-            <div className="flex items-center gap-2.5">
-              <Cpu className="w-5 h-5 text-white" />
-              <h2 className="font-display font-bold text-sm sm:text-base uppercase tracking-wider text-white">
-                Para Desarrolladores, ML/AI, DevOps y Seguridad
-              </h2>
+          <div className="flex items-center gap-2.5 pb-3 border-b border-neutral-700 mb-4">
+            <Cpu className="w-5 h-5 text-white" />
+            <h2 className="font-display font-bold text-sm sm:text-base uppercase tracking-wider text-white">
+              Para Desarrolladores, ML/AI, DevOps y Seguridad
+            </h2>
+          </div>
+          <div className="prose-ria" dangerouslySetInnerHTML={{ __html: techHtml }} />
+          {tab === "tech" && (
+            <div className="mt-6 pt-4 border-t border-neutral-800 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={toggleReadDone}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 border text-xs font-mono uppercase cursor-pointer transition-colors ${
+                  readDone
+                    ? "border-green-500/60 bg-green-500/15 text-green-400"
+                    : "border-neutral-700 bg-void-900 text-neutral-200 hover:border-crimson-600"
+                }`}
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                {readDone ? "Lectura marcada como comprendida" : "Marcar lectura comprendida"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab("practice")}
+                className="glitch-btn px-5 py-2.5 text-xs cursor-pointer"
+              >
+                <span className="glitch-label">
+                  Ponerme a prueba y subir Radar <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </button>
             </div>
-            <span className="text-xs font-mono text-neutral-400 inline-flex items-center gap-1">
-              {techOpen ? <>OCULTAR <ChevronUp className="w-4 h-4" /></> : <>DESPLEGAR <ChevronDown className="w-4 h-4" /></>}
-            </span>
-          </button>
-          {techOpen && <div className="prose-ria mt-4" dangerouslySetInnerHTML={{ __html: techHtml }} />}
+          )}
         </section>
       )}
 
-      {/* Audit 3D Flashcards */}
-      {interaction && (mode === "all" || mode === "practice") && (
-        <GuideFlashcards cards={interaction.flashcards} />
+      {/* TAB 3: FLASHCARDS & TEST */}
+      {interaction && (tab === "practice" || tab === "all") && (
+        <div className="space-y-6 animate-fade-in-up">
+          <GuideFlashcards cards={interaction.flashcards} />
+          <GuideQuiz guideNumber={guide.number} questions={interaction.quiz} />
+
+          {quizDone && nextGuide && (
+            <div className="border border-green-500/50 bg-green-500/10 p-5 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div className="text-xs font-mono uppercase font-bold text-green-400">
+                  ✓ MÓDULO {guide.number} DOMINADO // PILAR {radarAxis.label.toUpperCase()}: {radarScore}%
+                </div>
+                <p className="text-sm text-white mt-1">
+                  Continúa tu racha con el siguiente módulo: <strong>{nextGuide.number}. {nextGuide.shortTitle}</strong>
+                </p>
+              </div>
+              <a href={`/guias/${nextGuide.slug}`} className="glitch-btn px-5 py-2.5 text-xs shrink-0">
+                <span className="glitch-label">
+                  Ir al Módulo {nextGuide.number} <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </a>
+            </div>
+          )}
+        </div>
       )}
 
-      {/* Interactive Validation Quiz */}
-      {interaction && (mode === "all" || mode === "practice") && (
-        <GuideQuiz guideNumber={guide.number} questions={interaction.quiz} />
-      )}
-
-      {/* Differentiator Boxes: Missing from Checklists & Blind Spots */}
-      {mode !== "practice" && (
+      {/* TAB 4: OMISIONES & PUNTOS CIEGOS */}
+      {(tab === "blindspots" || tab === "all") && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-fade-in-up">
           {notInHtml && (
             <section className="border border-crimson-600/40 bg-gradient-to-br from-crimson-900/15 to-void-800 p-6">
@@ -244,6 +546,31 @@ export default function GuideViewer({ guide }: { guide: GuideData }) {
               <div className="prose-ria text-sm" dangerouslySetInnerHTML={{ __html: blindHtml }} />
             </section>
           )}
+        </div>
+      )}
+
+      {/* RELATED MODULES IN SAME RADAR PILLAR */}
+      {relatedGuides.length > 0 && (
+        <div className="border border-neutral-800 bg-void-800/80 p-4 space-y-2.5">
+          <div className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
+            Otros módulos que impulsan el pilar <strong className="text-crimson-500">{radarAxis.label}</strong>:
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {relatedGuides.map((rg) => {
+              const done = progressMap[rg.number]?.mastered;
+              return (
+                <a
+                  key={rg.number}
+                  href={`/guias/${rg.slug}`}
+                  className="inline-flex items-center gap-2 border border-neutral-800 hover:border-crimson-600 bg-void-900 px-3 py-1.5 text-xs text-neutral-200 hover:text-white transition-colors"
+                >
+                  <span className="font-mono font-bold text-crimson-500">{rg.number}</span>
+                  <span>{rg.shortTitle}</span>
+                  {done && <CheckCircle2 className="w-3.5 h-3.5 text-green-400" />}
+                </a>
+              );
+            })}
+          </div>
         </div>
       )}
     </div>
