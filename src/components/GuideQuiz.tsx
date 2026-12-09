@@ -56,15 +56,23 @@ export default function GuideQuiz({ guideNumber, questions }: Props) {
           <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-crimson-500">
             <Zap className="w-4 h-4" /> SIMULACRO DE VALIDACIÓN // 100% LOCAL
           </div>
-          <h2 className="font-display font-bold text-base sm:text-lg uppercase tracking-tight text-white mt-1">
-            Test Rápido de la Guía {guideNumber}
+          <h2 className="font-display font-bold text-base sm:text-lg uppercase tracking-tight text-white mt-1 flex flex-wrap items-center gap-2">
+            <span>Test Rápido // <span className="text-gradient-crimson">Módulo {guideNumber}</span></span>
+            <span className="inline-flex items-center -skew-x-12 border border-neutral-700 bg-void-900 px-2 py-0.5">
+              <span className="skew-x-12 text-[10px] font-mono uppercase tracking-widest text-neutral-300">
+                3 Casos Reales
+              </span>
+            </span>
           </h2>
         </div>
 
         <div className="flex items-center gap-2">
           {savedMastery?.mastered && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-green-500/15 border border-green-500/50 text-green-400 text-xs font-mono uppercase font-bold">
-              <Award className="w-3.5 h-3.5" /> GUÍA DOMINADA ({savedMastery.score}/{savedMastery.total})
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-green-500/15 border border-green-500/50 text-green-400 text-xs font-mono uppercase font-bold shadow-[0_0_12px_rgba(34,197,94,0.2)]">
+              <Award className="w-3.5 h-3.5" /> DOMINADO
+              <span className="bg-green-500 text-void-900 px-1.5 py-0.2 font-bold ml-1">
+                {savedMastery.score}/{savedMastery.total}
+              </span>
             </span>
           )}
           {answeredCount > 0 && (

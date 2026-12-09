@@ -18,11 +18,18 @@ export default function GuideFlashcards({ cards }: Props) {
   return (
     <section className="space-y-4 animate-fade-in-up">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <ShieldQuestion className="w-5 h-5 text-crimson-500" />
+        <div className="flex flex-wrap items-center gap-2.5">
+          <ShieldQuestion className="w-5 h-5 text-crimson-500 shrink-0" />
           <h2 className="font-display font-bold text-sm sm:text-base uppercase tracking-wider text-white">
-            Flashcards de Auditoría AESIA (Clic para girar)
+            Flashcards de Auditoría <span className="text-gradient-crimson">AESIA</span>
           </h2>
+          <span className="inline-flex items-center -skew-x-12 border border-crimson-600/60 bg-crimson-600/15 px-2.5 py-0.5 shadow-[0_0_12px_rgba(220,38,38,0.28)]">
+            <span className="skew-x-12 inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-crimson-400">
+              <span className="w-1.5 h-1.5 bg-crimson-500 animate-pulse" />
+              <RotateCw className="w-3 h-3 text-crimson-500" />
+              Clic para girar
+            </span>
+          </span>
         </div>
         <span className="text-xs font-mono uppercase text-neutral-400">
           REVISADAS: <strong className="text-crimson-500">{reviewedCount}/{cards.length}</strong>
