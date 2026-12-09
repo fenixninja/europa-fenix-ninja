@@ -6,7 +6,7 @@ $$\text{europa.fenix.ninja} = \text{IA} \triangleright (K_{\text{seguridad}} \op
 
 ## Qué incluye
 - **16 Módulos interactivos** (Cockpit reutilizable sin scroll largo) con selector dual (**Legal / Dirección** vs. **Ingeniería / ML**), **HUD Táctico de Foco** (cronómetro por sección + contador total `FOCUS` con pausa automática), **48 Flashcards 3D**, **48 preguntas de test práctico** y **Radar de Cumplimiento** interactivo con Test Express de 60 s (`localStorage`).
-- **30 Audios con voz clonada `Fenix` (ElevenLabs `eleven_v4`)** integrados en Home, Puntos Ciegos, `/herramientas` (general + 5 cápsulas de escaparate + 5 cápsulas Modo Copiloto), Descargas y las 16 guías, con reproductor a 60 fps y **subtítulos estilo Reel en vivo** (`CC`).
+- **31 Audios con voz clonada `Fenix` (ElevenLabs `eleven_v4`)** integrados en Home, Puntos Ciegos, Casos Patrón, `/herramientas` (general + 5 cápsulas de escaparate + 5 cápsulas Modo Copiloto), Descargas y las 16 guías, con reproductor a 60 fps y **subtítulos estilo Reel en vivo** (`CC`).
 - **Suite interactiva 100% client-side (0 datos enviados a terceros):**
   - **Clasificador de Riesgo y Rol RIA** (exclusiones Art. 2, trampa de reclasificación Art. 25, EIDF/FRIA, Anexo VI/VII + exportación `.md` y persistencia en `localStorage`).
   - **Autoevaluador Web de los 12 Checklists** (`508` filas `Autoeval MG`, escala `L1–L9`, cuestiones orientativas oficiales, `localStorage` y exportación `.md`).

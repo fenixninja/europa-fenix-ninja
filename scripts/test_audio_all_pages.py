@@ -35,6 +35,7 @@ EXPECTED_MP3S = [
     "puntos-ciegos.mp3",
     "herramientas.mp3",
     "descargas.mp3",
+    "casos.mp3",
     "tool-clasificador.mp3",
     "tool-checklists.mp3",
     "tool-matriz.mp3",
@@ -61,6 +62,7 @@ def discover_audio_routes() -> list[tuple[str, str]]:
         ("/herramientas/notificacion", "/audio/tool-notificacion-uso.mp3"),
         ("/puntos-ciegos", "/audio/puntos-ciegos.mp3"),
         ("/descargas", "/audio/descargas.mp3"),
+        ("/casos", "/audio/casos.mp3"),
     ]
     guias_dir = DIST / "guias"
     if guias_dir.exists():

@@ -120,6 +120,13 @@ export const SITE_AUDIO_BRIEFS = {
     audioScript:
       "[warmly] Aquí tienes reunidos en un solo sitio los veintinueve archivos oficiales de AESIA y SEDIA... sin tener que perder media mañana buscándolos por portales del Ministerio. [confident] Tienes los doce Excel de autoevaluación, el ejemplo real cero cinco cero uno de gestión de riesgos y los dieciséis documentos completos en PDF, todos con licencia abierta para usarlos libremente en tu empresa o con tus clientes. [serious] Un consejo rápido antes de abrir los Excel: trabaja siempre sobre la pestaña Autoeval MG y no toques nunca la hoja oculta Tablas Aux, o se romperán las fórmulas del plan de adaptación. [softly] Y si prefieres evitar peleas con versiones de Excel, recuerda que puedes rellenar todo desde el navegador en el autoevaluador web y llevarte después el Excel original como respaldo para auditoría.",
   },
+  casos: {
+    id: "casos",
+    audioUrl: "/audio/casos.mp3",
+    audioTitle: "5 Casos Patrón // Cómo clonar estos moldes a tu caso de uso",
+    audioScript:
+      "[warmly] Cuando lees una ley en abstracto cuesta verla en tu empresa... por eso estos cinco casos oficiales del Sandbox español son oro puro. [curious] Aunque tú no fabriques bombas de insulina ni trabajes en una comisaría, no mires el sector: mira el patrón que hay debajo. [confident] Si tu IA puntúa candidatos o clientes, copia el patrón del caso dos; si usas cámaras con reconocimiento facial, el uno te avisa de auditoría externa obligatoria; si tocas ayudas, crédito o seguros, el tres te activa la evaluación ante AESIA; y el cinco te enseña cómo reutilizar un modelo para otro fin te mete de golpe en modificación sustancial. [dramatic] Dominar estos cinco moldes te permite diagnosticar cualquier proyecto nuevo en una reunión en menos de un minuto. [softly] Filtra arriba por tu tipo de organización, inspecciona el caso más cercano al tuyo y salta en un clic al simulador de riesgos o al asistente de notificación para bajarlo a tu producto real.",
+  },
 } as const;
 
 export const GUIDE_INTERACTIONS: Record<string, GuideInteraction> = {
