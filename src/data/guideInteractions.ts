@@ -71,6 +71,34 @@ export const SITE_AUDIO_BRIEFS = {
     audioScript:
       "[dramatic] Cuando un sistema de IA falla gravemente en producción no hay tiempo para buscar leyes: dos días para infraestructuras críticas, diez por fallecimiento y quince para el resto. [confident] Con esta calculadora introduces la fecha del incidente o del lanzamiento y obtienes al instante tus fechas límite exactas de notificación ante AESIA y ENISA, más la retención mínima de seis meses en logs y diez años de documentación técnica. [softly] Al terminar descargas tu calendario legal en Markdown para incrustarlo en tu runbook de incidentes de DevOps, configurar alertas en tu calendario corporativo o compartirlo con tu equipo de seguridad.",
   },
+  toolClasificadorUso: {
+    id: "tool-clasificador-uso",
+    audioUrl: "/audio/tool-clasificador-uso.mp3",
+    audioTitle: "Cómo usar el Clasificador sin caer en trampas (Art. 25)",
+    audioScript:
+      "[warmly] Ya estás dentro del clasificador... vamos paso a paso y sin autoengañarnos. [confident] Lo más importante aquí está en las preguntas tres y cinco: si usas un modelo de terceros pero le pones tu marca o haces fine-tuning, marca que sí en el artículo 25, porque aunque parezca un detalle menor cambia todo tu régimen legal. [serious] Y ojo con la biometría: desbloquear un móvil uno a uno está excluido, pero identificar personas con cámaras uno a ene te mete directo en alto riesgo. [softly] Cuando llegues al veredicto final, revisa tu radar y usa los botones de copiar o descargar para llevar el diagnóstico a tu repositorio o a tu reunión con dirección.",
+  },
+  toolChecklistsUso: {
+    id: "tool-checklists-uso",
+    audioUrl: "/audio/tool-checklists-uso.mp3",
+    audioTitle: "Cómo atacar las 508 medidas L1–L9 por sprints",
+    audioScript:
+      "[warmly] No intentes rellenar las quinientas ocho medidas del tirón o acabarás cerrando la pestaña. [confident] Elige arriba un único ámbito, por ejemplo gestión de riesgos o datos, y ve fila por fila abriendo las cuestiones orientativas de AESIA para puntuar con honestidad del L1 al L9. [curious] ¿El truco más útil? Fíjate en la diferencia entre tener algo ya programado pero sin documentar, frente a no tenerlo implementado... la herramienta te lo separa sola en los cinco bloques del Plan de Adaptación. [softly] Activa el botón Ver Radar cuando lleves varias respuestas para comprobar cómo sube tu madurez real, y copia la tabla directo a Jira o Git para repartir trabajo por sprints.",
+  },
+  toolMatrizUso: {
+    id: "tool-matriz-uso",
+    audioUrl: "/audio/tool-matriz-uso.mp3",
+    audioTitle: "Cómo leer y simular la Matriz 5×5 como un auditor",
+    audioScript:
+      "[confident] Aquí tienes delante cómo piensa un auditor del artículo 9... vamos a sacarle todo el jugo a esta matriz cinco por cinco. [curious] Empieza eligiendo arriba uno de los dos casos reales del Sandbox y pulsa el interruptor entre Inherente y Residual: verás al instante cómo los riesgos saltan de la zona roja a la verde al aplicar controles. [serious] Fíjate siempre en el número de apetito al riesgo: si un riesgo residual sigue por encima de ese umbral, legalmente no deberías lanzar a producción sin otra medida. [softly] Mueve los deslizadores de impacto y probabilidad para simular tus propios controles y, cuando todo quede bajo control, descarga la tabla en Markdown como base de tu memoria de riesgos.",
+  },
+  toolPlazosUso: {
+    id: "tool-plazos-uso",
+    audioUrl: "/audio/tool-plazos-uso.mp3",
+    audioTitle: "Cómo usar la Calculadora en crisis (Art. 73) y retención",
+    audioScript:
+      "[serious] Esta pantalla está pensada para dos momentos muy distintos: apagar un fuego real o preparar tu calendario antes de lanzar. [confident] En la columna izquierda, mete la fecha en la que detectaste el incidente y elige si afecta a infraestructuras críticas, fallecimiento o el resto... la fecha roja es tu límite legal innegociable ante AESIA y ENISA. [dramatic] Y grábate esta regla: nunca toques ni reentrenes el modelo tras un incidente grave sin avisar antes a la autoridad, o podrías destruir evidencia forense. [softly] En la columna derecha fija tu fecha de lanzamiento para calcular los seis meses mínimos de logs y los diez años del Anexo 4, y llévate todo al runbook de tu equipo técnico.",
+  },
 } as const;
 
 export const GUIDE_INTERACTIONS: Record<string, GuideInteraction> = {

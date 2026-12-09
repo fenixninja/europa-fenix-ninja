@@ -17,6 +17,7 @@ interface Props {
   audioUrl: string;
   title: string;
   script: string;
+  eyebrow?: string;
   autoPlaySignal?: number;
   autoPlayOnMount?: boolean;
   compact?: boolean;
@@ -100,6 +101,7 @@ export default function GuideAudioPlayer({
   audioUrl,
   title,
   script,
+  eyebrow = "VOZ FENIX // AUDIO",
   autoPlaySignal = 0,
   autoPlayOnMount = true,
   compact = false,
@@ -352,7 +354,7 @@ export default function GuideAudioPlayer({
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-crimson-500">
               <Volume2 className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">VOZ FENIX // AUDIO</span>
+              <span className="truncate">{eyebrow}</span>
               {waitingUnlock && !playing && (
                 <span className="px-1.5 py-0.5 bg-crimson-600/20 border border-crimson-600 text-[9px] text-white animate-pulse whitespace-nowrap">
                   CLIC PARA ACTIVAR VOZ

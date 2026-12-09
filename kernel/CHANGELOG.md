@@ -1,5 +1,9 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.1.0 — 2026-12-09
+- Separación entre audios de escaparate (`/herramientas`, el *porqué*) y 4 nuevos audios **Modo Copiloto** (`tool-clasificador-uso.mp3`, `tool-checklists-uso.mp3`, `tool-matriz-uso.mp3`, `tool-plazos-uso.mp3`, el *cómo* paso a paso dentro de cada herramienta; 27 archivos MP3 activos en `public/audio/`).
+- Prop `eyebrow` añadida a `GuideAudioPlayer.tsx` para mostrar `COPILOTO FENIX // CÓMO USAR ESTA PANTALLA` dentro de `/herramientas/*`.
+
 ## v2.0.1 — 2026-12-09
 - Reproducción automática inteligente de la voz de Fénix sin añadir botones al header: `<ClientRouter />` en `BaseLayout.astro` para mantener el contexto de audio entre páginas, desbloqueo automático en el primer clic/tecla cuando el navegador bloquea la carga en frío (`NotAllowedError`), botón `Auto` persistente dentro de `GuideAudioPlayer.tsx` (`localStorage`) y bloqueo global `fenix-audio-playing` para evitar solapamientos entre reproductores.
 - Autoplay instantáneo al seleccionar herramientas en `ToolsCommandCenter.tsx` (`/herramientas`) y módulos en `InteractiveCatalogDeck.tsx` (`/guias`).
