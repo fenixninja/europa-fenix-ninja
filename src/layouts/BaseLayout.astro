@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import GlobalFocusHud from "../components/GlobalFocusHud";
 
 interface Props {
   title: string;
@@ -107,8 +108,9 @@ function isActive(href: string, path: string): boolean {
             })}
           </nav>
 
-          <div class="hidden sm:flex items-center gap-3">
-            <a href="/herramientas/clasificador" class="glitch-btn px-4 py-2 text-[11px]">
+          <div class="flex items-center gap-2.5">
+            <GlobalFocusHud client:load currentPath={currentPath} />
+            <a href="/herramientas/clasificador" class="hidden sm:inline-flex glitch-btn px-4 py-2 text-[11px]">
               <span class="glitch-label">Diagnosticar IA</span>
             </a>
           </div>

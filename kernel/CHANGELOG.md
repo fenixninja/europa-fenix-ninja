@@ -1,5 +1,9 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v1.8.0 — 2026-12-09
+- Telemetría de foco global en todas las páginas mediante `GlobalFocusHud.tsx` montado en `BaseLayout.astro`: cápsula táctica en el header con LED `LIVE`/`PAUSA`, tiempo de foco por página y popover desplegable con tiempo total web, top 5 secciones visitadas y botón `Reset` (`100% localStorage`).
+- Integración de `useFocusTimer` también en las 3 pestañas de `HomeCommandTabs.tsx` (`Suite`, `Plazos 2025–2030`, `Puntos Ciegos`).
+
 ## v1.7.0 — 2026-12-09
 - Nuevo componente reutilizable `src/components/FenixAlertBoard.tsx` (Escáner de Puntos Ciegos a ancho completo en 2 columnas, chips técnicos automáticos, filtros por tipo/estado, triaje `⚠ Me afecta` / `✓ Cubierto` guardado en `localStorage`, medidor de exposición y botón `Copiar .MD`).
 - Aplicado a la pestaña `04 P. Ciegos` de las 16 guías (`GuideViewer.tsx`) y a la página global `/puntos-ciegos` (`src/pages/puntos-ciegos.astro`), eliminando el espacio vacío de media columna y las listas estáticas.

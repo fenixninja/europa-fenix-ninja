@@ -35,6 +35,41 @@ function saveScopeTimes(scopeKey: string, times: Record<string, number>): void {
   }
 }
 
+export interface ScopeFocusEntry {
+  scopeKey: string;
+  seconds: number;
+}
+
+export function getAllFocusBreakdown(): { grandTotal: number; scopes: ScopeFocusEntry[] } {
+  try {
+    const raw = localStorage.getItem(FOCUS_STORAGE_KEY);
+    if (!raw) return { grandTotal: 0, scopes: [] };
+    const all = JSON.parse(raw) as Record<string, Record<string, number>>;
+    const scopes: ScopeFocusEntry[] = [];
+    let grandTotal = 0;
+    for (const [scopeKey, buckets] of Object.entries(all)) {
+      if (!buckets || typeof buckets !== "object") continue;
+      // Avoid double-counting page:/guias/XX with guia-XX in grand total
+      const sum = Object.values(buckets).reduce((a, b) => a + (Number(b) || 0), 0);
+      if (sum <= 0) continue;
+      scopes.push({ scopeKey, seconds: sum });
+      grandTotal += sum;
+    }
+    scopes.sort((a, b) => b.seconds - a.seconds);
+    return { grandTotal, scopes };
+  } catch {
+    return { grandTotal: 0, scopes: [] };
+  }
+}
+
+export function clearAllFocusTimes(): void {
+  try {
+    localStorage.removeItem(FOCUS_STORAGE_KEY);
+  } catch {
+    // Ignore
+  }
+}
+
 /**
  * Reusable per-section Focus Timer hook.
  * - Ticks only the currently active bucket; freezes all others.

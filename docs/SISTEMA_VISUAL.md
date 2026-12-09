@@ -128,6 +128,7 @@ Para medir atención real por sección y evitar barras llenas de botones con el 
 - **Cronómetro por sección (`01 Legal` · `02 Ingeniería` · `03 Práctica` · `04 P. Ciegos`):** solo avanza el reloj de la pestaña activa (con punto carmesí pulsante `●` y `tabular-nums`); al cambiar de pestaña, el contador anterior se congela y arranca el nuevo.
 - **Pausa automática real:** escucha `visibilitychange`, `blur` y `focus` del navegador para detenerse al salir de la pestaña, con persistencia local por módulo en `localStorage` (`europa_fenix_focus_time_v1`).
 - **Cápsula Total Minimalista (`● FOCUS 01:52`):** separador `:` pulsante en modo `LIVE`, micro-check verde `✓` tras `≥ 20s` de foco, barra de exploración de `2px`, atajos de teclado `1`–`4` y recursos (`Checklist Web`, `PDF`, `XLSX`) agrupados en un único botón `↓ Recursos ▾`.
+- **Telemetría Global en toda la web (`GlobalFocusHud.tsx` en `BaseLayout.astro`):** cápsula fija en el header en todas las rutas con tiempo en foco de la página actual + popover clicable con **Tiempo Total en la Web**, top 5 secciones más trabajadas con barras proporcionales y botón `Reset` (100% local). También integrado por pestaña en `HomeCommandTabs.tsx`.
 
 ---
 

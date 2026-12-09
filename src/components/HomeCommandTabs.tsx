@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Zap, Calendar, EyeOff, ArrowRight } from "lucide-react";
+import { formatFocusTime, useFocusTimer } from "../lib/useFocusTimer";
 
 export interface HomeToolItem {
   num: string;
@@ -32,6 +33,8 @@ type TabId = "tools" | "timeline" | "blindspots";
 
 export default function HomeCommandTabs({ tools, timeline, blindSpots }: Props) {
   const [tab, setTab] = useState<TabId>("tools");
+  const coreTabs = useMemo(() => ["tools", "timeline", "blindspots"], []);
+  const { times, isLive } = useFocusTimer("home-tabs", tab, coreTabs);
 
   return (
     <div className="border border-neutral-800 bg-void-800/95">
@@ -41,35 +44,41 @@ export default function HomeCommandTabs({ tools, timeline, blindSpots }: Props) 
           <button
             type="button"
             onClick={() => setTab("tools")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-mono uppercase tracking-wider transition-colors cursor-pointer border-b-2 ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-mono uppercase tracking-wider transition-colors cursor-pointer border-b-2 ${
               tab === "tools"
                 ? "border-crimson-600 text-white bg-void-800 font-bold"
                 : "border-transparent text-neutral-500 hover:text-white"
             }`}
           >
-            <Zap className="w-3.5 h-3.5 text-crimson-500" /> Suite Interactiva (4)
+            {tab === "tools" && <span className={`w-1.5 h-1.5 ${isLive ? "bg-crimson-500 animate-pulse" : "bg-neutral-600"}`} />}
+            <Zap className="w-3.5 h-3.5 text-crimson-500" /> Suite (4)
+            <span className="text-[10px] tabular-nums text-neutral-500 ml-0.5">{formatFocusTime(times.tools || 0)}</span>
           </button>
           <button
             type="button"
             onClick={() => setTab("timeline")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-mono uppercase tracking-wider transition-colors cursor-pointer border-b-2 ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-mono uppercase tracking-wider transition-colors cursor-pointer border-b-2 ${
               tab === "timeline"
                 ? "border-crimson-600 text-white bg-void-800 font-bold"
                 : "border-transparent text-neutral-500 hover:text-white"
             }`}
           >
+            {tab === "timeline" && <span className={`w-1.5 h-1.5 ${isLive ? "bg-crimson-500 animate-pulse" : "bg-neutral-600"}`} />}
             <Calendar className="w-3.5 h-3.5 text-crimson-500" /> Plazos 2025–2030
+            <span className="text-[10px] tabular-nums text-neutral-500 ml-0.5">{formatFocusTime(times.timeline || 0)}</span>
           </button>
           <button
             type="button"
             onClick={() => setTab("blindspots")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-mono uppercase tracking-wider transition-colors cursor-pointer border-b-2 ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-mono uppercase tracking-wider transition-colors cursor-pointer border-b-2 ${
               tab === "blindspots"
                 ? "border-crimson-600 text-white bg-void-800 font-bold"
                 : "border-transparent text-neutral-500 hover:text-white"
             }`}
           >
-            <EyeOff className="w-3.5 h-3.5 text-crimson-500" /> Puntos Ciegos (LLMs)
+            {tab === "blindspots" && <span className={`w-1.5 h-1.5 ${isLive ? "bg-crimson-500 animate-pulse" : "bg-neutral-600"}`} />}
+            <EyeOff className="w-3.5 h-3.5 text-crimson-500" /> Puntos Ciegos
+            <span className="text-[10px] tabular-nums text-neutral-500 ml-0.5">{formatFocusTime(times.blindspots || 0)}</span>
           </button>
         </div>
 
