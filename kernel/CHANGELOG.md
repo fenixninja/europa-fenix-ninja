@@ -1,5 +1,10 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.6.1 — 2026-12-09
+- Anillo orbital SVG táctico giratorio (`28s`) + micro-LED verde de presencia exterior en el avatar de `/sobre-mi` (sin tapar `#FRONTIER AI BUILDER`).
+- Gráfico radial táctico mejorado en `VisitorTelemetryPanel.tsx` (cortes de `4px`, doble anillo punteado, leyenda apilada sin desbordamiento y etiqueta limpia `Escáner Puntos Ciegos`).
+- Documentados los 3 nuevos patrones UX en `docs/SISTEMA_VISUAL.md` (Sección 12, puntos 7–9).
+
 ## v2.6.0 — 2026-12-09
 - Nuevo **Footer Táctico HUD auto-ocultable** en `BaseLayout.astro`: micro-barra de `36px` en reposo que despliega la atribución `AESIA / SEDIA · CC-BY 4.0` y accesos rápidos solo al pasar el ratón (o tocar en móvil), eliminando el bloque antiguo de 3 columnas.
 - Navbar simplificado (`fenix.ninja` → `Fenix`) y eliminadas todas las menciones visibles a "Kernel" en Home, Footer y `/sobre-mi`.
