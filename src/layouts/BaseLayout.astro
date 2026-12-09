@@ -24,7 +24,7 @@ const navLinks = [
   { href: "/puntos-ciegos", label: "Puntos Ciegos" },
   { href: "/casos", label: "Casos" },
   { href: "/descargas", label: "Descargas" },
-  { href: "/sobre-mi", label: "fenix.ninja" },
+  { href: "/sobre-mi", label: "Fenix" },
 ];
 
 function isActive(href: string, path: string): boolean {
@@ -157,58 +157,65 @@ function isActive(href: string, path: string): boolean {
       </div>
     </header>
 
-    <main class="flex-1 relative z-10">
+    <main class="flex-1 relative z-10 pb-14">
       <slot />
     </main>
 
-    <footer class="mt-20 border-t border-neutral-900 bg-void-900 relative z-10">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <div class="flex items-center gap-3 mb-3">
-              <img src="/images/fenix-logo.png" alt="fenix.ninja" class="h-6 w-auto object-contain" />
-              <span class="font-display font-bold text-sm tracking-widest text-white uppercase">
-                EUROPA.<span class="text-crimson-600">FENIX</span>.NINJA
-              </span>
-            </div>
-            <p class="text-sm text-neutral-400 leading-relaxed">
-              Guía práctica, autodiagnóstico interactivo y análisis crítico del Reglamento de IA de la UE (RIA / EU AI Act).
-              Herramientas 100% privadas en tu navegador.
-            </p>
+    <!-- Footer Táctico HUD Auto-Ocultable (36px en reposo, se despliega al pasar el ratón o tocar) -->
+    <footer
+      id="fenix-hud-footer"
+      class="fixed bottom-0 inset-x-0 z-30 group"
+    >
+      <!-- Panel desplegable oculto hasta hover / tap -->
+      <div
+        id="fenix-hud-footer-drawer"
+        class="pointer-events-none opacity-0 translate-y-2 group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0 group-data-[open=true]:pointer-events-auto group-data-[open=true]:opacity-100 group-data-[open=true]:translate-y-0 transition-all duration-200 border-t border-crimson-600/60 bg-void-800/95 backdrop-blur-md shadow-[0_-12px_30px_rgba(0,0,0,0.7)]"
+      >
+        <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase">
+            <a href="/guias" class="px-2.5 py-1 border border-neutral-800 bg-void-900 text-neutral-300 hover:border-crimson-600 hover:text-white transition-colors">Guías (16)</a>
+            <a href="/herramientas" class="px-2.5 py-1 border border-neutral-800 bg-void-900 text-neutral-300 hover:border-crimson-600 hover:text-white transition-colors">Herramientas</a>
+            <a href="/puntos-ciegos" class="px-2.5 py-1 border border-neutral-800 bg-void-900 text-neutral-300 hover:border-crimson-600 hover:text-white transition-colors">Puntos Ciegos</a>
+            <a href="/descargas" class="px-2.5 py-1 border border-neutral-800 bg-void-900 text-neutral-300 hover:border-crimson-600 hover:text-white transition-colors">Descargas</a>
+            <a href="/sobre-mi" class="px-2.5 py-1 border border-crimson-600/40 bg-crimson-600/10 text-crimson-400 hover:bg-crimson-600 hover:text-white transition-colors">Fenix</a>
+            <a href="https://www.linkedin.com/in/fenixbinario/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 border border-neutral-800 bg-void-900 text-neutral-400 hover:border-white hover:text-white transition-colors">LinkedIn</a>
           </div>
 
-          <div>
-            <h3 class="font-display font-bold text-xs uppercase tracking-widest text-crimson-500 mb-3">Navegación</h3>
-            <ul class="space-y-2 text-sm text-neutral-400">
-              <li><a href="/guias" class="hover:text-crimson-500 transition-colors">Las 16 Guías (Vista Legal / Tech)</a></li>
-              <li><a href="/herramientas/clasificador" class="hover:text-crimson-500 transition-colors">Clasificador de Riesgo y Rol RIA</a></li>
-              <li><a href="/herramientas/checklists" class="hover:text-crimson-500 transition-colors">Autoevaluador de los 12 Checklists</a></li>
-              <li><a href="/herramientas/matriz-riesgos" class="hover:text-crimson-500 transition-colors">Simulador de Matriz de Riesgos Art. 9</a></li>
-              <li><a href="/puntos-ciegos" class="hover:text-crimson-500 transition-colors">Puntos Ciegos: LLMs, RAG y RGPD</a></li>
-              <li><a href="/descargas" class="hover:text-crimson-500 transition-colors">Centro de Descargas (PDF + Excel)</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="font-display font-bold text-xs uppercase tracking-widest text-white mb-3">Licencia y Atribución</h3>
-            <p class="text-xs text-neutral-400 leading-relaxed mb-3">
-              Las 16 guías oficiales, los 12 checklists Excel y el ejemplo 05.01 son obra de la
-              <strong class="text-white">AESIA / SEDIA (Ministerio para la Transformación Digital y de la Función Pública)</strong>,
-              publicados bajo licencia <strong class="text-white">Creative Commons Atribución 4.0 Internacional (CC-BY 4.0)</strong>.
-              El análisis crítico, la síntesis dual Legal/Ingeniería y las herramientas interactivas son elaboración propia de
-              <a href="https://fenix.ninja" target="_blank" rel="noopener noreferrer" class="text-crimson-500 hover:underline">fenix.ninja</a>.
-            </p>
-            <p class="text-[11px] font-mono text-neutral-500 flex items-center gap-2">
-              <span class="inline-block w-1.5 h-1.5 bg-crimson-600 animate-pulse"></span>
-              KERNEL ENGINE // 100% STATIC
-            </p>
-          </div>
+          <p class="text-[11px] text-neutral-400 leading-relaxed max-w-2xl">
+            Guías, checklists y ejemplo 05.01 obra de <strong class="text-white">AESIA / SEDIA</strong> (Ministerio para la Transformación Digital), licencia <strong class="text-white">Creative Commons Atribución 4.0 Internacional (CC-BY 4.0)</strong>. Análisis dual y herramientas por{" "}
+            <a href="https://fenix.ninja" target="_blank" rel="noopener noreferrer" class="text-crimson-500 hover:underline">fenix.ninja</a>.
+          </p>
         </div>
+      </div>
+
+      <!-- Micro-barra HUD de 36px en reposo -->
+      <div
+        id="fenix-hud-footer-bar"
+        class="h-9 border-t border-neutral-900 bg-void-900/90 backdrop-blur-md px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 cursor-pointer select-none"
+      >
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="/images/fenix-logo.png" alt="Fenix" class="h-3.5 w-auto object-contain shrink-0 opacity-85" />
+          <span class="font-display font-bold text-[10px] tracking-widest text-neutral-300 uppercase truncate">
+            EUROPA.<span class="text-crimson-600">FENIX</span>.NINJA
+          </span>
+          <span class="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-500">
+            <span class="w-1.5 h-1.5 bg-green-500/80" />
+            100% PRIVADO EN TU NAVEGADOR
+          </span>
+        </div>
+
+        <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-500 group-hover:text-crimson-500 transition-colors whitespace-nowrap">
+          ▲ LEGAL & ACCESOS
+        </span>
+
+        <span class="hidden md:inline text-[10px] font-mono text-neutral-500 whitespace-nowrap">
+          AESIA / SEDIA · CC-BY 4.0
+        </span>
       </div>
     </footer>
 
     <script>
-      const initMobileMenu = () => {
+      const initLayoutControls = () => {
         const btn = document.getElementById("mobile-menu-btn");
         const menu = document.getElementById("mobile-menu");
         if (btn && menu && !btn.dataset.bound) {
@@ -218,9 +225,18 @@ function isActive(href: string, path: string): boolean {
             btn.setAttribute("aria-expanded", String(open));
           });
         }
+        const footer = document.getElementById("fenix-hud-footer");
+        const bar = document.getElementById("fenix-hud-footer-bar");
+        if (footer && bar && !bar.dataset.bound) {
+          bar.dataset.bound = "1";
+          bar.addEventListener("click", () => {
+            const isOpen = footer.getAttribute("data-open") === "true";
+            footer.setAttribute("data-open", String(!isOpen));
+          });
+        }
       };
-      initMobileMenu();
-      document.addEventListener("astro:page-load", initMobileMenu);
+      initLayoutControls();
+      document.addEventListener("astro:page-load", initLayoutControls);
     </script>
   </body>
 </html>

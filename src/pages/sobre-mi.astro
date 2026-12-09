@@ -5,104 +5,123 @@ import VisitorTelemetryPanel from "../components/VisitorTelemetryPanel";
 ---
 
 <BaseLayout
-  title="Sobre fenix.ninja — Ingeniería de IA y Cumplimiento Determinista"
-  description="Marca personal de fenix.ninja: construcción determinista de software con IA (arquitectura con Kernels) y adaptación técnica al Reglamento Europeo de IA (EU AI Act)."
+  title="Fenix — Frontier AI Builder & Cumplimiento EU AI Act"
+  description="Sobre Fenix (@fenixbinario): ingeniería de IA en producción, sistemas verificables y herramientas 100% privadas para aterrizar el Reglamento Europeo de IA (EU AI Act)."
 >
-  <section class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 space-y-12">
-    <header class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-      <div class="border border-crimson-600/50 bg-void-800 px-5 py-4 shadow-[0_0_24px_rgba(220,38,38,0.22)] shrink-0">
-        <img
-          src="/images/fenix-logo.png"
-          alt="fenix.ninja"
-          class="h-14 sm:h-16 w-auto object-contain"
-        />
+  <section class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <!-- Hero Personal Moderno -->
+    <header class="border border-neutral-800 bg-void-800 p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 relative overflow-hidden">
+      <div class="relative shrink-0">
+        <div class="rounded-full p-1 bg-gradient-to-tr from-crimson-600 via-crimson-500/40 to-neutral-800 shadow-[0_0_28px_rgba(220,38,38,0.3)]">
+          <img
+            src="/images/fenix-avatar.png"
+            alt="Fenix — Frontier AI Builder"
+            class="h-28 w-28 sm:h-36 sm:w-36 rounded-full object-cover bg-void-900"
+          />
+        </div>
+        <span class="absolute bottom-1 right-1 px-2 py-0.5 bg-void-900 border border-crimson-600 text-[9px] font-mono uppercase font-bold text-crimson-400">
+          ONLINE
+        </span>
       </div>
-      <div>
-        <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">Marca Personal // europa.fenix.ninja</span>
-        <h1 class="font-display font-bold text-2xl sm:text-4xl text-white uppercase tracking-tight mt-1">
-          FENIX.<span class="text-crimson-600">NINJA</span>
+
+      <div class="text-center sm:text-left space-y-3 flex-1">
+        <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">
+          Frontier AI Builder // europa.fenix.ninja
+        </span>
+        <h1 class="font-display font-bold text-2xl sm:text-4xl text-white uppercase tracking-tight">
+          HOLA, SOY <span class="text-gradient-crimson">FENIX</span>
         </h1>
-        <p class="text-sm sm:text-base text-neutral-400 mt-2 max-w-2xl">
-          Ingeniería de software con IA en producción, gobernanza determinista y aterrizaje técnico del Reglamento
-          Europeo de Inteligencia Artificial (EU AI Act).
+        <p class="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
+          Diseño y pongo en producción sistemas de IA que funcionan de verdad y aguantan una auditoría real. Creé esta
+          plataforma para que equipos técnicos y de dirección puedan aterrizar el <strong class="text-white">EU AI Act</strong>{" "}
+          en minutos, sin tragarse 788 páginas de PDFs ni frenar sus lanzamientos.
         </p>
+
+        <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-3 pl-1">
+          <a
+            href="https://www.linkedin.com/in/fenixbinario/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glitch-btn px-6 py-3 text-xs"
+          >
+            <span class="glitch-label">LinkedIn // @fenixbinario</span>
+          </a>
+          <a
+            href="https://fenix.ninja"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glitch-btn-outline px-5 py-3 text-xs"
+          >
+            <span class="glitch-label">fenix.ninja</span>
+          </a>
+          <a
+            href="https://github.com/fenixninja"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 border border-neutral-700 hover:border-white bg-void-900 px-4 py-3 text-xs font-mono uppercase text-neutral-300 hover:text-white transition-colors"
+          >
+            GitHub // @fenixninja
+          </a>
+        </div>
       </div>
     </header>
 
+    <!-- 2 Pilares: Por qué existe + Cómo trabajo -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="fenix-reticle card-cyber p-6 space-y-3">
         <div class="flex items-start justify-between gap-3">
-          <h2 class="font-display font-bold text-sm uppercase tracking-wider text-crimson-500">Por qué existe esta web</h2>
+          <h2 class="font-display font-bold text-sm uppercase tracking-wider text-crimson-500">Por qué construí esto</h2>
           <FenixMicroViz variant="shield-matrix" />
         </div>
         <p class="text-sm text-neutral-300 leading-relaxed">
-          La mayoría del contenido sobre el EU AI Act se queda en resúmenes legales abstractos o en listas de deseos
-          imposibles de implementar en código. <strong class="text-white">europa.fenix.ninja</strong> traduce las
-          788 páginas de las guías oficiales y sus 508 medidas de autoevaluación al lenguaje que necesitan tanto
-          Dirección y Legal como los equipos de ML, DevOps y Seguridad.
+          Casi todo lo que hay sobre el EU AI Act o es teoría legal imposible de programar, o son hojas de Excel
+          interminables que nadie termina. Aquí tienes el puente real entre <strong class="text-white">Legal, Producto e Ingeniería</strong>:
+          diagnósticos en 2 minutos, 508 medidas evaluables online y entregables listos para Git, Jira, Notion o Excel.
         </p>
       </div>
 
       <div class="fenix-reticle card-cyber p-6 space-y-3">
         <div class="flex items-start justify-between gap-3">
-          <h2 class="font-display font-bold text-sm uppercase tracking-wider text-white">Ingeniería con Kernels (sin improvisar)</h2>
+          <h2 class="font-display font-bold text-sm uppercase tracking-wider text-white">Ingeniería verificable (sin improvisar)</h2>
           <FenixMicroViz variant="kernel-nodes" />
         </div>
         <p class="text-sm text-neutral-300 leading-relaxed">
-          Esta misma plataforma está construida aplicando mi marco determinista de ingeniería con IA:
-          <code class="text-xs font-mono text-crimson-400">App = IA ▷ (K_seg ⊕ K_dat ⊕ K_ui ⊕ K_sta)(d)</code>, donde un motor
-          externo basado en Redes de Petri verifica cada requisito automáticamente y genera traza inmutable antes de
-          cada entrega.
+          Trabajo con arquitecturas deterministas, validaciones automáticas antes de cada release y <strong class="text-white">privacidad por diseño</strong>.
+          Por eso toda esta web corre 100% en tu navegador sin enviar ni un byte a servidores externos: abajo puedes
+          comprobarlo con tu propia caja negra de sesión.
         </p>
       </div>
     </div>
 
+    <!-- 3 Bloques: Cómo te ayudo -->
     <div class="border border-neutral-800 bg-void-800 p-6 sm:p-8 space-y-5">
-      <h2 class="font-display font-bold text-base uppercase tracking-wider text-white">En qué puedo ayudar a tu equipo</h2>
+      <h2 class="font-display font-bold text-base uppercase tracking-wider text-white">Dónde aporto más impacto</h2>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
         <div class="fenix-reticle bg-void-900 border border-neutral-800 hover:border-crimson-600 p-4 transition-colors">
-          <div class="font-display font-bold text-xs uppercase text-crimson-500 mb-2">01 // Diagnóstico y Hoja de Ruta</div>
+          <div class="font-display font-bold text-xs uppercase text-crimson-500 mb-2">01 // Estrategia y Hoja de Ruta</div>
           <p class="text-xs text-neutral-400 leading-relaxed">
-            Clasificación de cartera de sistemas IA, detección de reclasificaciones ocultas a Proveedor y plan realista
-            de adaptación Anexo VI / VII.
+            Clasificación de sistemas IA, detección temprana de la trampa del Art. 25 y plan realista de salida a
+            producción sin bloqueos enterprise.
           </p>
         </div>
         <div class="fenix-reticle bg-void-900 border border-neutral-800 hover:border-crimson-600 p-4 transition-colors">
-          <div class="font-display font-bold text-xs uppercase text-white mb-2">02 // Arquitectura LLMs & RAG</div>
+          <div class="font-display font-bold text-xs uppercase text-white mb-2">02 // Arquitectura LLMs & Agentes</div>
           <p class="text-xs text-neutral-400 leading-relaxed">
-            Cobertura de los puntos ciegos de las guías: controles frente a prompt injection, trazabilidad de APIs de
-            terceros, guardrails y logging compatible con RGPD.
+            Defensa real frente a prompt injection, control de APIs de terceros, guardrails y trazabilidad compatible
+            con RGPD en sistemas generativos.
           </p>
         </div>
         <div class="fenix-reticle bg-void-900 border border-neutral-800 hover:border-crimson-600 p-4 transition-colors">
-          <div class="font-display font-bold text-xs uppercase text-crimson-500 mb-2">03 // Formación Técnica-Legal</div>
+          <div class="font-display font-bold text-xs uppercase text-crimson-500 mb-2">03 // Workshops para Equipos</div>
           <p class="text-xs text-neutral-400 leading-relaxed">
-            Talleres prácticos para alinear equipos de producto, ingeniería y compliance trabajando sobre casos reales
-            y evidencias auditables.
+            Sesiones prácticas sin humo para alinear a Dirección, Legal e Ingeniería trabajando directamente sobre tus
+            casos y arquitectura reales.
           </p>
         </div>
-      </div>
-
-      <div class="pt-4 flex flex-wrap gap-4 pl-2">
-        <a
-          href="https://fenix.ninja"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="glitch-btn px-6 py-3 text-xs"
-        >
-          <span class="glitch-label">Visitar fenix.ninja</span>
-        </a>
-        <a
-          href="https://github.com/fenixninja"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="glitch-btn-outline px-5 py-3 text-xs"
-        >
-          <span class="glitch-label">GitHub // @fenixninja</span>
-        </a>
       </div>
     </div>
 
+    <!-- Tu Caja Negra de Sesión en vivo -->
     <VisitorTelemetryPanel client:load />
   </section>
 </BaseLayout>

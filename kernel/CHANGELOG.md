@@ -1,5 +1,11 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.6.0 — 2026-12-09
+- Nuevo **Footer Táctico HUD auto-ocultable** en `BaseLayout.astro`: micro-barra de `36px` en reposo que despliega la atribución `AESIA / SEDIA · CC-BY 4.0` y accesos rápidos solo al pasar el ratón (o tocar en móvil), eliminando el bloque antiguo de 3 columnas.
+- Navbar simplificado (`fenix.ninja` → `Fenix`) y eliminadas todas las menciones visibles a "Kernel" en Home, Footer y `/sobre-mi`.
+- Renovación completa de `/sobre-mi` (`sobre-mi.astro`): avatar circular transparente (`public/images/fenix-avatar.png`), copy moderno `#Frontier AI Builder` sin clichés de "marca personal" y CTA principal directo a LinkedIn (`https://www.linkedin.com/in/fenixbinario/`).
+- Botón **`Descargar Todo (.ZIP · 29)`** en `DownloadsVault.tsx` (`/descargas`) con paquete oficial pre-empaquetado (`public/downloads/europa-fenix-paquete-oficial-aesia.zip`, 17,25 MB) organizado en carpetas `01-checklists-excel/` y `02-guias-pdf/`.
+
 ## v2.5.0 — 2026-12-09
 - Nuevo panel interactivo **«Tu Caja Negra de Sesión»** (`src/components/VisitorTelemetryPanel.tsx`) integrado en `/sobre-mi`: muestra en tiempo real el tiempo total en foco, perfil detectado automáticamente, gráfico **Donut SVG** de distribución de atención, **Top 6 zonas por foco**, 4 micro-anillos de progreso real (`Módulos`, `Medidas L1–L9`, `Descargas`, `Puntos Ciegos`), descarga del **Informe Global .MD** y botón de borrado local (`100% localStorage`, 0 KB enviados a servidores).
 

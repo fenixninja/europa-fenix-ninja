@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Search, CheckCircle2, FileSpreadsheet, FileText, RotateCcw } from "lucide-react";
+import { Search, CheckCircle2, FileSpreadsheet, FileText, RotateCcw, PackageOpen } from "lucide-react";
 import type { DownloadAsset } from "../data/downloads";
 import DownloadGate from "./DownloadGate";
 import FenixMicroViz, { getGuideMicroViz } from "./FenixMicroViz";
@@ -44,6 +44,16 @@ export default function DownloadsVault({ assets }: Props) {
       }
       return next;
     });
+  };
+
+  const markAllDownloaded = () => {
+    const allIds = assets.map((a) => a.id);
+    setDownloadedIds(allIds);
+    try {
+      localStorage.setItem(DOWNLOADED_KEY, JSON.stringify(allIds));
+    } catch {
+      // Ignore storage errors
+    }
   };
 
   const resetDownloaded = () => {
@@ -115,7 +125,16 @@ export default function DownloadsVault({ assets }: Props) {
             })}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="/downloads/europa-fenix-paquete-oficial-aesia.zip"
+              download="europa-fenix-paquete-oficial-aesia.zip"
+              onClick={markAllDownloaded}
+              className="inline-flex items-center gap-2 border border-crimson-600 bg-crimson-600 hover:bg-crimson-500 px-3.5 py-2 text-[11px] font-mono uppercase font-bold text-white transition-colors shadow-[0_0_16px_rgba(220,38,38,0.35)]"
+            >
+              <PackageOpen className="w-4 h-4 shrink-0" />
+              Descargar Todo (.ZIP · 29)
+            </a>
             <FenixMicroViz variant="ring" value={donePct} />
             <div className="text-xs font-mono">
               <div className="text-neutral-400 uppercase text-[10px] flex items-center gap-1.5">
