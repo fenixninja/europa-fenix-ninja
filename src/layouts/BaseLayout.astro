@@ -254,11 +254,13 @@ function isActive(href: string, path: string): boolean {
     </footer>
 
     <script>
+      const boundEls = new WeakSet<HTMLElement>();
+
       const initLayoutControls = () => {
         const btn = document.getElementById("mobile-menu-btn");
         const menu = document.getElementById("mobile-menu");
-        if (btn && menu && !btn.dataset.bound) {
-          btn.dataset.bound = "1";
+        if (btn && menu && !boundEls.has(btn)) {
+          boundEls.add(btn);
           btn.addEventListener("click", () => {
             const open = menu.classList.toggle("hidden") === false;
             btn.setAttribute("aria-expanded", String(open));
@@ -266,19 +268,19 @@ function isActive(href: string, path: string): boolean {
         }
         const footer = document.getElementById("fenix-hud-footer");
         const bar = document.getElementById("fenix-hud-footer-bar");
-        if (footer && bar && !bar.dataset.bound) {
-          bar.dataset.bound = "1";
+        if (footer && bar && !boundEls.has(bar)) {
+          boundEls.add(bar);
           bar.addEventListener("click", () => {
             const isOpen = footer.getAttribute("data-open") === "true";
             footer.setAttribute("data-open", String(!isOpen));
           });
         }
 
-        // Binary Scramble on hover for header & footer buttons
+        // Binary Scramble on hover for header & footer buttons (zero DOM attribute mutation)
         const GLYPHS = "0101#X/[]";
         document.querySelectorAll<HTMLElement>("[data-scramble]").forEach((el) => {
-          if (el.dataset.scrambleBound) return;
-          el.dataset.scrambleBound = "1";
+          if (boundEls.has(el)) return;
+          boundEls.add(el);
           const target = el.dataset.scramble || el.textContent || "";
           const triggerEl = el.closest("a") || el;
           let timer: number | null = null;
@@ -309,10 +311,10 @@ function isActive(href: string, path: string): boolean {
           });
         });
 
-        // Magnetic Spotlight tracking for Split-Channel footer docks
+        // Magnetic Spotlight tracking (WeakSet prevents React 19 hydration mismatch)
         document.querySelectorAll<HTMLElement>("[data-spotlight-dock]").forEach((dock) => {
-          if (dock.dataset.spotBound) return;
-          dock.dataset.spotBound = "1";
+          if (boundEls.has(dock)) return;
+          boundEls.add(dock);
           dock.addEventListener("mousemove", (ev) => {
             const rect = dock.getBoundingClientRect();
             dock.style.setProperty("--mx", `${ev.clientX - rect.left}px`);
