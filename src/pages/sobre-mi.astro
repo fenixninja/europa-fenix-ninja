@@ -11,16 +11,55 @@ import VisitorTelemetryPanel from "../components/VisitorTelemetryPanel";
   <section class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
     <!-- Hero Personal Moderno -->
     <header class="border border-neutral-800 bg-void-800 p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 relative overflow-hidden">
-      <div class="relative shrink-0">
-        <div class="rounded-full p-1 bg-gradient-to-tr from-crimson-600 via-crimson-500/40 to-neutral-800 shadow-[0_0_28px_rgba(220,38,38,0.3)]">
+      <div class="relative shrink-0 p-2.5 group">
+        {/* Anillo orbital táctico SVG alrededor del avatar (sin tapar la imagen) */}
+        <svg
+          viewBox="0 0 180 180"
+          class="pointer-events-none absolute inset-0 w-full h-full animate-[spin_28s_linear_infinite]"
+          aria-hidden="true"
+        >
+          <circle
+            cx="90"
+            cy="90"
+            r="86"
+            fill="none"
+            stroke="#DC2626"
+            stroke-opacity="0.45"
+            stroke-width="1.2"
+            stroke-dasharray="10 8"
+          />
+          <circle
+            cx="90"
+            cy="90"
+            r="80"
+            fill="none"
+            stroke="#525252"
+            stroke-opacity="0.5"
+            stroke-width="1"
+            stroke-dasharray="2 6"
+          />
+          <line x1="90" y1="0" x2="90" y2="8" stroke="#EF4444" stroke-width="2" />
+          <line x1="90" y1="172" x2="90" y2="180" stroke="#EF4444" stroke-width="2" />
+          <line x1="0" y1="90" x2="8" y2="90" stroke="#EF4444" stroke-width="2" />
+          <line x1="172" y1="90" x2="180" y2="90" stroke="#EF4444" stroke-width="2" />
+        </svg>
+
+        <div class="relative rounded-full p-1 bg-gradient-to-tr from-crimson-600 via-crimson-500/40 to-neutral-800 shadow-[0_0_28px_rgba(220,38,38,0.28)]">
           <img
             src="/images/fenix-avatar.png"
             alt="Fenix — Frontier AI Builder"
             class="h-28 w-28 sm:h-36 sm:w-36 rounded-full object-cover bg-void-900"
           />
         </div>
-        <span class="absolute bottom-1 right-1 px-2 py-0.5 bg-void-900 border border-crimson-600 text-[9px] font-mono uppercase font-bold text-crimson-400">
-          ONLINE
+
+        {/* Micro-LED de presencia fuera del aro de texto (arriba a la derecha) */}
+        <span
+          class="absolute top-3 right-3 flex h-3 w-3"
+          title="Activo"
+          aria-label="Activo"
+        >
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500 border border-void-900 shadow-[0_0_8px_rgba(34,197,94,0.85)]"></span>
         </span>
       </div>
 
