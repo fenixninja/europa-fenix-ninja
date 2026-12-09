@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Play, Pause, Search, ArrowRight, Award, Sparkles, CheckCircle2, ClipboardCheck, Volume2 } from "lucide-react";
 import GuideAudioPlayer from "./GuideAudioPlayer";
-import FenixMicroViz from "./FenixMicroViz";
+import FenixMicroViz, { type MicroVizVariant } from "./FenixMicroViz";
 import type { GuideMasteryRecord } from "./GuideQuiz";
 import { formatFocusTime, useFocusTimer } from "../lib/useFocusTimer";
 
@@ -20,6 +20,7 @@ export interface CatalogDeckItem {
   audioUrl?: string;
   audioTitle?: string;
   audioScript?: string;
+  vizVariant?: MicroVizVariant;
   pills: string[];
   missions: string[];
 }
@@ -385,8 +386,8 @@ export default function InteractiveCatalogDeck({
                         </div>
 
                         <div className="flex items-center gap-1.5 shrink-0">
-                          {item.audioUrl && (
-                            <FenixMicroViz variant="pulse-wave" active={isPlayingThis} />
+                          {item.vizVariant && (
+                            <FenixMicroViz variant={item.vizVariant} active={isPlayingThis} className="!w-9 !h-8" />
                           )}
                           {isMastered && (
                             <CheckCircle2 className="w-3.5 h-3.5 text-green-400" aria-label="Dominada" />

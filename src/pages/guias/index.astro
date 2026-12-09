@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import InteractiveCatalogDeck, { type CatalogDeckItem, type CatalogMission } from "../../components/InteractiveCatalogDeck";
+import { getGuideMicroViz } from "../../components/FenixMicroViz";
 import { GUIDE_INTERACTIONS } from "../../data/guideInteractions";
 import { GUIDE_CATALOG_META } from "../../data/guideCatalogMeta";
 import { GUIDE_PROGRESS_STORAGE_KEY } from "../../components/GuideQuiz";
@@ -33,6 +34,7 @@ const deckItems: CatalogDeckItem[] = guides.map((g) => {
     audioUrl: inter?.audioUrl,
     audioTitle: inter?.audioTitle,
     audioScript: inter?.audioScript,
+    vizVariant: getGuideMicroViz(g.number),
     pills,
     missions: meta?.missions || ["legal", "tech"],
   };

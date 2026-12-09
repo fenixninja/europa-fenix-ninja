@@ -1,5 +1,9 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.4.0 — 2026-12-09
+- Ampliado `FenixMicroViz.tsx` a **19 micro-gráficos SVG únicos** (`sandbox-5`, `ce-seal`, `kill-switch`, `data-filter`, `transparency-eye`, `precision-curve`, `failsafe-dual`, `log-chain`, `fria-balance` + helper `getGuideMicroViz("01".."16")`) para que cada tarjeta de `/guias`, `/casos` y `/descargas` tenga su propia insignia visual temática (con pulso carmesí al sonar audio).
+- Diferenciación visual fuerte en `DownloadsVault.tsx` (`/descargas`): franja lateral de `3px` verde para `.XLSX` y carmesí para `.PDF`, insignia única por módulo y micro-barra proporcional al peso real (`size_kb`).
+
 ## v2.3.0 — 2026-12-09
 - Ampliada la librería `FenixMicroViz.tsx` con 5 nuevos micro-gráficos SVG tácticos (`timeline`, `pulse-wave`, `radar-mini`, `vault-stack`, `kernel-nodes`) y añadida la utilidad CSS `.fenix-reticle` (escuadras ópticas carmesí en hover/activo).
 - Nueva **Bóveda Interactiva** en `/descargas` (`DownloadsVault.tsx`): filtros instantáneos (`Todos`, `Checklists Excel`, `Ejemplo 05.01`, `PDF`), buscador en vivo, micro-viz `vault-stack`, focus timer y memoria local de descargas (`X/29` + sello verde `DESCARGADO`).

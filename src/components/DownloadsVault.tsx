@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Search, CheckCircle2, FileSpreadsheet, FileText, RotateCcw } from "lucide-react";
 import type { DownloadAsset } from "../data/downloads";
 import DownloadGate from "./DownloadGate";
-import FenixMicroViz from "./FenixMicroViz";
+import FenixMicroViz, { getGuideMicroViz } from "./FenixMicroViz";
 import { formatFocusTime, useFocusTimer } from "../lib/useFocusTimer";
 
 const DOWNLOADED_KEY = "fenix_downloaded_assets_v1";
@@ -168,11 +168,18 @@ export default function DownloadsVault({ assets }: Props) {
                   ? asset.guide_num.padStart(2, "0")
                   : "DOC";
 
+            const vizVariant = asset.kind === "example" ? "heatmap" : getGuideMicroViz(asset.guide_num);
+            const maxKb = isExcel ? 450 : 1500;
+            const sizePct = Math.max(12, Math.min(100, Math.round((asset.size_kb / maxKb) * 100)));
+            const sizeLabel = asset.size_kb >= 1024 ? `${(asset.size_kb / 1024).toFixed(1)} MB` : `${asset.size_kb} KB`;
+
             return (
               <div
                 key={asset.id}
                 data-active={isDone ? "true" : "false"}
-                className={`fenix-reticle relative overflow-hidden border p-5 flex flex-col justify-between gap-4 transition-all group ${
+                className={`fenix-reticle relative overflow-hidden border border-l-[3px] p-5 flex flex-col justify-between gap-4 transition-all group ${
+                  isExcel ? "border-l-green-500" : "border-l-crimson-600"
+                } ${
                   isDone
                     ? "border-green-600/50 bg-void-800"
                     : "border-neutral-800 bg-void-800 hover:border-crimson-600/70 hover:-translate-y-0.5"
@@ -201,32 +208,48 @@ export default function DownloadsVault({ assets }: Props) {
                     </h3>
                   </div>
 
-                  <FenixMicroViz variant="vault-stack" accent={isExcel ? "green" : "crimson"} />
+                  <FenixMicroViz variant={vizVariant} accent={isExcel ? "green" : "crimson"} />
                 </div>
 
-                <div className="pt-3 border-t border-neutral-900 flex items-center justify-between gap-2 relative z-10">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase">
-                    {isDone ? (
-                      <span className="inline-flex items-center gap-1 text-green-400 font-bold">
-                        <CheckCircle2 className="w-3.5 h-3.5" /> DESCARGADO
-                      </span>
-                    ) : isExcel ? (
-                      <span className="inline-flex items-center gap-1 text-neutral-500">
-                        <FileSpreadsheet className="w-3.5 h-3.5 text-green-500/70" /> .XLSX
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 text-neutral-500">
-                        <FileText className="w-3.5 h-3.5 text-crimson-500/80" /> .PDF
-                      </span>
-                    )}
-                  </span>
+                <div className="space-y-2.5 relative z-10">
+                  {/* Proportional File-Weight Micro-Bar */}
+                  <div className="flex items-center gap-2">
+                    <span className="text-[9px] font-mono uppercase text-neutral-500 shrink-0">
+                      {isExcel ? "HOJA .XLSX" : "DOC .PDF"}
+                    </span>
+                    <div className="flex-1 h-1 bg-void-900 overflow-hidden">
+                      <div
+                        className={isExcel ? "h-full bg-green-500/70" : "h-full bg-crimson-600/80"}
+                        style={{ width: `${sizePct}%` }}
+                      />
+                    </div>
+                    <span className="text-[9px] font-mono tabular-nums text-neutral-400 shrink-0">{sizeLabel}</span>
+                  </div>
 
-                  <div onClick={() => markDownloaded(asset.id)}>
-                    <DownloadGate
-                      assetId={asset.id}
-                      label={isExcel ? "Descargar Excel" : "Descargar PDF"}
-                      compact
-                    />
+                  <div className="pt-2.5 border-t border-neutral-900 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase">
+                      {isDone ? (
+                        <span className="inline-flex items-center gap-1 text-green-400 font-bold">
+                          <CheckCircle2 className="w-3.5 h-3.5" /> DESCARGADO
+                        </span>
+                      ) : isExcel ? (
+                        <span className="inline-flex items-center gap-1 text-green-400/80">
+                          <FileSpreadsheet className="w-3.5 h-3.5" /> EXCEL
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 text-crimson-400/80">
+                          <FileText className="w-3.5 h-3.5" /> PDF
+                        </span>
+                      )}
+                    </span>
+
+                    <div onClick={() => markDownloaded(asset.id)}>
+                      <DownloadGate
+                        assetId={asset.id}
+                        label={isExcel ? "Descargar Excel" : "Descargar PDF"}
+                        compact
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
