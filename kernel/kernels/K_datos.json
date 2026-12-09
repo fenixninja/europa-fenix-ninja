@@ -1,0 +1,17 @@
+{
+  "id": "K_datos",
+  "priority": 2,
+  "version": "1.0.0",
+  "I": [
+    "Toda fuente de datos debe generarse deterministamente con scripts/sync_content.py desde los .md y .xlsx oficiales.",
+    "Preservar la separación Dirección/Legal vs. Ingeniería/ML/DevOps y los Puntos Ciegos de cada guía."
+  ],
+  "R": [
+    { "id": "R-DAT-01", "description": "16 guías generadas en guides.json con secciones legal, técnica y puntos ciegos" },
+    { "id": "R-DAT-02", "description": "12 checklists en checklists.json con >=490 filas Autoeval MG y escala L1-L9 exacta" },
+    { "id": "R-DAT-03", "description": "Ejemplo 05.01 en risk_example.json con los 2 casos reales y escalas 5x5" },
+    { "id": "R-DAT-04", "description": "Guía maestra parseada en master_guide.json con puntos ciegos y lo ausente en checklists" }
+  ],
+  "P": ["scripts/sync_content.py", "src/data/generated/"],
+  "E": ["02-guia-practica-y-ejemplos-para-entender-el-reglamento-de-ia.md", "Ciberseguridad_Checklist.xlsx"]
+}

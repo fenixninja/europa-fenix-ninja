@@ -1,0 +1,23 @@
+{
+  "kernel_version": "1.0.0",
+  "marking": {
+    "P0_sources": 0,
+    "P1_bootstrapped": 1,
+    "P2_datos_ok": 0,
+    "P2_apariencia_ok": 0,
+    "P2_seguridad_ok": 0,
+    "P3_mvp_joined": 0,
+    "P4_interactive_ok": 0,
+    "P5_app_verified": 1
+  },
+  "fired": [
+    "t0_bootstrap_ingest",
+    "t1a_datos_content",
+    "t1b_apariencia_ui",
+    "t1c_seguridad_gate",
+    "t2_join_mvp",
+    "t3_interactive_suite",
+    "t4_verify_release"
+  ],
+  "last_updated": "2026-12-09T11:37:21.074153+00:00"
+}

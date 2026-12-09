@@ -1,0 +1,62 @@
+{
+  "not_in_checklists": [
+    {
+      "title": "Reclasificación automática a Proveedor",
+      "detail": "Poner tu marca, hacer una **modificación sustancial** o **cambiar la finalidad prevista** de un sistema (incluso GPAI o de bajo riesgo) hacia alto riesgo convierte al *deployer*/distribuidor/importador en **proveedor legal con todas sus cargas**."
+    },
+    {
+      "title": "EIDF / FRIA (Evaluación de Impacto en Derechos Fundamentales)",
+      "detail": "Obligatoria antes del despliegue para sector público, servicios públicos privados, *scoring* crediticio y seguros de vida/salud (se notifica a AESIA)."
+    },
+    {
+      "title": "Biometría 1:1 vs. 1:N",
+      "detail": "La verificación/autenticación (1:1) **no** es alto riesgo; la identificación remota (1:N) **sí**, y exige doble verificación humana y logs extra obligatorios."
+    },
+    {
+      "title": "Jerarquía RGPD para sesgos (Art. 4 bis)",
+      "detail": "Obliga a usar primero datos sintéticos o anonimizados; solo si la anonimización afecta *significativamente* al sesgo se permite seudonimizar (justificado en RAT y borrado tras corregir). No utilizable en el sandbox hasta el **2 de agosto de 2026**."
+    },
+    {
+      "title": "Exención parcial en entidades financieras",
+      "detail": "Su gobernanza sectorial cubre el SGC, **salvo** gestión de riesgos (17.1.g), vigilancia poscomercialización (17.1.h) e incidentes graves (17.1.i)."
+    },
+    {
+      "title": "Ventanilla única de incidentes (ENISA / NIS2 art. 23a)",
+      "detail": "La AVM reenvía la notificación al punto único europeo para evitar duplicar reportes con NIS2, RGPD, DORA, CRA o eIDAS."
+    },
+    {
+      "title": "Prácticas concretas omitidas en los Excel",
+      "detail": "Modo de **\"error forzado\"** (solo en formación/pruebas), **segregación de equipos** (desarrollo vs. QA, y DPD independiente sin rol operativo), **diagramas C4/UML + vídeo** del HMI, y **depósito ante notario** de credenciales para garantizar 10 años de acceso ante quiebra."
+    }
+  ],
+  "blind_spots": [
+    {
+      "title": "Sin normas armonizadas publicadas",
+      "detail": "`prEN 18228`, `18229-1/2`, `18285` y `18286` siguen en desarrollo. Sin ellas no hay presunción de conformidad y la biometría (Anexo III.1) queda bloqueada en **Organismo Notificado obligatorio** (cuya designación española depende aún del *Proyecto de Ley Orgánica*)."
+    },
+    {
+      "title": "Cero umbrales numéricos objetivos",
+      "detail": "No se fija precisión mínima, fórmula objetiva para el apetito al riesgo, ni el *delta* máximo de sesgo. Tampoco resuelven los **conflictos matemáticos entre métricas de equidad incompatibles**."
+    },
+    {
+      "title": "Gran punto ciego en LLMs, IA Generativa, RAG y APIs de terceros",
+      "detail": "La Guía 08 **omite el Art. 50** (chatbots, *deep fakes*, marcado de contenido sintético). La Guía 11 cita `OWASP LLM Top 10` pero **no desarrolla controles para *prompt injection*, *jailbreaking* ni envenenamiento de RAG**. No existe guía ni checklist para **GPAI**, ni solución operativa cuando consumes una **API externa de un tercero** que actualiza su modelo sin aviso ni pruebas comparativas pre-post."
+    },
+    {
+      "title": "Conflictos abiertos con el RGPD",
+      "detail": "Conservar logs 6 meses con datos personales/biométricos choca con minimización y supresión (Art. 17 RGPD); la Guía 07 pide evaluar si un dato borrado puede extraerse del modelo, pero **no aporta técnicas** (*machine unlearning*)."
+    },
+    {
+      "title": "Tensión Explicabilidad vs. Seguridad y PI",
+      "detail": "Explicar demasiado (Guía 08) abre vectores de extracción, inversión y envenenamiento (Guías 08 y 11), sin protocolo para fijar el equilibrio."
+    },
+    {
+      "title": "Fricciones operativas ignoradas",
+      "detail": "Fatiga de alerta y *rubber-stamping* en HITL de alto volumen; imposibilidad de recoger telemetría continua en despliegues *on-premise* sin acceso del proveedor; ausencia de costes/tiempos reales de Organismos Notificados y de cifras de multas del Art. 99."
+    },
+    {
+      "title": "Desfases menores",
+      "detail": "Guía 16 sigue en v1.1 (30/06/2026) sin adaptar al Ómnibus Digital, y la Guía 01 contiene una errata menor de fecha GPAI (`2 agosto 2025` tras `2 agosto 2026`)."
+    }
+  ]
+}

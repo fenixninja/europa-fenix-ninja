@@ -1,0 +1,18 @@
+{
+  "id": "K_apariencia",
+  "priority": 3,
+  "version": "1.0.0",
+  "I": [
+    "Replicar la paleta de unicorns_tamers-privado (#0F0F0F, #F25C1F, #C0392B, #32C6C0, #F2F2F0) y fuentes Ethnocentric + Cinderblock.",
+    "Usar tipografía sans-serif limpia en texto largo de guías para mantener legibilidad AAA.",
+    "Incluir efectos glitch en CTA principal, glow naranja en tarjetas y estética cyber-industrial coherente con fenix.ninja."
+  ],
+  "R": [
+    { "id": "R-UI-01", "description": "tokens.css con paleta exacta y @font-face Ethnocentric y Cinderblock" },
+    { "id": "R-UI-02", "description": "Fuentes locales y logos fenix presentes en public/fonts y public/images" },
+    { "id": "R-UI-03", "description": "Páginas core (Home, Guías duales, Puntos Ciegos, Casos, Descargas, Sobre Mí)" },
+    { "id": "R-UI-04", "description": "Suite interactiva completa (Clasificador, 12 Checklists, Matriz Art. 9, Plazos)" }
+  ],
+  "P": ["src/styles/tokens.css", "src/layouts/BaseLayout.astro", "public/fonts/", "public/images/"],
+  "E": ["unicorns_tamers-privado/colors.md", "unicorns_tamers-privado/styles.css"]
+}

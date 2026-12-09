@@ -1,0 +1,106 @@
+{
+  "version": "1.0.0",
+  "hierarchy": ["K_seguridad", "K_datos", "K_apariencia", "K_estatico"],
+  "places": [
+    "P0_sources",
+    "P1_bootstrapped",
+    "P2_datos_ok",
+    "P2_apariencia_ok",
+    "P2_seguridad_ok",
+    "P3_mvp_joined",
+    "P4_interactive_ok",
+    "P5_app_verified"
+  ],
+  "initial_marking": {
+    "P0_sources": 1,
+    "P1_bootstrapped": 0,
+    "P2_datos_ok": 0,
+    "P2_apariencia_ok": 0,
+    "P2_seguridad_ok": 0,
+    "P3_mvp_joined": 0,
+    "P4_interactive_ok": 0,
+    "P5_app_verified": 0
+  },
+  "transitions": {
+    "t0_bootstrap_ingest": {
+      "description": "Scaffold Astro+React+Tailwind, extraer fuentes/logos de unicorns_tamers e ingerir 16 .md + 12 .xlsx + 05.01",
+      "inputs": ["P0_sources"],
+      "outputs": ["P1_bootstrapped"],
+      "rollback_to": "P0_sources",
+      "kernels": ["K_datos", "K_apariencia"],
+      "checks": ["R-DAT-01", "R-DAT-02", "R-DAT-03", "R-DAT-04", "R-UI-01", "R-UI-02"],
+      "context_files": [
+        "AGENTS.md",
+        "docs/ARQUITECTURA.md",
+        "kernel/kernels/K_datos.json",
+        "kernel/kernels/K_apariencia.json"
+      ]
+    },
+    "t1a_datos_content": {
+      "description": "Rama Datos/Contenido: páginas de 16 guías con switch Legal/Tech, Puntos Ciegos y 5 Casos Patrón",
+      "inputs": ["P1_bootstrapped"],
+      "outputs": ["P2_datos_ok"],
+      "rollback_to": "P1_bootstrapped",
+      "preserve_inputs": true,
+      "kernels": ["K_datos"],
+      "checks": ["R-DAT-01", "R-DAT-04"],
+      "context_files": ["kernel/kernels/K_datos.json", "src/data/generated/guides.json"]
+    },
+    "t1b_apariencia_ui": {
+      "description": "Rama Apariencia: BaseLayout, Home, Línea Temporal 2025-2030, Sobre Mí y sistema visual unicorns_tamers",
+      "inputs": ["P1_bootstrapped"],
+      "outputs": ["P2_apariencia_ok"],
+      "rollback_to": "P1_bootstrapped",
+      "preserve_inputs": true,
+      "kernels": ["K_apariencia"],
+      "checks": ["R-UI-01", "R-UI-02", "R-UI-03"],
+      "context_files": ["kernel/kernels/K_apariencia.json", "src/styles/tokens.css"]
+    },
+    "t1c_seguridad_gate": {
+      "description": "Rama Seguridad: DownloadGate desacoplado (open/auth), 29 descargables verificados, CC-BY 4.0 y privacidad",
+      "inputs": ["P1_bootstrapped"],
+      "outputs": ["P2_seguridad_ok"],
+      "rollback_to": "P1_bootstrapped",
+      "preserve_inputs": true,
+      "kernels": ["K_seguridad"],
+      "checks": ["R-SEC-01", "R-SEC-02", "R-SEC-03", "R-SEC-04"],
+      "context_files": ["kernel/kernels/K_seguridad.json", "docs/ARQUITECTURA.md"]
+    },
+    "t2_join_mvp": {
+      "description": "Puerta Join MVP: sincronización de ramas Datos + Apariencia + Seguridad",
+      "inputs": ["P2_datos_ok", "P2_apariencia_ok", "P2_seguridad_ok"],
+      "outputs": ["P3_mvp_joined"],
+      "rollback_to": "P1_bootstrapped",
+      "kernels": ["K_seguridad", "K_datos", "K_apariencia"],
+      "checks": ["R-SEC-01", "R-SEC-02", "R-DAT-01", "R-UI-03"],
+      "context_files": ["AGENTS.md", "docs/KERNEL_Y_TRAZABILIDAD.md"]
+    },
+    "t3_interactive_suite": {
+      "description": "Suite Interactiva: Clasificador RIA, Autoevaluador 12 Checklists L1-L9, Simulador Matriz Art. 9 y Calculadora de Plazos",
+      "inputs": ["P3_mvp_joined"],
+      "outputs": ["P4_interactive_ok"],
+      "rollback_to": "P3_mvp_joined",
+      "kernels": ["K_seguridad", "K_datos", "K_apariencia"],
+      "checks": ["R-UI-04", "R-SEC-03", "R-DAT-02", "R-DAT-03"],
+      "context_files": [
+        "kernel/kernels/K_seguridad.json",
+        "kernel/kernels/K_datos.json",
+        "kernel/kernels/K_apariencia.json"
+      ]
+    },
+    "t4_verify_release": {
+      "description": "Verificación final de completitud (∀r ∈ R : ok), build estático GitHub Pages y auditoría de enlaces y SEO",
+      "inputs": ["P4_interactive_ok"],
+      "outputs": ["P5_app_verified"],
+      "rollback_to": "P4_interactive_ok",
+      "kernels": ["K_seguridad", "K_datos", "K_apariencia", "K_estatico"],
+      "checks": [
+        "R-SEC-01", "R-SEC-02", "R-SEC-03", "R-SEC-04",
+        "R-DAT-01", "R-DAT-02", "R-DAT-03", "R-DAT-04",
+        "R-UI-01", "R-UI-02", "R-UI-03", "R-UI-04",
+        "R-STA-01", "R-STA-02", "R-STA-03", "R-STA-04"
+      ],
+      "context_files": ["AGENTS.md", "docs/DESPLIEGUE_GITHUB_PAGES.md"]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DeadlinesCalculator from "../../components/tools/DeadlinesCalculator";
+---
+
+<BaseLayout
+  title="Calculadora de Plazos de Incidentes Graves (Art. 73) y Retención"
+  description="Calcula plazos legales de notificación de incidentes graves (2, 10 o 15 días) y retención obligatoria de logs (6 meses) y documentación técnica (10 años)."
+>
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <header class="max-w-3xl">
+      <span class="text-xs font-mono uppercase tracking-widest text-[#32C6C0]">
+        Arts. 12, 18, 19, 26.6 y 73 · Guías 12, 14 y 15
+      </span>
+      <h1 class="font-brand text-2xl sm:text-3xl text-[#F2F2F0] mt-2">
+        Calculadora de <span class="text-[#F25C1F]">Plazos e Incidentes</span>
+      </h1>
+      <p class="text-sm text-[#F2F2F0]/75 mt-2">
+        Verifica al instante tus fechas límite legales de notificación ante AESIA / ENISA y retención mínima de
+        evidencias.
+      </p>
+    </header>
+    <DeadlinesCalculator client:load />
+  </section>
+</BaseLayout>

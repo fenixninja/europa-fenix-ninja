@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import guides from "../../data/generated/guides.json";
+
+const categories = Array.from(new Set(guides.map((g) => g.category)));
+---
+
+<BaseLayout
+  title="Las 16 Guías del Reglamento de IA (Vista Legal y Técnica)"
+  description="Catálogo completo de las 16 guías AESIA/SEDIA sobre el Reglamento de IA de la UE, estructuradas con vista dual Dirección/Legal e Ingeniería/ML y puntos ciegos."
+>
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+    <div class="max-w-3xl mb-10">
+      <span class="text-xs font-mono uppercase tracking-widest text-[#F25C1F]">
+        ~788 páginas destiladas · Vista dual interactiva
+      </span>
+      <h1 class="font-brand text-2xl sm:text-4xl text-[#F2F2F0] mt-2">
+        Las 16 Guías del <span class="text-[#F25C1F]">EU AI Act</span>
+      </h1>
+      <p class="text-sm sm:text-base text-[#F2F2F0]/75 mt-3 leading-relaxed">
+        Cada guía incorpora un selector instantáneo para leerla desde el punto de vista de
+        <strong class="text-[#F25C1F]">Dirección / Legal / Compliance</strong> o de
+        <strong class="text-[#32C6C0]">Ingeniería / ML / DevOps</strong>, además de destacar lo que los checklists
+        oficiales omiten.
+      </p>
+    </div>
+
+    <div class="space-y-12">
+      {categories.map((cat) => {
+        const items = guides.filter((g) => g.category === cat);
+        return (
+          <div>
+            <h2 class="font-brand text-sm uppercase tracking-wider text-[#32C6C0] mb-4 pb-2 border-b border-white/10">
+              {cat}
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {items.map((g) => (
+                <a href={`/guias/${g.slug}`} class="card-cyber p-5 flex flex-col justify-between group">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="font-brand text-xs px-2.5 py-1 rounded bg-[#F25C1F]/15 text-[#F25C1F]">
+                        GUÍA {g.number}
+                      </span>
+                      {g.checklist_id ? (
+                        <span class="text-[11px] font-mono text-[#32C6C0]">+ Checklist Web</span>
+                      ) : (
+                        <span class="text-[11px] font-mono text-[#F2F2F0]/45">Transversal</span>
+                      )}
+                    </div>
+                    <h3 class="text-base font-bold text-[#F2F2F0] group-hover:text-[#F25C1F] transition-colors mb-2">
+                      {g.title}
+                    </h3>
+                    <p class="text-xs text-[#F2F2F0]/65 line-clamp-2">
+                      {g.meta["Artículos y anexos cubiertos"] || g.meta["Marco normativo"] || "Reglamento (UE) 2024/1689"}
+                    </p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                    <span class="text-[#F2F2F0]/60">Legal + Ingeniería</span>
+                    <span class="text-[#F25C1F] font-semibold">Leer guía →</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

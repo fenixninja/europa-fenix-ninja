@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RIAClassifier from "../../components/tools/RIAClassifier";
+---
+
+<BaseLayout
+  title="Clasificador de Riesgo y Rol del EU AI Act"
+  description="Wizard interactivo para clasificar tu sistema de IA según el Reglamento (UE) 2024/1689: exclusiones Art. 2, reclasificación a Proveedor, Alto Riesgo y EIDF/FRIA."
+>
+  <section class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <header>
+      <span class="text-xs font-mono uppercase tracking-widest text-[#F25C1F]">
+        Diagnóstico interactivo · 100% privado en cliente
+      </span>
+      <h1 class="font-brand text-2xl sm:text-3xl text-[#F2F2F0] mt-2">
+        Clasificador de Riesgo y Rol <span class="text-[#F25C1F]">RIA</span>
+      </h1>
+      <p class="text-sm text-[#F2F2F0]/75 mt-2">
+        Responde en 2 minutos para saber qué régimen legal, plazos y evaluaciones de conformidad aplican a tu sistema.
+      </p>
+    </header>
+    <RIAClassifier client:load />
+  </section>
+</BaseLayout>

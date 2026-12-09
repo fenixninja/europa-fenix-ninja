@@ -1,0 +1,271 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import masterGuide from "../data/generated/master_guide.json";
+import guides from "../data/generated/guides.json";
+
+const timeline = [
+  {
+    date: "Feb. 2025",
+    badge: "EN VIGOR",
+    color: "#EF4444",
+    title: "Prácticas Prohibidas (Art. 5)",
+    desc: "Manipulación subliminal, explotación de vulnerabilidades, social scoring y biometría remota en tiempo real en espacios públicos (salvo excepciones estrictas).",
+  },
+  {
+    date: "Ago. / Dic. 2026",
+    badge: "ACTIVO",
+    color: "#F25C1F",
+    title: "Transparencia Art. 50 & Sandbox",
+    desc: "Obligaciones de transparencia para chatbots, deepfakes y contenido sintético, más habilitación del Art. 4 bis en sandbox para corrección de sesgos.",
+  },
+  {
+    date: "Dic. 2027",
+    badge: "HITO CRÍTICO",
+    color: "#F25C1F",
+    title: "Alto Riesgo — Anexo III",
+    desc: "Biometría 1:N, infraestructuras críticas, educación, empleo/RRHH, crédito/seguros, fuerzas del orden, migración y justicia. Aplicación plena de los 12 checklists.",
+  },
+  {
+    date: "Ago. 2028",
+    badge: "SECTORIAL",
+    color: "#32C6C0",
+    title: "Alto Riesgo — Anexo I.A",
+    desc: "Sistemas de IA integrados en productos con legislación armonizada UE (sanitarios, automoción, maquinaria, juguetes, ascensores).",
+  },
+  {
+    date: "Ago. 2030",
+    badge: "SECTOR PÚBLICO",
+    color: "#32C6C0",
+    title: "Sistemas Públicos Heredados",
+    desc: "Fecha límite de adaptación para sistemas de alto riesgo de autoridades públicas que ya estaban en uso antes de la entrada en aplicación.",
+  },
+];
+
+const tools = [
+  {
+    href: "/herramientas/clasificador",
+    tag: "WIZARD · 2 MIN",
+    title: "Clasificador de Riesgo y Rol RIA",
+    desc: "Descubre si estás excluido (Art. 2), si te has reclasificado como Proveedor legal, tu nivel de riesgo y si necesitas EIDF/FRIA u Organismo Notificado.",
+    accent: "orange",
+  },
+  {
+    href: "/herramientas/checklists",
+    tag: "12 CHECKLISTS · 508 MEDIDAS",
+    title: "Autoevaluador Web L1–L9",
+    desc: "Evalúa tu madurez directamente en el navegador con las 508 medidas oficiales, visualiza tu Plan de Adaptación y exporta el informe sin enviar datos fuera.",
+    accent: "turquoise",
+  },
+  {
+    href: "/herramientas/matriz-riesgos",
+    tag: "ART. 9 · EJEMPLO 05.01",
+    title: "Simulador de Matriz de Riesgos",
+    desc: "Precargado con los 2 casos oficiales de AESIA (Promoción laboral y Bomba de insulina). Ajusta Impacto × Probabilidad y mide riesgo inherente vs. residual.",
+    accent: "orange",
+  },
+  {
+    href: "/herramientas/plazos",
+    tag: "ART. 12, 18 Y 73",
+    title: "Calculadora de Plazos e Incidentes",
+    desc: "Calcula al instante tus plazos de notificación de incidentes graves (2, 10 o 15 días), retención mínima de logs (6 meses) y documentación técnica (10 años).",
+    accent: "turquoise",
+  },
+];
+---
+
+<BaseLayout title="Reglamento de IA (EU AI Act) Práctico e Interactivo — europa.fenix.ninja">
+  <!-- HERO -->
+  <section class="relative overflow-hidden border-b border-[#F25C1F]/20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#F25C1F]/40 bg-[#F25C1F]/10 px-3.5 py-1.5 text-xs font-mono text-[#F25C1F]">
+            <span class="h-2 w-2 rounded-full bg-[#F25C1F] animate-pulse"></span>
+            REGLAMENTO (UE) 2024/1689 · GUÍAS AESIA v2.0 + ÓMNIBUS DIGITAL
+          </div>
+
+          <h1 class="font-brand text-2xl sm:text-4xl lg:text-5xl leading-tight tracking-tight text-[#F2F2F0]">
+            DOMINA EL <span class="text-gradient-fire">EU AI ACT</span><br />
+            DESDE LA INGENIERÍA Y EL COMPLIANCE
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#F2F2F0]/80 max-w-2xl leading-relaxed">
+            He destilado las <strong class="text-[#F2F2F0]">788 páginas de las 16 guías oficiales</strong> y los
+            <strong class="text-[#F2F2F0]">12 checklists de autoevaluación</strong> en una plataforma interactiva
+            con vista dual (<span class="text-[#F25C1F]">Dirección/Legal</span> vs.{" "}
+            <span class="text-[#32C6C0]">Ingeniería/ML</span>), herramientas 100% privadas en tu navegador y los
+            <strong class="text-[#F2F2F0]">puntos ciegos reales</strong> que nadie cuenta.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="/herramientas/clasificador" class="glitch-btn px-6 py-3.5 text-sm uppercase">
+              <span class="glitch-label">Clasificar mi sistema IA</span>
+            </a>
+            <a
+              href="/herramientas/checklists"
+              class="inline-flex items-center gap-2 rounded-lg border border-[#32C6C0]/50 bg-[#32C6C0]/10 px-6 py-3.5 text-sm font-semibold text-[#32C6C0] hover:bg-[#32C6C0] hover:text-[#0F0F0F] transition-colors"
+            >
+              Abrir los 12 Checklists Web
+            </a>
+            <a
+              href="/puntos-ciegos"
+              class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3.5 text-sm font-semibold text-[#F2F2F0]/90 hover:border-[#F25C1F]/60 transition-colors"
+            >
+              Ver Puntos Ciegos (LLMs / RAG)
+            </a>
+          </div>
+        </div>
+
+        <!-- Stats Panel -->
+        <div class="lg:col-span-4">
+          <div class="card-cyber p-6 space-y-4">
+            <div class="flex items-center gap-3 pb-3 border-b border-white/10">
+              <img src="/images/fenix_poligon_color.png" alt="fenix.ninja" class="h-10 w-10" />
+              <div>
+                <div class="font-brand text-xs text-[#F25C1F]">RADAR DE CUMPLIMIENTO</div>
+                <div class="text-xs text-[#F2F2F0]/65">Base oficial verificada · 100% client-side</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-[#0F0F0F] border border-white/10 p-3.5">
+                <div class="font-brand text-2xl text-[#F25C1F]">{guides.length}</div>
+                <div class="text-xs text-[#F2F2F0]/70 mt-1">Guías con vista Legal + Tech</div>
+              </div>
+              <div class="rounded-xl bg-[#0F0F0F] border border-white/10 p-3.5">
+                <div class="font-brand text-2xl text-[#32C6C0]">508</div>
+                <div class="text-xs text-[#F2F2F0]/70 mt-1">Medidas Guía evaluables L1–L9</div>
+              </div>
+              <div class="rounded-xl bg-[#0F0F0F] border border-white/10 p-3.5">
+                <div class="font-brand text-2xl text-[#F2F2F0]">29</div>
+                <div class="text-xs text-[#F2F2F0]/70 mt-1">PDFs y Excel descargables</div>
+              </div>
+              <div class="rounded-xl bg-[#0F0F0F] border border-white/10 p-3.5">
+                <div class="font-brand text-2xl text-[#2ECC71]">0%</div>
+                <div class="text-xs text-[#F2F2F0]/70 mt-1">Datos enviados a terceros</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUITE INTERACTIVA -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-[#F25C1F]">Aplica el reglamento hoy</span>
+        <h2 class="font-brand text-xl sm:text-2xl text-[#F2F2F0] mt-1">Suite Interactiva de Autodiagnóstico</h2>
+      </div>
+      <a href="/herramientas" class="text-sm font-semibold text-[#32C6C0] hover:underline">
+        Ver todas las herramientas →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {tools.map((t) => (
+        <a href={t.href} class={`${t.accent === "orange" ? "card-cyber" : "card-turquoise"} p-6 block group`}>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span
+              class={`text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md ${
+                t.accent === "orange"
+                  ? "bg-[#F25C1F]/15 text-[#F25C1F]"
+                  : "bg-[#32C6C0]/15 text-[#32C6C0]"
+              }`}
+            >
+              {t.tag}
+            </span>
+            <span class="text-xs text-[#F2F2F0]/50 group-hover:text-[#F2F2F0] transition-colors">Abrir →</span>
+          </div>
+          <h3 class="text-lg font-bold text-[#F2F2F0] mb-2 group-hover:text-[#F25C1F] transition-colors">{t.title}</h3>
+          <p class="text-sm text-[#F2F2F0]/75 leading-relaxed">{t.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- TIMELINE 2025-2030 -->
+  <section class="border-y border-white/10 bg-[#0B0B0B] py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-[#32C6C0]">Calendario de aplicación</span>
+        <h2 class="font-brand text-xl sm:text-2xl text-[#F2F2F0] mt-1">Línea Temporal del RIA (2025 – 2030)</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        {timeline.map((item) => (
+          <div class="rounded-xl border border-white/10 bg-[#141414] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-brand text-sm text-[#F2F2F0]">{item.date}</span>
+                <span
+                  class="text-[10px] font-mono font-bold px-2 py-0.5 rounded"
+                  style={`background:${item.color}22;color:${item.color};border:1px solid ${item.color}55`}
+                >
+                  {item.badge}
+                </span>
+              </div>
+              <h3 class="text-sm font-bold text-[#F2F2F0] mb-2">{item.title}</h3>
+              <p class="text-xs text-[#F2F2F0]/70 leading-relaxed">{item.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PUNTOS CIEGOS TEASER -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+    <div class="rounded-2xl border border-[#C0392B]/40 bg-gradient-to-br from-[#C0392B]/12 via-[#141414] to-[#0F0F0F] p-6 sm:p-10">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-[#EF4444]">
+            Lo que los checklists oficiales NO resuelven
+          </span>
+          <h2 class="font-brand text-xl sm:text-2xl text-[#F2F2F0] mt-1">
+            Puntos Ciegos Críticos del EU AI Act en Producción
+          </h2>
+        </div>
+        <a href="/puntos-ciegos" class="glitch-btn px-5 py-3 text-xs uppercase shrink-0">
+          <span class="glitch-label">Leer análisis completo</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {masterGuide.blind_spots.slice(0, 3).map((b, idx) => (
+          <div class="rounded-xl border border-white/10 bg-[#0F0F0F]/90 p-5">
+            <div class="text-xs font-mono text-[#F25C1F] mb-2">PUNTO CIEGO 0{idx + 1}</div>
+            <h3 class="text-sm font-bold text-[#F2F2F0] mb-2">{b.title}</h3>
+            <p class="text-xs text-[#F2F2F0]/70 leading-relaxed line-clamp-4">{b.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA MARCA PERSONAL -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-8">
+    <div class="card-cyber p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <span class="text-xs font-mono uppercase tracking-widest text-[#32C6C0]">fenix.ninja · Marca Personal</span>
+        <h2 class="font-brand text-xl sm:text-2xl text-[#F2F2F0] mt-1">
+          ¿Construyes o despliegas IA en Europa y quieres aterrizar esto en arquitectura real?
+        </h2>
+        <p class="text-sm text-[#F2F2F0]/75 mt-2 leading-relaxed">
+          Conecto la ingeniería de software determinista (arquitectura con Kernels, MLOps, LLMs/RAG) con los
+          requisitos técnicos y legales del RIA para que el cumplimiento sea código verificable y no burocracia.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="/sobre-mi" class="glitch-btn px-6 py-3 text-xs uppercase">
+          <span class="glitch-label">Conocer mi enfoque</span>
+        </a>
+        <a
+          href="/descargas"
+          class="rounded-lg border border-white/20 px-5 py-3 text-xs font-semibold uppercase tracking-wider hover:border-[#F25C1F]"
+        >
+          Ir a Descargas (29)
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

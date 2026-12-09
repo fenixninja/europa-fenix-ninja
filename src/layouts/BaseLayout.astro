@@ -1,0 +1,200 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const {
+  title,
+  description = "Guía práctica, herramientas interactivas y checklists del Reglamento de IA de la UE (RIA / EU AI Act) para equipos de negocio, legal e ingeniería — por fenix.ninja.",
+  currentPath = Astro.url.pathname,
+} = Astro.props;
+
+const fullTitle = title.includes("fenix.ninja") ? title : `${title} | europa.fenix.ninja`;
+
+const navLinks = [
+  { href: "/", label: "Inicio" },
+  { href: "/guias", label: "Guías (16)" },
+  { href: "/herramientas", label: "Herramientas" },
+  { href: "/puntos-ciegos", label: "Puntos Ciegos" },
+  { href: "/casos", label: "Casos" },
+  { href: "/descargas", label: "Descargas" },
+  { href: "/sobre-mi", label: "fenix.ninja" },
+];
+
+function isActive(href: string, path: string): boolean {
+  if (href === "/") return path === "/" || path === "";
+  return path.startsWith(href);
+}
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="fenix.ninja" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="europa.fenix.ninja" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`https://europa.fenix.ninja${currentPath}`} />
+    <meta property="og:image" content="https://europa.fenix.ninja/images/logo_fenix_llmas-bg.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+  </head>
+  <body class="min-h-screen flex flex-col text-[#F2F2F0]">
+    <!-- Navbar fija con blur heredada de unicorns_tamers -->
+    <header class="sticky top-0 z-40 border-b border-[#F25C1F]/25 bg-[#0F0F0F]/92 backdrop-blur-md">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between gap-4">
+          <a href="/" class="flex items-center gap-3 group">
+            <img
+              src="/images/fenix_poligon_color.png"
+              alt="Logo fenix.ninja"
+              class="h-9 w-9 object-contain transition-transform group-hover:scale-110"
+            />
+            <div class="leading-tight">
+              <span class="font-brand text-xs sm:text-sm tracking-wider text-[#F2F2F0] block">
+                EUROPA.<span class="text-[#F25C1F]">FENIX</span>.NINJA
+              </span>
+              <span class="text-[10px] uppercase tracking-widest text-[#32C6C0] block">
+                EU AI Act · Ingeniería & Compliance
+              </span>
+            </div>
+          </a>
+
+          <!-- Desktop Nav -->
+          <nav class="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
+            {navLinks.map((link) => {
+              const active = isActive(link.href, currentPath);
+              return (
+                <a
+                  href={link.href}
+                  class={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    active
+                      ? "bg-[#F25C1F]/15 text-[#F25C1F] border border-[#F25C1F]/35"
+                      : "text-[#F2F2F0]/80 hover:text-[#F2F2F0] hover:bg-white/5"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div class="hidden sm:flex items-center gap-3">
+            <a href="/herramientas/clasificador" class="glitch-btn px-4 py-2 text-xs uppercase">
+              <span class="glitch-label">Diagnosticar IA</span>
+            </a>
+          </div>
+
+          <!-- Mobile menu button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="lg:hidden inline-flex items-center justify-center rounded-lg border border-[#F25C1F]/35 p-2 text-[#F2F2F0] hover:bg-[#F25C1F]/15"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-[#F25C1F]/20 bg-[#0F0F0F] px-4 py-3 space-y-1">
+        {navLinks.map((link) => {
+          const active = isActive(link.href, currentPath);
+          return (
+            <a
+              href={link.href}
+              class={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
+                active ? "bg-[#F25C1F]/15 text-[#F25C1F]" : "text-[#F2F2F0]/85 hover:bg-white/5"
+              }`}
+            >
+              {link.label}
+            </a>
+          );
+        })}
+        <a href="/herramientas/clasificador" class="glitch-btn w-full py-2.5 mt-2 text-xs uppercase">
+          <span class="glitch-label">Diagnosticar mi sistema de IA</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-20 border-t border-[#F25C1F]/25 bg-[#0A0A0A]">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <img src="/images/fenix_poligon_color.png" alt="fenix.ninja" class="h-8 w-8" />
+              <span class="font-brand text-sm text-[#F2F2F0]">
+                EUROPA.<span class="text-[#F25C1F]">FENIX</span>.NINJA
+              </span>
+            </div>
+            <p class="text-sm text-[#F2F2F0]/70 leading-relaxed">
+              Guía práctica, autodiagnóstico interactivo y análisis crítico del Reglamento de IA de la UE (RIA / EU AI Act).
+              Herramientas 100% privadas en tu navegador.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-brand text-xs uppercase tracking-wider text-[#F25C1F] mb-3">Navegación</h3>
+            <ul class="space-y-2 text-sm text-[#F2F2F0]/75">
+              <li><a href="/guias" class="hover:text-[#F25C1F] transition-colors">Las 16 Guías (Vista Legal / Tech)</a></li>
+              <li><a href="/herramientas/clasificador" class="hover:text-[#F25C1F] transition-colors">Clasificador de Riesgo y Rol RIA</a></li>
+              <li><a href="/herramientas/checklists" class="hover:text-[#F25C1F] transition-colors">Autoevaluador de los 12 Checklists</a></li>
+              <li><a href="/herramientas/matriz-riesgos" class="hover:text-[#F25C1F] transition-colors">Simulador de Matriz de Riesgos Art. 9</a></li>
+              <li><a href="/puntos-ciegos" class="hover:text-[#F25C1F] transition-colors">Puntos Ciegos: LLMs, RAG y RGPD</a></li>
+              <li><a href="/descargas" class="hover:text-[#F25C1F] transition-colors">Centro de Descargas (PDF + Excel)</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-brand text-xs uppercase tracking-wider text-[#32C6C0] mb-3">Licencia y Atribución</h3>
+            <p class="text-xs text-[#F2F2F0]/65 leading-relaxed mb-3">
+              Las 16 guías oficiales, los 12 checklists Excel y el ejemplo 05.01 son obra de la
+              <strong class="text-[#F2F2F0]">AESIA / SEDIA (Ministerio para la Transformación Digital y de la Función Pública)</strong>,
+              publicados bajo licencia <strong class="text-[#F2F2F0]">Creative Commons Atribución 4.0 Internacional (CC-BY 4.0)</strong>.
+              El análisis crítico, la síntesis dual Legal/Ingeniería y las herramientas interactivas son elaboración propia de
+              <a href="https://fenix.ninja" target="_blank" rel="noopener noreferrer" class="text-[#F25C1F] hover:underline">fenix.ninja</a>.
+            </p>
+            <p class="text-[11px] font-mono text-[#F2F2F0]/45">
+              Construido bajo arquitectura determinista Kernel Engine · 100% estático.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      if (btn && menu) {
+        btn.addEventListener("click", () => {
+          const open = menu.classList.toggle("hidden") === false;
+          btn.setAttribute("aria-expanded", String(open));
+        });
+      }
+    </script>
+  </body>
+</html>

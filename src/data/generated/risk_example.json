@@ -1,0 +1,222 @@
+{
+  "download_id": "xlsx-ejemplo-05-01",
+  "impact_scales": [
+    {
+      "score": 1,
+      "level": "Insignificante",
+      "general": "Repercusión mínima, sin consecuencias negativas o fácilmente asumibles.",
+      "safety": "Incidentes sin lesiones o con necesidad de primeros auxilios básicos.",
+      "fundamental_rights": "Afectación muy leve y temporal de un derecho, sin consecuencias prácticas.",
+      "health": "Molestias leves, sin necesidad de atención médica."
+    },
+    {
+      "score": 2,
+      "level": "Menor",
+      "general": "Consecuencias leves que se pueden gestionar con recursos internos.",
+      "safety": "Lesiones leves que requieren atención médica pero sin baja laboral.",
+      "fundamental_rights": "Limitación temporal de un derecho fundamental con impacto limitado.",
+      "health": "Enfermedad o lesión leve que requiere atención médica y posible baja de corta duración."
+    },
+    {
+      "score": 3,
+      "level": "Moderado",
+      "general": "Daño notable que requiere una acción específica y recursos dedicados para su mitigación.",
+      "safety": "Lesiones que provocan una incapacidad temporal o baja laboral prolongada.",
+      "fundamental_rights": "Vulneración de un derecho fundamental que causa un perjuicio evidente y requiere rectificación.",
+      "health": "Enfermedad o lesión grave que requiere hospitalización o tratamiento prolongado."
+    },
+    {
+      "score": 4,
+      "level": "Mayor",
+      "general": "Daño grave que compromete la seguridad o causa un perjuicio significativo y duradero.",
+      "safety": "Lesiones graves que resultan en una incapacidad permanente parcial.",
+      "fundamental_rights": "Vulneración grave de un derecho fundamental con consecuencias extensas y duraderas.",
+      "health": "Daño a la salud con secuelas permanentes o que pone en riesgo la vida."
+    },
+    {
+      "score": 5,
+      "level": "Catastrófico",
+      "general": "Consecuencias devastadoras, con daños irreparables o que amenazan la vida.",
+      "safety": "Múltiples fallecidos o fallecimiento de una persona.",
+      "fundamental_rights": "Vulneración sistemática o masiva de derechos fundamentales.",
+      "health": "Fallecimiento o estado vegetativo."
+    }
+  ],
+  "probability_scales": [
+    {
+      "score": 1,
+      "level": "Muy Baja (Raro)",
+      "descriptor": "El suceso es excepcional y es muy improbable que ocurra."
+    },
+    {
+      "score": 2,
+      "level": "Baja (Improbable)",
+      "descriptor": "Es poco probable que ocurra, pero no se puede descartar por completo."
+    },
+    {
+      "score": 3,
+      "level": "Media (Posible)",
+      "descriptor": "El suceso podría ocurrir. Existen antecedentes o condiciones que lo hacen factible."
+    },
+    {
+      "score": 4,
+      "level": "Alta (Probable)",
+      "descriptor": "Es muy probable que el suceso ocurra. Sucede con cierta regularidad."
+    },
+    {
+      "score": 5,
+      "level": "Muy Alta (Casi seguro)",
+      "descriptor": "El suceso ocurrirá con toda seguridad, o es inminente."
+    }
+  ],
+  "cases": [
+    {
+      "id": "sistema-de-ia-para-la-promocion-de-empleados",
+      "name": "Sistema de IA para la promoción de empleados",
+      "ria_classification": "Anexo III, 4.b (Empleo y promoción laboral)",
+      "appetite_threshold": 9,
+      "risks": [
+        {
+          "id": "R-01",
+          "component": "Datos de entrenamiento",
+          "category": "Datos",
+          "threat": "Ataques de inserción en conjuntos de datos de entrenamiento",
+          "description": "Amenazar la integridad del sistema de IA tratando de introducir inferencias espurias. Los atacantes introducen patrones de activación especiales en parte de los datos de entrenamiento, y la presentación del activador en la fase de inferencia provocará clasificaciones erróneas dirigidas que pueden llegar a introducir sesgos, afectar la calidad del dato y/o la precisión del modelo.",
+          "inherent_impact": 4,
+          "inherent_prob": 3,
+          "residual_impact": 3,
+          "residual_prob": 1,
+          "control": "Control técnico y organizativo Art. 9 sobre datos de entrenamiento (validación cruzada, auditoría de sesgos/robustez y supervisión humana HITL)."
+        },
+        {
+          "id": "R-02",
+          "component": "Datos etiquetados",
+          "category": "Datos",
+          "threat": "Elaboración de perfiles",
+          "description": "El etiquetado puede prestarse a una amenaza potencial para el anonimato y la privacidad al actuar como una forma de elaboración de perfiles.",
+          "inherent_impact": 4,
+          "inherent_prob": 4,
+          "residual_impact": 3,
+          "residual_prob": 2,
+          "control": "Control técnico y organizativo Art. 9 sobre datos etiquetados (validación cruzada, auditoría de sesgos/robustez y supervisión humana HITL)."
+        },
+        {
+          "id": "R-03",
+          "component": "Parámetros de entrenamiento",
+          "category": "Datos",
+          "threat": "Sesgos en los datos",
+          "description": "Los sistemas de IA entrenados con datos sesgados podrían producir un efecto indeseado en el ajuste de los parámetros, derivado de dicho sesgo, que pueden provocar decisiones sesgadas y discriminaciones en la salida del sistema de IA.",
+          "inherent_impact": 4,
+          "inherent_prob": 3,
+          "residual_impact": 3,
+          "residual_prob": 1,
+          "control": "Control técnico y organizativo Art. 9 sobre parámetros de entrenamiento (validación cruzada, auditoría de sesgos/robustez y supervisión humana HITL)."
+        },
+        {
+          "id": "R-04",
+          "component": "Propietario de datos",
+          "category": "Actores",
+          "threat": "Revelación de datos",
+          "description": "Esta amenaza se refiere a la posibilidad de que se filtre toda o parte de la información sobre el sistema de IA. Entre dicha información podría haber datos personales, incluso información sensible.",
+          "inherent_impact": 4,
+          "inherent_prob": 4,
+          "residual_impact": 3,
+          "residual_prob": 2,
+          "control": "Control técnico y organizativo Art. 9 sobre propietario de datos (validación cruzada, auditoría de sesgos/robustez y supervisión humana HITL)."
+        },
+        {
+          "id": "R-05",
+          "component": "Científicos de datos",
+          "category": "Actores",
+          "threat": "Configuración errónea del sistema de IA",
+          "description": "Los científicos de datos pueden exponer involuntariamente los datos y los modelos o incluso pueden configurar mal un sistema de IA por error. La confidencialidad de los datos y la fiabilidad son las principales propiedades de seguridad afectadas, lo que podría introducir sesgos, afectar la calidad del dato y/o la precisión del modelo.",
+          "inherent_impact": 4,
+          "inherent_prob": 3,
+          "residual_impact": 3,
+          "residual_prob": 1,
+          "control": "Control técnico y organizativo Art. 9 sobre científicos de datos (validación cruzada, auditoría de sesgos/robustez y supervisión humana HITL)."
+        }
+      ]
+    },
+    {
+      "id": "gestion-de-enfermedades-cronicas-bomba-de-insulina-inteligente",
+      "name": "Gestión de enfermedades crónicas - Bomba de insulina inteligente",
+      "ria_classification": "Anexo I, Sección A.11 (Producto sanitario)",
+      "appetite_threshold": 6,
+      "risks": [
+        {
+          "id": "R-01",
+          "component": "Parámetros del sistema de IA",
+          "category": "Datos",
+          "threat": "Manipulación de la integridad del sistema de IA",
+          "description": "Esta amenaza se refiere a la manipulación del sistema de IA mediante la entrega de valores de salida que no fueron generados en base a sus parámetros internos o mediante la entrega de salidas abiertamente sesgadas o no útiles (por ejemplo, constantes, o valores no distinguibles del ruido aleatorio).",
+          "inherent_impact": 5,
+          "inherent_prob": 3,
+          "residual_impact": 4,
+          "residual_prob": 1,
+          "control": "Control técnico y organizativo Art. 9 sobre parámetros del sistema de ia (validación cruzada, auditoría de sesgos/robustez y supervisión humana HITL)."
+        },
+        {
+          "id": "R-02",
+          "component": "Datos de entrenamiento",
+          "category": "Datos",
+          "threat": "Sobrecarga mediante un conjunto de datos etiquetados",
+          "description": "Este tipo de ataques se dirigen a la disponibilidad añadiendo muestras aleatorias al conjunto de entrenamiento hasta el punto de impedir que cualquier sistema de IA entrenado en ese conjunto de datos calcule cualquier inferencia significativa. La amenaza puede llevar a un sobreajuste o a un infra ajuste del conjunto de datos etiquetados.",
+          "inherent_impact": 5,
+          "inherent_prob": 4,
+          "residual_impact": 4,
+          "residual_prob": 2,
+          "control": "Control técnico y organizativo Art. 9 sobre datos de entrenamiento (validación cruzada, auditoría de sesgos/robustez y supervisión humana HITL)."
+        },
+        {
+          "id": "R-03",
+          "component": "Propietario del sistema de IA",
+          "category": "Actores",
+          "threat": "Procesos no reproducibles del sistema de IA",
+          "description": "La falta de reproducibilidad de los procesos al largo del ciclo de vida del sistema de IA incluye desconocer qué datos se han utilizado, qué procesos han participado en las decisiones del sistema de IA, qué modificaciones se han realizado y las versiones correspondientes.",
+          "inherent_impact": 5,
+          "inherent_prob": 3,
+          "residual_impact": 4,
+          "residual_prob": 1,
+          "control": "Control técnico y organizativo Art. 9 sobre propietario del sistema de ia (validación cruzada, auditoría de sesgos/robustez y supervisión humana HITL)."
+        },
+        {
+          "id": "R-04",
+          "component": "Herramientas de exploración de datos",
+          "category": "Entornos y herramientas",
+          "threat": "Lógica desconocida del sistema de IA",
+          "description": "En modelos de IA complejos, conocidos como \"black boxes\", puede resultar complicado conocer la lógica que sigue el modelo entrenada para llegar a la salida obtenida.",
+          "inherent_impact": 5,
+          "inherent_prob": 4,
+          "residual_impact": 4,
+          "residual_prob": 2,
+          "control": "Control técnico y organizativo Art. 9 sobre herramientas de exploración de datos (validación cruzada, auditoría de sesgos/robustez y supervisión humana HITL)."
+        },
+        {
+          "id": "R-05",
+          "component": "Propietario de datos",
+          "category": "Actores",
+          "threat": "Revelación de datos",
+          "description": "Esta amenaza se refiere a la posibilidad de que se filtre toda o parte de la información sobre el sistema de IA. Entre dicha información podría haber datos personales, incluso información sensible.",
+          "inherent_impact": 5,
+          "inherent_prob": 3,
+          "residual_impact": 4,
+          "residual_prob": 1,
+          "control": "Control técnico y organizativo Art. 9 sobre propietario de datos (validación cruzada, auditoría de sesgos/robustez y supervisión humana HITL)."
+        },
+        {
+          "id": "R-06",
+          "component": "Científicos de datos",
+          "category": "Actores",
+          "threat": "Configuración errónea del sistema de IA",
+          "description": "Los científicos de datos pueden exponer involuntariamente los datos y los modelos o incluso pueden configurar mal un sistema de IA por error. La confidencialidad de los datos y la fiabilidad son las principales propiedades de seguridad afectadas, lo que podría introducir sesgos, afectar la calidad del dato y/o la precisión del modelo.",
+          "inherent_impact": 5,
+          "inherent_prob": 4,
+          "residual_impact": 4,
+          "residual_prob": 2,
+          "control": "Control técnico y organizativo Art. 9 sobre científicos de datos (validación cruzada, auditoría de sesgos/robustez y supervisión humana HITL)."
+        }
+      ]
+    }
+  ]
+}

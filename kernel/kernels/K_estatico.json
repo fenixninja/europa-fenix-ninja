@@ -1,0 +1,17 @@
+{
+  "id": "K_estatico",
+  "priority": 4,
+  "version": "1.0.0",
+  "I": [
+    "El build de producción debe ser 100% estático en dist/ listo para GitHub Pages.",
+    "Incluir public/CNAME con europa.fenix.ninja y workflow de GitHub Actions."
+  ],
+  "R": [
+    { "id": "R-STA-01", "description": "public/CNAME = europa.fenix.ninja y .github/workflows/deploy.yml presentes" },
+    { "id": "R-STA-02", "description": "npm run build exitoso con dist/index.html, 16 guías y herramientas generadas" },
+    { "id": "R-STA-03", "description": "0 enlaces internos rotos en todo dist/**/*.html" },
+    { "id": "R-STA-04", "description": "Metadatos SEO y OpenGraph presentes en las páginas generadas" }
+  ],
+  "P": ["astro.config.mjs", "public/CNAME", ".github/workflows/deploy.yml"],
+  "E": ["https://europa.fenix.ninja"]
+}

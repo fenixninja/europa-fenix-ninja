@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DownloadGate from "../components/DownloadGate";
+import { DOWNLOADS } from "../data/downloads";
+
+const checklists = DOWNLOADS.filter((d) => d.kind === "checklist");
+const examples = DOWNLOADS.filter((d) => d.kind === "example");
+const pdfs = DOWNLOADS.filter((d) => d.kind === "pdf");
+---
+
+<BaseLayout
+  title="Centro de Descargas — 12 Checklists Excel, Ejemplo 05.01 y 16 Guías PDF"
+  description="Descarga el paquete completo oficial AESIA/SEDIA (CC-BY 4.0): 12 checklists Excel de autoevaluación, el ejemplo ilustrativo 05.01 de gestión de riesgos y las 16 guías en PDF."
+>
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+    <header class="max-w-3xl">
+      <span class="text-xs font-mono uppercase tracking-widest text-[#32C6C0]">
+        29 activos oficiales · Licencia Creative Commons Atribución 4.0 Internacional (CC-BY 4.0)
+      </span>
+      <h1 class="font-brand text-2xl sm:text-4xl text-[#F2F2F0] mt-2">
+        Centro de <span class="text-[#F25C1F]">Descargas</span>
+      </h1>
+      <p class="text-sm sm:text-base text-[#F2F2F0]/75 mt-3 leading-relaxed">
+        Todos los checklists Excel de autoevaluación, el ejemplo completo de Gestión de Riesgos (Art. 9) y las 16
+        guías PDF publicadas por <strong class="text-[#F2F2F0]">AESIA / SEDIA</strong>. También puedes rellenar los
+        checklists directamente online en el{" "}
+        <a href="/herramientas/checklists" class="text-[#32C6C0] hover:underline">Autoevaluador Web</a>.
+      </p>
+    </header>
+
+    <!-- Nota técnica Excel -->
+    <div class="rounded-xl border border-[#F25C1F]/35 bg-[#F25C1F]/10 p-4 text-xs text-[#F2F2F0]/85 leading-relaxed">
+      <strong class="text-[#F25C1F]">Nota técnica antes de abrir los Excel:</strong> La pestaña principal{" "}
+      <code>Autoeval MG</code> funciona en Excel y LibreOffice sin problemas. Las pestañas opcionales de Medidas
+      Adicionales (<code>MA</code>) utilizan funciones modernas de Excel 365 (<code>_xlfn.LET</code>). No modifiques la
+      pestaña oculta <code>Tablas Aux</code>.
+    </div>
+
+    <!-- 12 Checklists + Ejemplo 05.01 -->
+    <div>
+      <h2 class="font-brand text-lg text-[#32C6C0] mb-4">
+        1. Checklists de Autoevaluación (.xlsx) y Ejemplo Práctico 05.01
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {[...examples, ...checklists].map((asset) => (
+          <div class="card-turquoise p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-mono uppercase text-[#32C6C0] mb-1">
+                {asset.kind === "example" ? "EJEMPLO ILUSTRATIVO" : `GUÍA ${asset.guide_num} · ${asset.category}`}
+              </div>
+              <h3 class="text-sm font-bold text-[#F2F2F0]">{asset.title}</h3>
+            </div>
+            <DownloadGate client:load assetId={asset.id} label="Descargar Excel" />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- 16 Guías PDF -->
+    <div>
+      <h2 class="font-brand text-lg text-[#F25C1F] mb-4">
+        2. Las 16 Guías Oficiales AESIA / SEDIA (.pdf)
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {pdfs.map((asset) => (
+          <div class="card-cyber p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-mono uppercase text-[#F25C1F] mb-1">
+                GUÍA {asset.guide_num} · {asset.category}
+              </div>
+              <h3 class="text-sm font-bold text-[#F2F2F0]">{asset.title}</h3>
+            </div>
+            <DownloadGate client:load assetId={asset.id} label="Descargar PDF" />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Bloque legal CC-BY 4.0 -->
+    <div class="rounded-xl border border-white/10 bg-[#141414] p-5 text-xs text-[#F2F2F0]/65 leading-relaxed">
+      <strong class="text-[#F2F2F0]">Atribución oficial (CC-BY 4.0):</strong> Documentos originales editados por el
+      Ministerio para la Transformación Digital y de la Función Pública (SEDIA / AESIA), NIPO <code>230260293</code>,
+      distribuidos bajo licencia Creative Commons Atribución 4.0 Internacional (CC-BY 4.0).
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,24 @@
+{
+  "assumptions": [
+    {
+      "id": "SUP-01",
+      "area": "stack",
+      "statement": "Se utiliza Astro 5 (output static) + React 19 + Tailwind CSS v4 en lugar de un único index.html con Tailwind CDN para soportar 16 guías, 12 checklists interactivos (~510 filas) y SEO técnico manteniendo el 100% del estilo visual de unicorns_tamers-privado."
+    },
+    {
+      "id": "SUP-02",
+      "area": "downloads",
+      "statement": "Las descargas usan el componente centralizado DownloadGate en modo 'open' durante Fases 1-3 para funcionar en GitHub Pages estático; la transición a modo 'auth' en Fase 4 solo requiere activar PUBLIC_DOWNLOAD_GATE_MODE=auth y conectar un proveedor de URLs firmadas (Supabase/R2)."
+    },
+    {
+      "id": "SUP-03",
+      "area": "brand",
+      "statement": "Marca personal centrada en fenix.ninja (europa.fenix.ninja) heredando la paleta #0F0F0F / #F25C1F / #C0392B / #32C6C0 / #F2F2F0 y fuentes Ethnocentric + Cinderblock con sans-serif limpia en texto largo para legibilidad AAA."
+    },
+    {
+      "id": "SUP-04",
+      "area": "privacy",
+      "statement": "Todas las herramientas interactivas (Clasificador RIA, Autoevaluador de Checklists, Simulador Art. 9 y Calculadora de Plazos) se ejecutan 100% en cliente con persistencia opcional en localStorage."
+    }
+  ]
+}

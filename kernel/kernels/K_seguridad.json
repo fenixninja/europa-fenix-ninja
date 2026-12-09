@@ -1,0 +1,18 @@
+{
+  "id": "K_seguridad",
+  "priority": 1,
+  "version": "1.0.0",
+  "I": [
+    "Todas las descargas deben pasar exclusivamente por DownloadGate y src/data/downloads.ts.",
+    "Todas las herramientas interactivas deben operar 100% en cliente sin llamadas a APIs externas con datos del usuario.",
+    "Acreditar explícitamente la licencia Creative Commons Atribución 4.0 Internacional (CC-BY 4.0) de AESIA/SEDIA."
+  ],
+  "R": [
+    { "id": "R-SEC-01", "description": "Componente DownloadGate + abstracción downloadGate.ts con soporte open/auth" },
+    { "id": "R-SEC-02", "description": "Atribución legal CC-BY 4.0 visible en layout global y página de descargas" },
+    { "id": "R-SEC-03", "description": "Cero secretos hardcodeados y cero telemetría externa en herramientas interactivas" },
+    { "id": "R-SEC-04", "description": "Integridad de los 29 activos descargables declarados en downloads.ts" }
+  ],
+  "P": ["src/components/DownloadGate.tsx", "src/lib/downloadGate.ts", "src/data/downloads.ts"],
+  "E": ["Modo 'open' en GitHub Pages -> Modo 'auth' con URLs firmadas en Fase 4"]
+}

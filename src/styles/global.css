@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: radial-gradient(circle at 15% 0%, rgba(242, 92, 31, 0.08), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(50, 198, 192, 0.05), transparent 40%),
+      var(--color-background);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+}
+
+.font-brand {
+  font-family: var(--font-brand);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-gradient-fire {
+  background: linear-gradient(45deg, #f25c1f, #f2f2f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-fire {
+  background: linear-gradient(45deg, #f25c1f, #c0392b);
+}
+
+.card-cyber {
+  background: linear-gradient(145deg, rgba(26, 26, 26, 0.92), rgba(15, 15, 15, 0.96));
+  border: 1px solid rgba(242, 92, 31, 0.22);
+  border-radius: var(--radius-md);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-cyber:hover {
+  border-color: rgba(242, 92, 31, 0.6);
+  box-shadow: var(--shadow-glow-sm);
+  transform: translateY(-2px);
+}
+
+.card-turquoise {
+  background: linear-gradient(145deg, rgba(26, 26, 26, 0.92), rgba(15, 15, 15, 0.96));
+  border: 1px solid rgba(50, 198, 192, 0.25);
+  border-radius: var(--radius-md);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-turquoise:hover {
+  border-color: rgba(50, 198, 192, 0.65);
+  box-shadow: 0 10px 25px rgba(50, 198, 192, 0.16);
+}
+
+/* Botón Glitch CTA heredado de unicorns_tamers */
+.glitch-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(45deg, #f25c1f, #c0392b);
+  color: #f2f2f0;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.glitch-btn:hover {
+  filter: brightness(1.1);
+  box-shadow: var(--shadow-glow-sm);
+  transform: translateY(-1px);
+}
+
+.glitch-btn:hover .glitch-label {
+  animation: glitch-jitter 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes glitch-jitter {
+  0% { transform: translate(0); text-shadow: none; }
+  25% { transform: translate(-1.5px, 1px); text-shadow: 2px 0 #32c6c0, -2px 0 #c0392b; }
+  50% { transform: translate(1.5px, -1px); text-shadow: -2px 0 #32c6c0, 2px 0 #f25c1f; }
+  75% { transform: translate(-1px, -1px); text-shadow: 1px 0 #32c6c0; }
+  100% { transform: translate(0); text-shadow: none; }
+}
+
+/* Prose oscura legible AAA para las 16 guías */
+.prose-ria {
+  color: rgba(242, 242, 240, 0.88);
+  line-height: 1.75;
+  font-size: 1rem;
+}
+
+.prose-ria h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #f2f2f0;
+  margin-top: 2rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(242, 92, 31, 0.25);
+}
+
+.prose-ria h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f25c1f;
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.prose-ria p {
+  margin-bottom: 0.9rem;
+}
+
+.prose-ria ul,
+.prose-ria ol {
+  margin: 0.75rem 0 1rem 1.25rem;
+}
+
+.prose-ria ul {
+  list-style-type: disc;
+}
+
+.prose-ria ol {
+  list-style-type: decimal;
+}
+
+.prose-ria li {
+  margin-bottom: 0.45rem;
+}
+
+.prose-ria strong {
+  color: #f2f2f0;
+  font-weight: 600;
+}
+
+.prose-ria code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: rgba(242, 92, 31, 0.12);
+  color: #ff9c73;
+  padding: 0.12rem 0.38rem;
+  border-radius: 4px;
+}
+
+.prose-ria table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose-ria th {
+  background: rgba(242, 92, 31, 0.14);
+  color: #f2f2f0;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(242, 92, 31, 0.28);
+  font-weight: 600;
+}
+
+.prose-ria td {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid rgba(242, 242, 240, 0.12);
+  vertical-align: top;
+}
+
+.prose-ria blockquote {
+  border-left: 3px solid #f25c1f;
+  background: rgba(242, 92, 31, 0.08);
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+}
