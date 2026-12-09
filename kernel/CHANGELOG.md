@@ -1,5 +1,10 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v1.3.0 — 2026-12-09
+- Componente reutilizable y responsive `InteractiveCatalogDeck.tsx` (patrón Cockpit Maestro-Detalle `max-w-[1440px]`: barra de comando con rutas rápidas, filtros y búsqueda + grid compacto con botón `▶` directo + Consola Fenix sticky con audio y subtítulos Reel en vivo).
+- Rediseño completo de `/guias` con hooks persuasivos únicos por módulo (`src/data/guideCatalogMeta.ts`), eliminando etiquetas repetitivas y reduciendo drásticamente el scroll.
+- Patrón reutilizable documentado en `docs/SISTEMA_VISUAL.md` (Sección 5).
+
 ## v1.2.0 — 2026-12-09
 - Capa interactiva completa en las 16 guías: 48 Flashcards 3D de auditoría AESIA (`GuideFlashcards.tsx`), 48 preguntas de test práctico con progreso en `localStorage` (`GuideQuiz.tsx`, `GuidesProgressBanner.tsx`), barra de progreso de lectura y secciones colapsables (`GuideViewer.tsx`).
 - Generación de 18 audios en español con voz clonada `Fenix` (`eleven_v4`, `mp3_44100_128`) para Home, Puntos Ciegos y Guías 01–16 (`scripts/generate_audio.py`), archivando la versión previa en `public/audiolatam/`.

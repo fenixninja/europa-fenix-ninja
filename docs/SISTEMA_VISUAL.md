@@ -67,3 +67,27 @@ Los siguientes elementos **no deben volver a introducirse** en `src/` ni en `pub
 - Fuentes legacy eliminadas de `public/fonts/`: `Ethnocentric-Rg.otf`, `Cinderblock-Regular.otf`, `Cinderblock-Regular.woff`.
 - Clases CSS legacy: `.font-brand`, `.text-gradient-fire`, `.bg-gradient-fire`, `.card-turquoise`.
 - Imagen duplicada sin uso eliminada: `public/images/fenix_poligon.png`.
+
+---
+
+## 5. Patrón Reutilizable de Catálogo: Cockpit Interactivo (`InteractiveCatalogDeck`)
+
+Para evitar listados largos con mucho scroll y tarjetas con copy repetitivo, todas las páginas de catálogo deben usar el componente reutilizable [src/components/InteractiveCatalogDeck.tsx](../src/components/InteractiveCatalogDeck.tsx).
+
+### Principios de UX y Copy del Cockpit
+1. **Aprovechamiento máximo de pantalla (Responsive `max-w-[1440px]`):**
+   - **Desktop (`lg+`):** diseño maestro-detalle en 12 columnas (`lg:col-span-7 xl:col-span-8` para el grid compacto a la izquierda + `lg:col-span-5 xl:col-span-4` para la **Consola Fenix sticky** a la derecha). En pantallas anchas (`2xl`) el grid pasa a 3 columnas para ver casi todo sin scroll.
+   - **Móvil y Tablet (`< lg`):** la Consola Fenix se renderiza arriba con acceso inmediato al reproductor de audio + subtítulos Reel y CTAs; al pulsar `▶` en cualquier tarjeta inferior hace scroll suave hacia la consola.
+2. **Cero etiquetas repetitivas:**
+   - Prohibido repetir `LEGAL + TECH`, `AUDIO + TEST` o prefijos `"Guía X."` en cada tarjeta.
+   - Cada tarjeta debe tener un **`impactTag` único** (`TRAMPA ART. 25`, `CHOQUE RGPD`, `PLAZOS 2/10/15D`, `PROMPT INJECTION`) y un **`hook` persuasivo de 1 línea** orientado a beneficio o riesgo real.
+3. **Interacción directa sin recargar página:**
+   - Clic en la tarjeta → actualiza la Consola derecha con *"Por qué te importa hoy"*, arsenal incluido y CTA.
+   - Clic en `▶` en la tarjeta → selecciona el módulo e inicia la reproducción directa del audio `Fenix` + subtítulos estilo Reel en la Consola.
+   - Barra superior compacta con **Rutas rápidas (`missions`)**, **tabs de categoría**, **buscador instantáneo** y **progreso `localStorage`**.
+
+### Contrato de reutilización (`CatalogDeckItem`)
+Para aplicar este mismo Cockpit en cualquier otra página (`/casos`, `/puntos-ciegos`, `/descargas`, `/herramientas`), basta con pasar:
+- `items: CatalogDeckItem[]` (`id`, `code`, `title`, `hook`, `whyItMatters`, `impactTag`, `category`, `href`, `audioUrl?`, `audioScript?`, `pills`, `missions`)
+- `missions?: CatalogMission[]` (rutas rápidas por perfil o urgencia)
+- `progressStorageKey?: string` (opcional, para mostrar barra de progreso local)

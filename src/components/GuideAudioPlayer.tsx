@@ -5,6 +5,9 @@ interface Props {
   audioUrl: string;
   title: string;
   script: string;
+  autoPlaySignal?: number;
+  compact?: boolean;
+  onPlayingChange?: (playing: boolean) => void;
 }
 
 interface TimedWord {
@@ -79,7 +82,14 @@ function buildTimedSubtitles(rawScript: string): { cleanText: string; words: Tim
   return { cleanText, words, chunks };
 }
 
-export default function GuideAudioPlayer({ audioUrl, title, script }: Props) {
+export default function GuideAudioPlayer({
+  audioUrl,
+  title,
+  script,
+  autoPlaySignal = 0,
+  compact = false,
+  onPlayingChange,
+}: Props) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -108,10 +118,15 @@ export default function GuideAudioPlayer({ audioUrl, title, script }: Props) {
     const onPlay = () => {
       syncDuration();
       setPlaying(true);
+      onPlayingChange?.(true);
     };
-    const onPause = () => setPlaying(false);
+    const onPause = () => {
+      setPlaying(false);
+      onPlayingChange?.(false);
+    };
     const onEnd = () => {
       setPlaying(false);
+      onPlayingChange?.(false);
       syncDuration();
       setCurrentTime(el.duration || 0);
     };
@@ -137,6 +152,21 @@ export default function GuideAudioPlayer({ audioUrl, title, script }: Props) {
       el.removeEventListener("ended", onEnd);
     };
   }, [audioUrl]);
+
+  // Reset when track changes & optionally auto-play if triggered from card ▶
+  useEffect(() => {
+    const el = audioRef.current;
+    if (!el) return;
+    el.pause();
+    el.currentTime = 0;
+    setCurrentTime(0);
+    setPlaying(false);
+    onPlayingChange?.(false);
+    el.load();
+    if (autoPlaySignal > 0) {
+      el.play().catch(() => setPlaying(false));
+    }
+  }, [audioUrl, autoPlaySignal]);
 
   // Smooth 60fps progress & subtitle loop while playing
   useEffect(() => {
@@ -200,7 +230,7 @@ export default function GuideAudioPlayer({ audioUrl, title, script }: Props) {
   }, [activeWordIdx, words, chunks]);
 
   return (
-    <div className="border border-crimson-600/50 bg-void-800 p-5 shadow-[0_0_24px_rgba(220,38,38,0.12)] animate-fade-in-up">
+    <div className={`border border-crimson-600/50 bg-void-800 ${compact ? "p-4" : "p-5"} shadow-[0_0_24px_rgba(220,38,38,0.12)] animate-fade-in-up`}>
       <audio ref={audioRef} src={audioUrl} preload="metadata" />
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
