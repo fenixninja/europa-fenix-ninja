@@ -315,12 +315,34 @@ export default function FenixAlertBoard({ storageKey, items, contextTitle = "Pun
           </div>
         </div>
 
-        {/* Mini Exposure Meter */}
-        <div className="h-1 w-full bg-void-900 overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-crimson-700 via-crimson-600 to-crimson-500 transition-all duration-300"
-            style={{ width: `${affectedPct}%` }}
-          />
+        {/* 10-Segment Tactical LED Exposure Meter */}
+        <div className="flex items-center gap-2 pt-1">
+          <span className="text-[10px] font-mono uppercase text-neutral-500 shrink-0">
+            NIVEL LED
+          </span>
+          <div className="flex-1 grid grid-cols-10 gap-1" aria-label={`Exposición ${affectedPct}%`}>
+            {Array.from({ length: 10 }, (_, idx) => {
+              const litCount = Math.ceil((affectedPct / 100) * 10);
+              const isLit = idx < litCount;
+              const segColor =
+                idx < 3
+                  ? "bg-green-500/70 border-green-500/60"
+                  : idx < 6
+                    ? "bg-amber-500/75 border-amber-500/60"
+                    : "bg-crimson-500/85 border-crimson-500 shadow-[0_0_8px_rgba(239,68,68,0.65)]";
+              return (
+                <div
+                  key={idx}
+                  className={`h-2 border transition-all duration-300 ${
+                    isLit ? segColor : "bg-void-900 border-neutral-800"
+                  }`}
+                />
+              );
+            })}
+          </div>
+          <span className="text-[10px] font-mono tabular-nums text-neutral-400 shrink-0 w-9 text-right">
+            {affectedPct}%
+          </span>
         </div>
       </div>
 

@@ -147,3 +147,16 @@ Para convertir listas largas de riesgos u omisiones en una herramienta interacti
 - **Prohibido usar emojis en la interfaz (`src/`):** cualquier icono o indicador visual debe construirse con **Lucide Icons** o con **micro-gráficos SVG propios** de estilo `void` + `crimson` definidos en [src/components/FenixMicroViz.tsx](../src/components/FenixMicroViz.tsx) (`pyramid`, `ring`, `heatmap`, `bars`, `shield-matrix`).
 - **Entregables e integración en las 4 herramientas (`src/components/ToolDeliverableHelper.tsx` + `src/lib/excelExport.ts`):** todas las herramientas (`/herramientas/*`) ofrecen triple salida 100% en cliente (**`Descargar .MD`** + **`Descargar Excel (.xlsx)`** ya relleno con varias pestañas + **`Copiar .MD`**) y una micro-guía interactiva de 1 clic (**`Git / Docs as Code`** con ruta recomendada · **`Jira / Linear`** · **`Notion / Legal`**), además del `<ComplianceRadar />` en vivo en Clasificador y Checklists y el **Informe Ejecutivo Global** (`src/lib/executiveReport.ts`).
 - **Experiencia de Audio Dual (Escaparate vs. Modo Copiloto):** en `/herramientas` la consola sticky reproduce el pitch de cada herramienta en modo `compact`, mientras que dentro de `/herramientas/*` y `/descargas` el reproductor adopta el rótulo `COPILOTO FENIX` con navegación fluida (`<ClientRouter />`), botón `Auto` interno y bloqueo de voz única sin añadir botones al header.
+
+---
+
+## 12. Recetario de Trucos UX Fenix (Patrones Reutilizables)
+
+Para mantener esta estética "de consola táctica" en cualquier vista nueva o futuro proyecto:
+
+1. **Micro-visualizaciones SVG a medida (`src/components/FenixMicroViz.tsx`):** 10 variantes reutilizables sin dependencias (`pyramid`, `ring`, `heatmap`, `bars`, `shield-matrix`, `timeline`, `pulse-wave`, `radar-mini`, `vault-stack`, `kernel-nodes`). Regla de color: **`fill-opacity="0.58"` + `stroke="#171717"`** sobre `void-800` para integrar verdes/ámbares/rojos sin aspecto de semáforo chillón.
+2. **Trío tipográfico «Cajetín + Mono + Display»:** índice numerado en cajetín (`03` en `bg-void-900 border-neutral-800`, invertido a `bg-crimson-600 text-void-900` al activar), micro-etiqueta superior `text-[10px] font-mono uppercase tracking-wider` con `//`, titular en `Orbitron` blanco y texto de apoyo en `neutral-300`.
+3. **Asimetría blindada (`flex items-start justify-between gap-3` + `shrink-0`):** texto a la izquierda y micro-viz anclada arriba a la derecha con `shrink-0` para evitar deformaciones en cualquier viewport.
+4. **Escuadras ópticas (`.fenix-reticle`) + Barrido escáner (`.fenix-scan-line`):** al hacer hover o activar (`data-active="true"`), 4 escuadras carmesí de `8px` aparecen en las esquinas mientras la banda `fenix-scan-line` barre por debajo del contenido (`relative z-10`).
+5. **Medidor LED de 10 segmentos (`FenixAlertBoard.tsx`):** bloques discretos que se encienden progresivamente (verde → ámbar → carmesí con glow) en lugar de barras de progreso genéricas.
+6. **Telemetría sin temblor (`tabular-nums`) y Bóveda con memoria (`DownloadsVault.tsx`):** relojes de foco con ancho fijo de dígito y seguimiento local de descargas (`fenix_downloaded_assets_v1`, `X / 29` en anillo SVG).

@@ -1,5 +1,11 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.3.0 — 2026-12-09
+- Ampliada la librería `FenixMicroViz.tsx` con 5 nuevos micro-gráficos SVG tácticos (`timeline`, `pulse-wave`, `radar-mini`, `vault-stack`, `kernel-nodes`) y añadida la utilidad CSS `.fenix-reticle` (escuadras ópticas carmesí en hover/activo).
+- Nueva **Bóveda Interactiva** en `/descargas` (`DownloadsVault.tsx`): filtros instantáneos (`Todos`, `Checklists Excel`, `Ejemplo 05.01`, `PDF`), buscador en vivo, micro-viz `vault-stack`, focus timer y memoria local de descargas (`X/29` + sello verde `DESCARGADO`).
+- Micro-viz y trucos UX desplegados en `/guias` y `/casos` (`pulse-wave` animado al sonar audio + `.fenix-reticle`), `/guias/[slug]` (`radar-mini` iluminando el eje activo), `/puntos-ciegos` (medidor LED de 10 segmentos en `FenixAlertBoard.tsx`), Home (`timeline` en `HomeCommandTabs.tsx`) y `/sobre-mi` (`kernel-nodes` + `shield-matrix`).
+- Documentado el recetario completo en `docs/SISTEMA_VISUAL.md` (Sección 12).
+
 ## v2.2.1 — 2026-12-09
 - Nuevo logo geométrico carmesí recortado con precisión (`640×271` transparente en `public/images/fenix-logo.png`, `favicon.png` `256×256` optimizado a 24 KB y tarjeta OpenGraph `1200×630` en `public/images/fenix-og.png`), aplicado en navbar, footer, Home y `/sobre-mi`, eliminando los logos anteriores y actualizando `R-UI-02`.
 

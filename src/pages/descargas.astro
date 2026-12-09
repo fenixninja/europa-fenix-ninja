@@ -1,20 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import DownloadGate from "../components/DownloadGate";
+import DownloadsVault from "../components/DownloadsVault";
 import GuideAudioPlayer from "../components/GuideAudioPlayer";
 import { DOWNLOADS } from "../data/downloads";
 import { SITE_AUDIO_BRIEFS } from "../data/guideInteractions";
-
-const checklists = DOWNLOADS.filter((d) => d.kind === "checklist");
-const examples = DOWNLOADS.filter((d) => d.kind === "example");
-const pdfs = DOWNLOADS.filter((d) => d.kind === "pdf");
 ---
 
 <BaseLayout
   title="Centro de Descargas — 12 Checklists Excel, Ejemplo 05.01 y 16 Guías PDF"
   description="Descarga el paquete completo oficial AESIA/SEDIA (CC-BY 4.0): 12 checklists Excel de autoevaluación, el ejemplo ilustrativo 05.01 de gestión de riesgos y las 16 guías en PDF."
 >
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
     <header class="max-w-3xl">
       <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">
         29 activos oficiales // Licencia Creative Commons Atribución 4.0 Internacional (CC-BY 4.0)
@@ -26,7 +22,7 @@ const pdfs = DOWNLOADS.filter((d) => d.kind === "pdf");
         Todos los checklists Excel de autoevaluación, el ejemplo completo de Gestión de Riesgos (Art. 9) y las 16
         guías PDF publicadas por <strong class="text-white">AESIA / SEDIA</strong>. También puedes rellenar los
         checklists directamente online en el{" "}
-        <a href="/herramientas/checklists" class="text-crimson-500 hover:underline">Autoevaluador Web</a>.
+        <a href="/herramientas/checklists" class="text-crimson-500 hover:underline">Autoevaluador Web</a> y exportarlos en Markdown o Excel relleno.
       </p>
     </header>
 
@@ -46,45 +42,7 @@ const pdfs = DOWNLOADS.filter((d) => d.kind === "pdf");
       pestaña oculta <code class="text-white">Tablas Aux</code>.
     </div>
 
-    <!-- 12 Checklists + Ejemplo 05.01 -->
-    <div>
-      <h2 class="font-display font-bold text-lg text-white uppercase tracking-tight mb-4 border-b border-neutral-800 pb-2">
-        1. Checklists de Autoevaluación (.xlsx) y <span class="text-crimson-500">Ejemplo Práctico 05.01</span>
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {[...examples, ...checklists].map((asset) => (
-          <div class="card-cyber p-5 flex flex-col justify-between gap-4">
-            <div>
-              <div class="text-[11px] font-mono uppercase text-crimson-500 mb-1">
-                {asset.kind === "example" ? "EJEMPLO ILUSTRATIVO" : `GUÍA ${asset.guide_num} // ${asset.category}`}
-              </div>
-              <h3 class="text-sm font-bold text-white">{asset.title}</h3>
-            </div>
-            <DownloadGate client:load assetId={asset.id} label="Descargar Excel" />
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <!-- 16 Guías PDF -->
-    <div>
-      <h2 class="font-display font-bold text-lg text-white uppercase tracking-tight mb-4 border-b border-neutral-800 pb-2">
-        2. Las 16 Guías Oficiales <span class="text-crimson-500">AESIA / SEDIA (.pdf)</span>
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {pdfs.map((asset) => (
-          <div class="card-cyber p-5 flex flex-col justify-between gap-4">
-            <div>
-              <div class="text-[11px] font-mono uppercase text-neutral-400 mb-1">
-                GUÍA {asset.guide_num} // {asset.category}
-              </div>
-              <h3 class="text-sm font-bold text-white">{asset.title}</h3>
-            </div>
-            <DownloadGate client:load assetId={asset.id} label="Descargar PDF" />
-          </div>
-        ))}
-      </div>
-    </div>
+    <DownloadsVault client:load assets={DOWNLOADS} />
 
     <!-- Bloque legal CC-BY 4.0 -->
     <div class="border border-neutral-800 bg-void-800 p-5 text-xs text-neutral-400 leading-relaxed">

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Play, Pause, Search, ArrowRight, Award, Sparkles, CheckCircle2, ClipboardCheck, Volume2 } from "lucide-react";
 import GuideAudioPlayer from "./GuideAudioPlayer";
+import FenixMicroViz from "./FenixMicroViz";
 import type { GuideMasteryRecord } from "./GuideQuiz";
 import { formatFocusTime, useFocusTimer } from "../lib/useFocusTimer";
 
@@ -360,13 +361,15 @@ export default function InteractiveCatalogDeck({
                         handleSelectCard(item);
                       }
                     }}
-                    className={`p-4 border transition-all cursor-pointer flex flex-col justify-between gap-2.5 group relative ${
+                    data-active={isSelected ? "true" : "false"}
+                    className={`fenix-reticle overflow-hidden p-4 border transition-all cursor-pointer flex flex-col justify-between gap-2.5 group relative ${
                       isSelected
                         ? "border-crimson-600 bg-void-700 shadow-[0_0_20px_rgba(220,38,38,0.2)]"
                         : "border-neutral-800 bg-void-800 hover:border-crimson-600/60 hover:bg-void-700/60"
                     }`}
                   >
-                    <div className="space-y-1.5">
+                    <span className="fenix-scan-line pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-transparent via-crimson-600/15 to-transparent opacity-0" />
+                    <div className="space-y-1.5 relative z-10">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 min-w-0">
                           <span
@@ -382,6 +385,9 @@ export default function InteractiveCatalogDeck({
                         </div>
 
                         <div className="flex items-center gap-1.5 shrink-0">
+                          {item.audioUrl && (
+                            <FenixMicroViz variant="pulse-wave" active={isPlayingThis} />
+                          )}
                           {isMastered && (
                             <CheckCircle2 className="w-3.5 h-3.5 text-green-400" aria-label="Dominada" />
                           )}

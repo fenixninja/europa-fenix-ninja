@@ -26,8 +26,10 @@ import GuideAudioPlayer from "./GuideAudioPlayer";
 import GuideFlashcards from "./GuideFlashcards";
 import GuideQuiz from "./GuideQuiz";
 import FenixAlertBoard, { parseMarkdownAlerts } from "./FenixAlertBoard";
+import FenixMicroViz from "./FenixMicroViz";
 import { GUIDE_INTERACTIONS } from "../data/guideInteractions";
 import {
+  RADAR_AXES,
   computeLiveRadarScores,
   getAxisForGuide,
   readGuideProgressMap,
@@ -320,25 +322,31 @@ export default function GuideViewer({ guide, allGuides = [], impactTag, missions
         </div>
 
         {/* Live Radar Pillar Widget */}
-        <div className="lg:col-span-5 border border-crimson-600/40 bg-void-800 p-4 flex flex-col justify-between gap-2.5">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-crimson-500">
-              <Crosshair className="w-3.5 h-3.5 animate-pulse" />
-              <span>PILAR RADAR: {radarAxis.label} ({radarAxis.shortRef})</span>
+        <div className="lg:col-span-5 border border-crimson-600/40 bg-void-800 p-4 flex items-center gap-3.5">
+          <FenixMicroViz
+            variant="radar-mini"
+            highlightIndex={Math.max(0, RADAR_AXES.findIndex((a) => a.id === radarAxis.id))}
+          />
+          <div className="flex-1 min-w-0 flex flex-col justify-between gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-crimson-500 truncate">
+                <Crosshair className="w-3.5 h-3.5 animate-pulse shrink-0" />
+                <span className="truncate">PILAR: {radarAxis.label} ({radarAxis.shortRef})</span>
+              </div>
+              <span className="font-display font-bold text-base text-white shrink-0">{radarScore}%</span>
             </div>
-            <span className="font-display font-bold text-base text-white">{radarScore}%</span>
-          </div>
-          <div className="h-2 w-full bg-void-900 border border-neutral-800 overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-crimson-700 via-crimson-600 to-crimson-500 transition-all duration-500"
-              style={{ width: `${Math.max(4, radarScore)}%` }}
-            />
-          </div>
-          <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
-            <span className="text-neutral-500">Completa hitos aquí para subir este eje</span>
-            <a href="/" className="text-crimson-500 hover:text-white uppercase font-bold">
-              Ver Radar →
-            </a>
+            <div className="h-2 w-full bg-void-900 border border-neutral-800 overflow-hidden">
+              <div
+                className="h-full bg-gradient-to-r from-crimson-700 via-crimson-600 to-crimson-500 transition-all duration-500"
+                style={{ width: `${Math.max(4, radarScore)}%` }}
+              />
+            </div>
+            <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
+              <span className="text-neutral-500 truncate">Completa hitos para subir este eje</span>
+              <a href="/" className="text-crimson-500 hover:text-white uppercase font-bold shrink-0">
+                Ver Radar →
+              </a>
+            </div>
           </div>
         </div>
       </div>

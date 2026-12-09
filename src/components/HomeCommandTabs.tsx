@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Zap, Calendar, EyeOff, ArrowRight } from "lucide-react";
 import { formatFocusTime, useFocusTimer } from "../lib/useFocusTimer";
+import FenixMicroViz from "./FenixMicroViz";
 
 export interface HomeToolItem {
   num: string;
@@ -98,7 +99,7 @@ export default function HomeCommandTabs({ tools, timeline, blindSpots }: Props) 
               <a
                 key={t.href}
                 href={t.href}
-                className="border border-neutral-800 hover:border-crimson-600 bg-void-900/90 hover:bg-void-700/70 p-3.5 transition-all group block"
+                className="fenix-reticle border border-neutral-800 hover:border-crimson-600 bg-void-900/90 hover:bg-void-700/70 p-3.5 transition-all group block"
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
                   <span className="text-[10px] font-mono uppercase text-crimson-500">{t.tag}</span>
@@ -116,24 +117,32 @@ export default function HomeCommandTabs({ tools, timeline, blindSpots }: Props) 
         )}
 
         {tab === "timeline" && (
-          <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
-            {timeline.map((item) => (
-              <div key={item.date} className="border border-neutral-800 bg-void-900 p-3 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-1 mb-1.5">
-                    <span className="font-display font-bold text-[11px] text-white">{item.date}</span>
-                  </div>
-                  <span
-                    className="inline-block text-[9px] font-mono font-bold px-1.5 py-0.5 uppercase mb-1.5"
-                    style={{ background: `${item.color}18`, color: item.color, border: `1px solid ${item.color}55` }}
-                  >
-                    {item.badge}
-                  </span>
-                  <h3 className="text-xs font-bold text-white leading-snug mb-1">{item.title}</h3>
-                  <p className="text-[11px] text-neutral-400 leading-snug line-clamp-3">{item.desc}</p>
-                </div>
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-3 border border-neutral-800 bg-void-900 px-3.5 py-2">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
+                CALENDARIO OFICIAL RIA // HITO ACTIVO EN ROJO
               </div>
-            ))}
+              <FenixMicroViz variant="timeline" />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+              {timeline.map((item) => (
+                <div key={item.date} className="fenix-reticle border border-neutral-800 bg-void-900 p-3 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-1 mb-1.5">
+                      <span className="font-display font-bold text-[11px] text-white">{item.date}</span>
+                    </div>
+                    <span
+                      className="inline-block text-[9px] font-mono font-bold px-1.5 py-0.5 uppercase mb-1.5"
+                      style={{ background: `${item.color}18`, color: item.color, border: `1px solid ${item.color}55` }}
+                    >
+                      {item.badge}
+                    </span>
+                    <h3 className="text-xs font-bold text-white leading-snug mb-1">{item.title}</h3>
+                    <p className="text-[11px] text-neutral-400 leading-snug line-clamp-3">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
