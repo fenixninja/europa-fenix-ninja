@@ -41,7 +41,7 @@ export const SITE_AUDIO_BRIEFS = {
     audioUrl: "/audio/herramientas.mp3",
     audioTitle: "Arsenal Interactivo // De la teoría a la acción 100% privada",
     audioScript:
-      "[warmly] Si ya entiendes las reglas del juego, aquí es donde pasas de la teoría a la acción real en tu empresa. [confident] He diseñado cinco herramientas que funcionan cien por cien en tu navegador, sin enviar ni un solo dato confidencial a ningún servidor externo. [curious] ¿No tienes claro si tu producto entra en alto riesgo, si el artículo 25 te convierte en fabricante o si tienes que notificar a AESIA o al Registro Europeo? En dos minutos lo despejas con enlaces oficiales y plantillas listas en Markdown. [dramatic] ¿Te abruma abrir doce hojas de Excel? Aquí evalúas las quinientas ocho medidas con tu plan de adaptación automático, simulas matrices de riesgo cinco por cinco y calculas plazos críticos de incidentes en segundos. [softly] Elige la herramienta que necesitas hoy... y llévate un informe listo para dirección o auditoría.",
+      "[warmly] Si ya entiendes las reglas del juego, aquí es donde pasas de la teoría a la acción real en tu empresa. [confident] He diseñado seis herramientas que funcionan cien por cien en tu navegador o en local en tu IDE, sin enviar ni un solo dato confidencial a ningún servidor externo. [curious] ¿No tienes claro si tu producto entra en alto riesgo, si el artículo 25 te convierte en fabricante o si tienes que notificar a AESIA o al Registro Europeo? En dos minutos lo despejas con enlaces oficiales y plantillas listas en Markdown. [dramatic] Además evalúas las quinientas ocho medidas, simulas matrices cinco por cinco, calculas plazos críticos de incidentes... e incluso conectas nuestro servidor MCP directo a Cursor, Claude o Antigravity para auditar tu código real. [softly] Elige la herramienta que necesitas hoy... y llévate un informe listo para dirección o auditoría.",
   },
   toolClasificador: {
     id: "tool-clasificador",
@@ -112,6 +112,20 @@ export const SITE_AUDIO_BRIEFS = {
     audioTitle: "Cómo saber si debes notificar y qué enviar a cada agencia",
     audioScript:
       "[warmly] Aquí vamos a quitarte el miedo a los trámites oficiales... paso a paso y sin papeleo innecesario. [confident] Si ya hiciste el clasificador, pulsa arriba para importar tu diagnóstico en un clic; si no, responde primero si tu producto solo fue creado con IA o si lleva un modelo funcionando en producción. [serious] Recuerda esta regla de oro: los checklists y la documentación técnica del Anexo 4 no se envían a AESIA de oficio, se guardan diez años... solo notificas el registro europeo en alto riesgo, la evaluación de derechos fundamentales o un incidente grave. [softly] Rellena arriba el nombre de tu sistema, alterna entre ejemplo real y plantilla limpia, y copia o descarga todo en Markdown para tu repositorio o para legal.",
+  },
+  toolMcp: {
+    id: "tool-mcp",
+    audioUrl: "/audio/tool-mcp.mp3",
+    audioTitle: "06 // Servidor MCP del EU AI Act para tu IDE",
+    audioScript:
+      "[curious] ¿Te imaginas no tener que rellenar formularios a mano y que sea tu propio editor de código quien audite tu repositorio contra el Reglamento Europeo? [confident] Con nuestro servidor MCP cien por cien local conectas las dieciséis guías de AESIA, las quinientas ocho medidas y el notificador oficial directo a Cursor, Claude, Antigravity o Visual Studio Code. [dramatic] Corre en tu propia máquina sin enviar ni una línea de código fuera... y genera en segundos tus borradores del Anexo 4 y supervisión humana adaptados a tu arquitectura real. [softly] Entra, prueba el simulador en vivo y copia el bloque de instalación en diez segundos.",
+  },
+  toolMcpUso: {
+    id: "tool-mcp-uso",
+    audioUrl: "/audio/tool-mcp-uso.mp3",
+    audioTitle: "Cómo conectar el MCP a tu IDE y auditar tu código real",
+    audioScript:
+      "[warmly] Aquí es donde das el salto de la web a tu código real en diez segundos. [confident] En la primera pestaña eliges tu editor y tu sistema operativo, copias las cinco líneas de JSON y listo... sin claves de API, sin servidores externos y con cero bytes saliendo de tu ordenador. [curious] ¿Quieres ver primero qué hace antes de instalar nada? Pasa a la segunda pestaña y lanza el simulador en vivo para ver cómo el agente llama a las herramientas deterministas y detecta brechas reales. [softly] Y en la tercera pestaña tienes las siete herramientas y cuatro prompts listos para copiar y pegar directo en tu chat.",
   },
   descargas: {
     id: "descargas",

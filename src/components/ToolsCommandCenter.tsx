@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Clock, ShieldCheck, Sparkles, CheckCircle2, FileDown, Crosshair, ClipboardCheck, Flame, Send } from "lucide-react";
+import { ArrowRight, Clock, ShieldCheck, Sparkles, CheckCircle2, FileDown, Crosshair, ClipboardCheck, Flame, Send, Cpu } from "lucide-react";
 import { CHECKLIST_STORAGE_KEY } from "../lib/radarProgress";
 import { formatFocusTime, getAllFocusBreakdown, useFocusTimer } from "../lib/useFocusTimer";
 import { downloadExecutiveReportMd } from "../lib/executiveReport";
@@ -8,7 +8,7 @@ import GuideAudioPlayer from "./GuideAudioPlayer";
 import { SITE_AUDIO_BRIEFS } from "../data/guideInteractions";
 
 interface ToolSpec {
-  id: "clasificador" | "checklists" | "matriz" | "plazos" | "notificacion";
+  id: "clasificador" | "checklists" | "matriz" | "plazos" | "notificacion" | "mcp";
   num: string;
   href: string;
   scopeKey: string;
@@ -107,13 +107,31 @@ const TOOLS: ToolSpec[] = [
     ],
     painId: "notify",
   },
+  {
+    id: "mcp",
+    num: "06",
+    href: "/herramientas/mcp",
+    scopeKey: "tool-mcp",
+    impactTag: "MCP STDIO // 7 TOOLS + IDE",
+    title: "Servidor MCP para tu IDE",
+    hook: "Conecta las 16 guías AESIA, 508 medidas y 5 plantillas .MD directo a Cursor, Claude, Antigravity o VS Code 100% en local.",
+    estTime: "10 seg",
+    deliverable: "Instalación JSON 1-clic + Simulador en vivo + Prompts",
+    steps: [
+      "Elige tu IDE (Cursor, Claude, Antigravity, VS Code, Windsurf) y copia el JSON.",
+      "Prueba el simulador interactivo en vivo sin instalar nada todavía.",
+      "Audita tu repositorio real y genera docs/ria/ sin enviar código fuera de tu PC.",
+    ],
+    painId: "ide",
+  },
 ];
 
 const PAINS = [
   { id: "risk", label: "¿Mi IA es Alto Riesgo?", Icon: Crosshair, targetTool: "clasificador" as const },
   { id: "notify", label: "¿Notificar a AESIA / UE?", Icon: Send, targetTool: "notificacion" as const },
+  { id: "ide", label: "Auditar mi Repo (MCP)", Icon: Cpu, targetTool: "mcp" as const },
   { id: "audit", label: "Auditar mis 508 medidas", Icon: ClipboardCheck, targetTool: "checklists" as const },
-  { id: "crisis", label: "Simular riesgos / plazos 2-10-15d", Icon: Flame, targetTool: "matriz" as const },
+  { id: "crisis", label: "Simular riesgos / plazos", Icon: Flame, targetTool: "matriz" as const },
 ];
 
 const VIZ_MAP: Record<ToolSpec["id"], MicroVizVariant> = {
@@ -122,6 +140,7 @@ const VIZ_MAP: Record<ToolSpec["id"], MicroVizVariant> = {
   matriz: "heatmap",
   plazos: "bars",
   notificacion: "ce-seal",
+  mcp: "kernel-nodes",
 };
 
 const AUDIO_MAP: Record<
@@ -133,6 +152,7 @@ const AUDIO_MAP: Record<
   matriz: SITE_AUDIO_BRIEFS.toolMatriz,
   plazos: SITE_AUDIO_BRIEFS.toolPlazos,
   notificacion: SITE_AUDIO_BRIEFS.toolNotificacion,
+  mcp: SITE_AUDIO_BRIEFS.toolMcp,
 };
 
 export default function ToolsCommandCenter() {

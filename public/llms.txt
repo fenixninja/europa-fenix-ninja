@@ -1,0 +1,29 @@
+# europa.fenix.ninja — EU AI Act & AESIA/SEDIA Interactive Platform
+
+> Plataforma interactiva 100% client-side (0 datos enviados a terceros) sobre el Reglamento Europeo de Inteligencia Artificial (Reglamento UE 2024/1689) y las 16 guías + 12 checklists (508 medidas) oficiales de AESIA / SEDIA.
+
+## Conectar como Servidor MCP (100% Local vía stdio)
+- Repositorio GitHub: https://github.com/fenixninja/eu-ai-act-mcp
+- Comando directo: `npx -y github:fenixninja/eu-ai-act-mcp`
+- 7 Tools deterministas: `classify_ai_system`, `check_notification_obligations`, `generate_compliance_template`, `search_aesia_measures`, `calculate_incident_deadlines`, `get_guide_and_blindspots`, `audit_project_gaps`.
+- 2 Prompts listos: `auditar-este-repo-ria`, `crisis-incidente-art73`.
+
+## 6 Herramientas Interactivas (Web)
+- 01 Clasificador de Riesgo y Rol RIA (Art. 2, Art. 5, Art. 25, EIDF): https://europa.fenix.ninja/herramientas/clasificador
+- 02 Autoevaluador Web L1–L9 (12 Checklists, 508 medidas AESIA): https://europa.fenix.ninja/herramientas/checklists
+- 03 Simulador de Matriz de Riesgos 5×5 (Art. 9, Ejemplo 05.01): https://europa.fenix.ninja/herramientas/matriz-riesgos
+- 04 Calculadora de Plazos e Incidentes Graves (Art. 73: 2/10/15 días, 6m logs, 10a Anexo IV): https://europa.fenix.ninja/herramientas/plazos
+- 05 Asistente de Notificación y Registro (AESIA, SEDIA Sandbox, Registro UE Art. 49, 5 plantillas .MD): https://europa.fenix.ninja/herramientas/notificacion
+- 06 Servidor MCP para tu IDE (Cursor, Claude, Antigravity, VS Code, Windsurf): https://europa.fenix.ninja/herramientas/mcp
+
+## Secciones de Conocimiento
+- 16 Guías Oficiales AESIA/SEDIA (vista Legal y vista Ingeniería): https://europa.fenix.ninja/guias
+- 5 Casos Patrón de Alto Riesgo del Sandbox Español: https://europa.fenix.ninja/casos
+- Puntos Ciegos del EU AI Act (LLMs, RAG, APIs externas, falta de prEN, RGPD): https://europa.fenix.ninja/puntos-ciegos
+- Bóveda de Descargas (29 activos oficiales CC-BY 4.0): https://europa.fenix.ninja/descargas
+
+## Canales Oficiales Verificados (España + UE)
+- AESIA Portal: https://aesia.digital.gob.es/ (info@aesia.gob.es)
+- Registro Electrónico General (REG): https://reg.redsara.es/
+- Sede Ministerio Transformación Digital (Sandbox SEDIA): https://sede.digital.gob.es/
+- EU AI Office (Comisión Europea): https://digital-strategy.ec.europa.eu/en/policies/ai-office

@@ -41,11 +41,13 @@ EXPECTED_MP3S = [
     "tool-matriz.mp3",
     "tool-plazos.mp3",
     "tool-notificacion.mp3",
+    "tool-mcp.mp3",
     "tool-clasificador-uso.mp3",
     "tool-checklists-uso.mp3",
     "tool-matriz-uso.mp3",
     "tool-plazos-uso.mp3",
     "tool-notificacion-uso.mp3",
+    "tool-mcp-uso.mp3",
     *[f"guia-{i:02d}.mp3" for i in range(1, 17)],
 ]
 
@@ -60,6 +62,7 @@ def discover_audio_routes() -> list[tuple[str, str]]:
         ("/herramientas/matriz-riesgos", "/audio/tool-matriz-uso.mp3"),
         ("/herramientas/plazos", "/audio/tool-plazos-uso.mp3"),
         ("/herramientas/notificacion", "/audio/tool-notificacion-uso.mp3"),
+        ("/herramientas/mcp", "/audio/tool-mcp-uso.mp3"),
         ("/puntos-ciegos", "/audio/puntos-ciegos.mp3"),
         ("/descargas", "/audio/descargas.mp3"),
         ("/casos", "/audio/casos.mp3"),

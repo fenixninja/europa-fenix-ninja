@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MCPCommandDeck from "../../components/tools/MCPCommandDeck";
+import GuideAudioPlayer from "../../components/GuideAudioPlayer";
+import { SITE_AUDIO_BRIEFS } from "../../data/guideInteractions";
+---
+
+<BaseLayout
+  title="Servidor MCP del EU AI Act para tu IDE (Cursor · Claude · Antigravity)"
+  description="Conecta las 16 guías AESIA, 508 medidas, el notificador oficial y las 5 plantillas Markdown directo a tu IDE vía MCP 100% local (stdio), sin enviar código fuera de tu máquina."
+>
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+    <header class="max-w-3xl">
+      <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">
+        Model Context Protocol (MCP) // 100% Local Stdio · 7 Tools + 2 Prompts
+      </span>
+      <h1 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-tight mt-2">
+        Servidor <span class="text-gradient-crimson">MCP para tu IDE</span>
+      </h1>
+      <p class="text-sm text-neutral-400 mt-2">
+        Deja de rellenar formularios a mano: instala el MCP en 10 segundos y deja que tu agente audite tu repositorio
+        real contra el EU AI Act sin enviar ni un byte fuera de tu equipo.
+      </p>
+    </header>
+    <GuideAudioPlayer
+      client:load
+      eyebrow="COPILOTO FENIX // CÓMO CONECTAR EL MCP A TU IDE"
+      audioUrl={SITE_AUDIO_BRIEFS.toolMcpUso.audioUrl}
+      title={SITE_AUDIO_BRIEFS.toolMcpUso.audioTitle}
+      script={SITE_AUDIO_BRIEFS.toolMcpUso.audioScript}
+    />
+    <MCPCommandDeck client:load />
+  </section>
+</BaseLayout>

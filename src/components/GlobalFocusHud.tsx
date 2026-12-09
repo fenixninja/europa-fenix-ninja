@@ -25,6 +25,7 @@ function normalizeScope(path: string): { scopeKey: string; label: string } {
   if (clean === "/herramientas/matriz-riesgos") return { scopeKey: "page:/herramientas/matriz-riesgos", label: "Matriz Art. 9" };
   if (clean === "/herramientas/plazos") return { scopeKey: "page:/herramientas/plazos", label: "Plazos Art. 73" };
   if (clean === "/herramientas/notificacion") return { scopeKey: "page:/herramientas/notificacion", label: "Notificador AESIA/UE" };
+  if (clean === "/herramientas/mcp") return { scopeKey: "page:/herramientas/mcp", label: "MCP IDE" };
   if (clean === "/puntos-ciegos") return { scopeKey: "page:/puntos-ciegos", label: "Puntos Ciegos" };
   if (clean === "/casos") return { scopeKey: "page:/casos", label: "5 Casos Patrón" };
   if (clean === "/descargas") return { scopeKey: "page:/descargas", label: "Descargas" };
