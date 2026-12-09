@@ -283,8 +283,8 @@ export default function ToolsCommandCenter() {
           })}
         </div>
 
-        {/* Right Sticky Inspection Console */}
-        <aside className="lg:col-span-5 lg:sticky lg:top-20 border border-crimson-600/60 bg-void-800 p-6 space-y-5 shadow-[0_0_30px_rgba(220,38,38,0.14)] animate-fade-in-up" key={activeTool.id}>
+        {/* Right Sticky Inspection Console (no key remount so audio element stays unlocked) */}
+        <aside className="lg:col-span-5 lg:sticky lg:top-20 border border-crimson-600/60 bg-void-800 p-6 space-y-5 shadow-[0_0_30px_rgba(220,38,38,0.14)]">
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-neutral-800">
             <div className="flex items-center gap-2">
               <span className="font-display font-bold text-xs px-2.5 py-1 bg-crimson-600 text-void-900">

@@ -278,7 +278,12 @@ export default function GuideAudioPlayer({
 
     const tryPlay = () => {
       if (cancelled || !audioRef.current) return;
-      const promise = audioRef.current.play();
+      const audioEl = audioRef.current;
+      // Ensure browser starts loading if preload was deferred
+      if (audioEl.readyState === 0 && audioEl.networkState === 0) {
+        audioEl.load();
+      }
+      const promise = audioEl.play();
       if (promise !== undefined) {
         promise.catch((err: unknown) => {
           if (cancelled) return;
@@ -295,11 +300,8 @@ export default function GuideAudioPlayer({
       }
     };
 
-    if (el.readyState >= 2) {
-      tryPlay();
-    } else {
-      el.addEventListener("canplay", tryPlay, { once: true });
-    }
+    // Always invoke play() immediately: calling play() triggers buffering and uses active user gesture
+    tryPlay();
 
     return () => {
       cancelled = true;

@@ -1,5 +1,9 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.8.1 — 2026-12-09
+- Corrección de raíz en `GuideAudioPlayer.tsx` y `ToolsCommandCenter.tsx`: llamada directa a `audio.play()` en montaje (evitando esperar un `canplay` que Brave/Chrome difería cuando `readyState < 2`), eliminación del desmontaje (`key={activeTool.id}`) en la consola de `/herramientas` y aislamiento del listener de desbloqueo frente al botón Play.
+- Nueva suite automatizada E2E de audio `scripts/test_audio_all_pages.py` (`npm run test:audio`), ejecutada y verificada en **Brave real** sobre las **25 páginas con audio + 28 MP3 + cambio de tarjeta en `/herramientas`** (`25/25 OK`, `playing=1`, `0` errores JS/hidratación).
+
 ## v2.8.0 — 2026-12-09
 - Upgrade visual de frontera en la Home (`/`) y el Gráfico de Radar (`ComplianceRadar.tsx`):
   - **Radar con Sonar 360° giratorio** recortado dentro del hexágono (`clipPath`), anillo de umbral `50%` punteado, halo pulsante en la `Brecha #1`, **tira LED de 6 pilares** y selector de perfiles **Split-Channel con Spotlight Magnético**.

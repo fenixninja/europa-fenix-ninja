@@ -105,7 +105,13 @@ ElevenLabs `eleven_v4` interpreta etiquetas entre corchetes `[ ]` como instrucci
    # Generar solo los que falten (no sobreescribe existentes)
    python3 scripts/generate_audio.py
    ```
-4. Verifica el build y todos los checks del Kernel:
+4. Verifica el build, todos los checks del Kernel y la **suite automatizada de audio E2E en navegador real (25 páginas + 28 MP3s + cambio de tarjeta en `/herramientas`)**:
    ```bash
    python3 kernel/engine.py verify-all
+   npm run test:audio
    ```
+   El test ([scripts/test_audio_all_pages.py](../scripts/test_audio_all_pages.py)) levanta `dist/` en local, abre Brave/Chromium en modo headless y comprueba en cada una de las 25 páginas que:
+   - Todos los 28 `.mp3` existen, superan 50 KB y tienen cabecera ID3/MPEG válida.
+   - Hay `0` errores JS o de hidratación en consola.
+   - El audio arranca automáticamente (`!audio.paused && audio.currentTime > 0 && duration > 5s`).
+   - El bloqueo de voz única (`fenix-audio-playing`) mantiene `playingCount === 1` incluso al cambiar entre tarjetas en `/herramientas`.
