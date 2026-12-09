@@ -19,7 +19,7 @@ function prettifyScope(key: string): string {
   if (key === "page:/puntos-ciegos") return "Puntos Ciegos";
   if (key === "page:/casos") return "Casos Reales";
   if (key === "page:/descargas" || key === "downloads-vault") return "Bóveda Descargas";
-  if (key === "page:/sobre-mi") return "Sobre fenix.ninja";
+  if (key === "page:/sobre-mi") return "Fenix (Sobre mí)";
   if (key === "tool-classifier" || key === "page:/herramientas/clasificador") return "Clasificador RIA";
   if (key === "tool-checklists" || key === "page:/herramientas/checklists") return "Autoevaluador L1–L9";
   if (key === "tool-risk-matrix" || key === "page:/herramientas/matriz-riesgos") return "Matriz Riesgos 5×5";
@@ -29,13 +29,13 @@ function prettifyScope(key: string): string {
     const m = key.match(/\/guias\/(\d{2})/);
     return m ? `Módulo ${m[1]}` : "Módulo RIA";
   }
-  if (key.startsWith("alerts-")) return "Escáner Puntos Ciegos";
+  if (key.startsWith("alerts:") || key.startsWith("alerts-")) return "Escáner Puntos Ciegos";
   return key.replace(/^page:/, "");
 }
 
 function classifyCategory(key: string): "guides" | "tools" | "risks" | "other" {
   if (key.includes("tool-") || key.includes("/herramientas")) return "tools";
-  if (key.includes("puntos-ciegos") || key.includes("alerts-") || key.includes("/casos")) return "risks";
+  if (key.includes("puntos-ciegos") || key.startsWith("alerts:") || key.startsWith("alerts-") || key.includes("/casos")) return "risks";
   if (key.startsWith("guia-") || key.includes("/guias") || key === "catalog-cards") return "guides";
   return "other";
 }
@@ -120,10 +120,10 @@ function readSnapshot(): TelemetrySnapshot {
     grandTotal,
     topScopes,
     categories: [
-      { id: "guides", label: "Guías y Lectura", seconds: catTotals.guides, color: "#EF4444" },
+      { id: "guides", label: "Guías", seconds: catTotals.guides, color: "#EF4444" },
       { id: "tools", label: "Herramientas", seconds: catTotals.tools, color: "#22C55E" },
       { id: "risks", label: "Riesgos y Casos", seconds: catTotals.risks, color: "#F59E0B" },
-      { id: "other", label: "Inicio y Descargas", seconds: catTotals.other, color: "#737373" },
+      { id: "other", label: "Inicio y Otros", seconds: catTotals.other, color: "#A3A3A3" },
     ],
     guidesMastered,
     checklistsAnswered,
@@ -215,35 +215,47 @@ export default function VisitorTelemetryPanel() {
         </div>
       </div>
 
-      {/* Main 2-Column Visual Telemetry: Donut SVG + Top 6 Horizontal Bars */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        {/* Donut SVG */}
-        <div className="lg:col-span-5 border border-neutral-800 bg-void-900 p-5 flex flex-col sm:flex-row items-center gap-5">
-          <div className="relative shrink-0">
-            <svg viewBox="0 0 140 140" className="w-36 h-36" aria-label="Distribución de tiempo por área">
-              <circle cx="70" cy="70" r={r} fill="none" stroke="#1F1F1F" strokeWidth="14" />
+      {/* Main 2-Column Visual Telemetry: Tactical Donut SVG + Top 6 Horizontal Bars */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        {/* Donut SVG Stacked Cleanly (Zero Overflow) */}
+        <div className="lg:col-span-5 border border-neutral-800 bg-void-900 p-5 flex flex-col items-center justify-between gap-4 overflow-hidden">
+          <div className="w-full flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-neutral-500">
+            <span>Distribución de atención</span>
+            <span className="text-crimson-500">RADIAL</span>
+          </div>
+
+          <div className="relative shrink-0 my-1">
+            <svg viewBox="0 0 160 160" className="w-40 h-40" aria-label="Distribución de tiempo por área">
+              {/* Outer subtle tactical ring */}
+              <circle cx="80" cy="80" r="68" fill="none" stroke="#1F1F1F" strokeWidth="1" strokeDasharray="3 4" />
+              {/* Base track */}
+              <circle cx="80" cy="80" r={r} fill="none" stroke="#1A1A1A" strokeWidth="13" />
+              {/* Inner dashed telemetry ring */}
+              <circle cx="80" cy="80" r="41" fill="none" stroke="#262626" strokeWidth="1" strokeDasharray="2 4" />
               {totalCatSec > 0 &&
                 snap.categories.map((cat) => {
                   if (cat.seconds <= 0) return null;
                   const frac = cat.seconds / totalCatSec;
-                  const segLen = Math.max(3, frac * circ);
+                  const rawLen = frac * circ;
+                  const gap = snap.categories.filter((c) => c.seconds > 0).length > 1 ? 4 : 0;
+                  const segLen = Math.max(2, rawLen - gap);
                   const dashArray = `${segLen} ${circ - segLen}`;
                   const dashOffset = -offsetAcc;
-                  offsetAcc += segLen;
+                  offsetAcc += rawLen;
                   const isHov = hoveredCat === cat.id;
                   return (
                     <circle
                       key={cat.id}
-                      cx="70"
-                      cy="70"
+                      cx="80"
+                      cy="80"
                       r={r}
                       fill="none"
                       stroke={cat.color}
-                      strokeOpacity={hoveredCat && !isHov ? 0.3 : 0.78}
-                      strokeWidth={isHov ? 18 : 14}
+                      strokeOpacity={hoveredCat && !isHov ? 0.28 : 0.85}
+                      strokeWidth={isHov ? 16 : 13}
                       strokeDasharray={dashArray}
                       strokeDashoffset={dashOffset}
-                      transform="rotate(-90 70 70)"
+                      transform="rotate(-90 80 80)"
                       className="transition-all duration-300 cursor-pointer"
                       onMouseEnter={() => setHoveredCat(cat.id)}
                       onMouseLeave={() => setHoveredCat(null)}
@@ -251,38 +263,38 @@ export default function VisitorTelemetryPanel() {
                   );
                 })}
             </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-3">
-              <span className="text-[9px] font-mono uppercase text-neutral-500">
-                {activeHover ? activeHover.label.split(" ")[0] : "TOTAL"}
+            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-4">
+              <span className="text-[9px] font-mono uppercase tracking-wider text-neutral-400 truncate max-w-[82px]">
+                {activeHover ? activeHover.label : "TOTAL"}
               </span>
-              <span className="font-display font-bold text-sm text-white tabular-nums">
+              <span className="font-display font-bold text-xs text-white tabular-nums mt-0.5">
                 {activeHover ? formatFocusTime(activeHover.seconds) : formatFocusTime(totalCatSec)}
               </span>
             </div>
           </div>
 
-          <div className="flex-1 w-full space-y-2">
-            <div className="text-[10px] font-mono uppercase tracking-widest text-neutral-500 mb-1">
-              Distribución de atención
-            </div>
+          <div className="w-full space-y-1.5 pt-2 border-t border-neutral-800/80">
             {snap.categories.map((cat) => {
               const pct = totalCatSec > 0 ? Math.round((cat.seconds / totalCatSec) * 100) : 0;
+              const isHov = hoveredCat === cat.id;
               return (
                 <div
                   key={cat.id}
                   onMouseEnter={() => setHoveredCat(cat.id)}
                   onMouseLeave={() => setHoveredCat(null)}
-                  className="flex items-center justify-between gap-2 text-xs font-mono cursor-pointer py-0.5"
+                  className={`flex items-center justify-between gap-2 text-[11px] font-mono cursor-pointer px-2 py-1 transition-colors ${
+                    isHov ? "bg-void-800 text-white" : "text-neutral-300"
+                  }`}
                 >
-                  <span className="inline-flex items-center gap-2 text-neutral-300 truncate">
+                  <span className="inline-flex items-center gap-2 min-w-0">
                     <span
-                      className="w-2.5 h-2.5 shrink-0 border border-neutral-800"
-                      style={{ backgroundColor: cat.color, opacity: 0.78 }}
+                      className="w-2.5 h-2.5 shrink-0 border border-neutral-900"
+                      style={{ backgroundColor: cat.color, opacity: 0.85 }}
                     />
                     <span className="truncate">{cat.label}</span>
                   </span>
-                  <span className="text-neutral-400 tabular-nums shrink-0">
-                    {pct}% · {formatFocusTime(cat.seconds)}
+                  <span className="text-neutral-400 tabular-nums shrink-0 whitespace-nowrap">
+                    <strong className="text-white">{pct}%</strong> · {formatFocusTime(cat.seconds)}
                   </span>
                 </div>
               );
