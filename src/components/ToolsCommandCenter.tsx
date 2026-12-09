@@ -112,7 +112,7 @@ const TOOLS: ToolSpec[] = [
     num: "06",
     href: "/herramientas/mcp",
     scopeKey: "tool-mcp",
-    impactTag: "MCP STDIO // 7 TOOLS + IDE",
+    impactTag: "MCP STDIO // 10 TOOLS + IDE",
     title: "Servidor MCP para tu IDE",
     hook: "Conecta las 16 guías AESIA, 508 medidas y 5 plantillas .MD directo a Cursor, Claude, Antigravity o VS Code 100% en local.",
     estTime: "10 seg",

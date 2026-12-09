@@ -136,6 +136,24 @@ const MCP_TOOLS: {
     desc: "Evalúa el perfil técnico de tu repositorio y genera matriz priorizada de brechas + archivos a crear.",
     sampleArgs: '{ system_name: "RecruitBot", uses_rag: true, high_risk_domain: true }',
   },
+  {
+    name: "simulate_risk_matrix_art9",
+    tag: "ART. 9 // MATRIZ 5×5",
+    desc: "Simula los 11 riesgos oficiales del Sandbox (RRHH / MDR) o riesgos propios frente al apetito al riesgo.",
+    sampleArgs: '{ sandbox_case: "rrhh", appetite_threshold: 9 }',
+  },
+  {
+    name: "scan_project_dependencies",
+    tag: "ESCÁNER LOCAL // SRC + SCRIPTS",
+    desc: "Escanea manifiestos y endpoints HTTP en src/ y scripts/ separando IA en runtime de contenido sintético offline (Art. 50).",
+    sampleArgs: '{ project_path: "/ruta/a/tu/proyecto" }',
+  },
+  {
+    name: "generate_art50_disclosure",
+    tag: "ART. 50 // MD · HTML · JSON-LD",
+    desc: "Genera avisos y metadatos listos para pegar para chatbots, voz sintética, deepfakes y texto generado con IA.",
+    sampleArgs: '{ content_type: "synthetic_audio", format: "json_ld", system_name: "MiWeb" }',
+  },
 ];
 
 const COPYABLE_PROMPTS: {
@@ -367,7 +385,7 @@ export default function MCPCommandDeck() {
               <span className={`w-1.5 h-1.5 ${isLive ? "bg-crimson-500 animate-pulse" : "bg-neutral-600"}`} />
             )}
             <Wrench className="w-3.5 h-3.5 text-crimson-500" />
-            <span>03 // 7 Tools + Prompts</span>
+            <span>03 // 10 Tools + Prompts</span>
             <span className="text-[10px] tabular-nums text-neutral-500 ml-0.5">{formatFocusTime(times.catalog || 0)}</span>
           </button>
         </div>
@@ -511,7 +529,7 @@ export default function MCPCommandDeck() {
                     <span className="text-crimson-500 font-bold">⇄</span>
                     <div className="flex-1 border border-crimson-600 bg-crimson-950/30 py-2 px-1 text-white font-bold">
                       MCP LOCAL<br />
-                      <span className="text-[9px] text-crimson-300">7 tools · 508 MG</span>
+                      <span className="text-[9px] text-crimson-300">10 tools · 508 MG</span>
                     </div>
                     <span className="text-green-400 font-bold">⇄</span>
                     <div className="flex-1 border border-neutral-700 bg-void-900 py-2 px-1 text-white">
@@ -541,7 +559,7 @@ export default function MCPCommandDeck() {
                     onClick={() => setActiveTab("catalog")}
                     className="inline-flex items-center justify-center gap-1.5 border border-neutral-700 bg-void-800 hover:border-crimson-500 px-3 py-2 text-[11px] font-mono uppercase text-neutral-200 hover:text-white transition-colors cursor-pointer"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-crimson-500" /> 7 Tools
+                    <Sparkles className="w-3.5 h-3.5 text-crimson-500" /> 10 Tools
                   </button>
                 </div>
               </div>
@@ -663,7 +681,7 @@ export default function MCPCommandDeck() {
             {/* Left: 7 Tools */}
             <div className="lg:col-span-7 space-y-2.5">
               <span className="text-[10px] font-mono uppercase tracking-widest text-crimson-500 font-bold block">
-                7 TOOLS DETERMINISTAS DISPONIBLES
+                10 TOOLS DETERMINISTAS + 5 RESOURCES (ria://)
               </span>
               <div className="fenix-scroll space-y-2 max-h-[430px] overflow-y-auto pr-1">
                 {MCP_TOOLS.map((t) => (

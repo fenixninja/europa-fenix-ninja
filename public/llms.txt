@@ -5,7 +5,8 @@
 ## Conectar como Servidor MCP (100% Local vía stdio)
 - Repositorio GitHub: https://github.com/fenixninja/eu-ai-act-mcp
 - Comando directo: `npx -y github:fenixninja/eu-ai-act-mcp`
-- 7 Tools deterministas: `classify_ai_system`, `check_notification_obligations`, `generate_compliance_template`, `search_aesia_measures`, `calculate_incident_deadlines`, `get_guide_and_blindspots`, `audit_project_gaps`.
+- 10 Tools deterministas: `classify_ai_system`, `check_notification_obligations`, `generate_compliance_template`, `search_aesia_measures`, `calculate_incident_deadlines`, `get_guide_and_blindspots`, `audit_project_gaps`, `simulate_risk_matrix_art9`, `scan_project_dependencies`, `generate_art50_disclosure`.
+- 5 MCP Resources: `ria://guides/catalog`, `ria://guides/{01..16}`, `ria://blind-spots`, `ria://agencies`, `ria://sandbox/cases`.
 - 2 Prompts listos: `auditar-este-repo-ria`, `crisis-incidente-art73`.
 
 ## 6 Herramientas Interactivas (Web)
