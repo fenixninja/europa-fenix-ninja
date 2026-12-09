@@ -16,6 +16,8 @@ import {
   Crosshair,
   ArrowRight,
   Tag,
+  Info,
+  X,
 } from "lucide-react";
 import DownloadGate from "./DownloadGate";
 import GuideAudioPlayer from "./GuideAudioPlayer";
@@ -76,6 +78,7 @@ function renderMd(md: string): string {
 export default function GuideViewer({ guide, allGuides = [], impactTag, missions = [] }: Props) {
   // Default to focused 'legal' tab instead of stacking 4 screens of text
   const [tab, setTab] = useState<ViewTab>("legal");
+  const [showMeta, setShowMeta] = useState(false);
   const [readPct, setReadPct] = useState(0);
   const [progressMap, setProgressMap] = useState<Record<string, GuideProgressRecord>>({});
   const [radarScore, setRadarScore] = useState<number>(0);
@@ -384,6 +387,20 @@ export default function GuideViewer({ guide, allGuides = [], impactTag, missions
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {Object.keys(guide.meta).length > 0 && (
+            <button
+              type="button"
+              onClick={() => setShowMeta((m) => !m)}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider border transition-colors cursor-pointer ${
+                showMeta
+                  ? "border-crimson-600 bg-crimson-600/20 text-white"
+                  : "border-neutral-800 bg-void-800 text-neutral-400 hover:border-white hover:text-white"
+              }`}
+              title="Ver ficha técnica oficial (NIPO, versión, marco normativo y licencia)"
+            >
+              <Info className="w-3.5 h-3.5 text-crimson-500" /> Ficha
+            </button>
+          )}
           {guide.checklist_id && (
             <a
               href={`/herramientas/checklists?id=${guide.checklist_id}`}
@@ -401,24 +418,36 @@ export default function GuideViewer({ guide, allGuides = [], impactTag, missions
         </div>
       </div>
 
+      {/* Collapsible Official Metadata Drawer (triggered from ⓘ Ficha button) */}
+      {showMeta && Object.keys(guide.meta).length > 0 && (
+        <div className="border border-neutral-800 bg-void-800 p-4 space-y-3 animate-fade-in-up">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-neutral-900">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-crimson-500 font-bold">
+              Ficha oficial AESIA / SEDIA
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowMeta(false)}
+              className="text-neutral-500 hover:text-white cursor-pointer"
+              aria-label="Cerrar ficha oficial"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {Object.entries(guide.meta).map(([k, v]) => (
+              <div key={k} className="border border-neutral-900 bg-void-900 p-2.5">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-crimson-500 mb-0.5">{k}</div>
+                <div className="text-xs text-neutral-300 leading-snug">{v.replace(/\*+/g, "")}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* TAB 1: LEGAL / DIRECCIÓN */}
       {(tab === "legal" || tab === "all") && (
         <div className="space-y-5 animate-fade-in-up">
-          {Object.keys(guide.meta).length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {Object.entries(guide.meta)
-                .slice(0, 6)
-                .map(([k, v]) => (
-                  <div key={k} className="border border-neutral-800 bg-void-800 p-3">
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-crimson-500 mb-1">
-                      {k}
-                    </div>
-                    <div className="text-xs text-neutral-300 leading-relaxed">{v}</div>
-                  </div>
-                ))}
-            </div>
-          )}
-
           {legalHtml && (
             <section className="border border-crimson-600/40 bg-void-800 p-6 sm:p-8">
               <div className="flex items-center gap-2.5 pb-3 border-b border-crimson-600/30 mb-4">
