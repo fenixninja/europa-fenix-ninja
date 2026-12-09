@@ -17,4 +17,12 @@ Todas las descargas del sitio están centralizadas en:
   - **`auth` (Fase final):** muestra modal de registro/login, autentica al usuario contra un backend externo ligero (p. ej. Supabase Auth + Storage con URLs firmadas o Cloudflare Worker + R2) y entrega un enlace firmado de un solo uso sin exponer los ficheros en el repositorio público.
 
 ## 4. Privacidad por Diseño
-Las herramientas interactivas (Clasificador RIA, Autoevaluador `L1–L9`, Simulador de Riesgos Art. 9 y Calculadora de Plazos) se ejecutan **100% en cliente** con persistencia opcional en `localStorage`. Ningún dato introducido por el visitante sobre sus sistemas de IA se transmite a servidores externos.
+Las herramientas interactivas (Clasificador RIA, Autoevaluador `L1–L9`, Simulador de Riesgos Art. 9 y Calculadora de Plazos), así como el progreso de dominio de las 16 guías (`europa_fenix_guide_progress_v1`), se ejecutan **100% en cliente** con persistencia opcional en `localStorage`. Ningún dato introducido por el visitante sobre sus sistemas de IA se transmite a servidores externos.
+
+## 5. Capa Interactiva y Audio (`unicornstamers.com` + ElevenLabs `v4`)
+Para transformar la lectura normativa en experiencia activa y memorable:
+- **18 Audios estáticos (`public/audio/`):** generados con la voz clonada `Fenix` (`eleven_v4`, `mp3_44100_128`) para Home, Puntos Ciegos y las 16 guías (con respaldo regional en `public/audiolatam/`). Ver metodología completa de tono, copy persuasivo y Audio Tags en [docs/AUDIO_Y_COPYWRITING_VOZ.md](./AUDIO_Y_COPYWRITING_VOZ.md).
+- **Reproductor con Subtítulos Estilo Reel (`src/components/GuideAudioPlayer.tsx`):** progreso a 60 fps (`requestAnimationFrame`), salto `±10s`, velocidad `1x–2x`, botón `CC` con resaltado karaoke palabra por palabra y transcripción limpia sin `[tags]`.
+- **48 Flashcards 3D de Auditoría AESIA (`src/components/GuideFlashcards.tsx`):** 3 tarjetas interactivas con giro 3D por guía (*Pregunta del auditor* → *Evidencia requerida*).
+- **48 Preguntas de Test Práctico (`src/components/GuideQuiz.tsx` + `src/components/GuidesProgressBanner.tsx`):** 3 casos reales por guía con feedback legal inmediato y barra de progreso global (`0 / 16 guías dominadas`).
+- **Lectura activa (`src/components/GuideViewer.tsx`):** barra fija carmesí de progreso de scroll, secciones Legal/Ingeniería colapsables y pestaña dedicada `Test + Flashcards`.

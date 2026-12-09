@@ -1,5 +1,11 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v1.2.0 — 2026-12-09
+- Capa interactiva completa en las 16 guías: 48 Flashcards 3D de auditoría AESIA (`GuideFlashcards.tsx`), 48 preguntas de test práctico con progreso en `localStorage` (`GuideQuiz.tsx`, `GuidesProgressBanner.tsx`), barra de progreso de lectura y secciones colapsables (`GuideViewer.tsx`).
+- Generación de 18 audios en español con voz clonada `Fenix` (`eleven_v4`, `mp3_44100_128`) para Home, Puntos Ciegos y Guías 01–16 (`scripts/generate_audio.py`), archivando la versión previa en `public/audiolatam/`.
+- Reproductor `GuideAudioPlayer.tsx` actualizado con barra de progreso a 60 fps (`requestAnimationFrame`), subtítulos sincronizados estilo Reel (`CC`) y limpieza automática de Audio Tags en texto visible.
+- Documentación de tono de voz, fórmula de copy persuasivo y flujo ElevenLabs añadida en `docs/AUDIO_Y_COPYWRITING_VOZ.md`.
+
 ## v1.1.0 — 2026-12-09
 - Alineación de `K_apariencia` con la identidad visual real de `https://unicornstamers.com/` (`void` `#050505`/`#0A0A0A`/`#121212`, `crimson` `#DC2626`/`#EF4444`/`#7F1D1D`, `Orbitron` + `Rajdhani` + `font-mono`, `bg-cyber-grid`, geometría afilada e inclinada `-skew-x-12`).
 - Documentación canónica añadida en `docs/SISTEMA_VISUAL.md` y limpieza de activos legacy (`public/fonts/`, `public/images/fenix_poligon.png`).

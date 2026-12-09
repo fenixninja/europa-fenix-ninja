@@ -5,7 +5,8 @@ Web estática de marca personal (**fenix.ninja**) desplegable en **GitHub Pages*
 $$\text{europa.fenix.ninja} = \text{IA} \triangleright (K_{\text{seguridad}} \oplus K_{\text{datos}} \oplus K_{\text{apariencia}} \oplus K_{\text{estatico}})(d) \implies (\text{App} \models R) \land \text{Traza}(\text{App})$$
 
 ## Qué incluye
-- **16 Guías interactivas** de AESIA/SEDIA con selector instantáneo de perfil: **Dirección / Legal / Compliance** vs. **Ingeniería / ML / DevOps**, más bloques de omisiones y puntos ciegos.
+- **16 Guías interactivas** de AESIA/SEDIA con selector instantáneo de perfil (**Dirección / Legal / Compliance** vs. **Ingeniería / ML / DevOps**), barra de progreso de lectura, secciones colapsables, **48 Flashcards 3D de auditoría AESIA** y **48 preguntas de test práctico** con progreso local (`0 / 16 guías dominadas`).
+- **18 Audios con voz clonada `Fenix` (ElevenLabs `eleven_v4`)** integrados en Home, Puntos Ciegos y las 16 guías, con reproductor a 60 fps y **subtítulos estilo Reel en vivo** (`CC`).
 - **Suite interactiva 100% client-side (0 datos enviados a terceros):**
   - **Clasificador de Riesgo y Rol RIA** (exclusiones Art. 2, trampa de reclasificación Art. 25, EIDF/FRIA, Anexo VI/VII + exportación `.md`).
   - **Autoevaluador Web de los 12 Checklists** (`508` filas `Autoeval MG`, escala `L1–L9`, cuestiones orientativas oficiales, `localStorage` y exportación `.md`).
@@ -32,6 +33,7 @@ python3 kernel/engine.py verify-all
 
 ## Documentación
 - [docs/SISTEMA_VISUAL.md](./docs/SISTEMA_VISUAL.md) *(especificación oficial de colores, fuentes y estilo `unicornstamers.com`)*
+- [docs/AUDIO_Y_COPYWRITING_VOZ.md](./docs/AUDIO_Y_COPYWRITING_VOZ.md) *(tono de voz `Fenix`, fórmula de copy persuasivo, Audio Tags `eleven_v4` y subtítulos Reel)*
 - [docs/ARQUITECTURA.md](./docs/ARQUITECTURA.md)
 - [docs/DESPLIEGUE_GITHUB_PAGES.md](./docs/DESPLIEGUE_GITHUB_PAGES.md)
 - [docs/KERNEL_Y_TRAZABILIDAD.md](./docs/KERNEL_Y_TRAZABILIDAD.md)
