@@ -4,6 +4,7 @@ import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 import ComplianceRadar from "../ComplianceRadar";
 import FenixMicroViz from "../FenixMicroViz";
 import ToolDeliverableHelper from "../ToolDeliverableHelper";
+import type { ExcelSheetSpec } from "../../lib/excelExport";
 
 interface Answers {
   excluded: "no" | "yes" | null;
@@ -338,6 +339,32 @@ export default function RIAClassifier() {
                 title="Diagnóstico RIA listo para integrar"
                 getMarkdown={buildMarkdown}
                 filename="diagnostico-eu-ai-act.md"
+                getExcelSheets={(): ExcelSheetSpec[] => [
+                  {
+                    name: "Diagnóstico RIA",
+                    headers: ["Campo", "Resultado"],
+                    columnWidths: [28, 56],
+                    rows: [
+                      ["Clasificación", summary.level],
+                      ["Rol legal efectivo", effectiveRole],
+                      [
+                        "Alerta Art. 25",
+                        a.reclassified === "yes"
+                          ? "SÍ — Reclasificado automáticamente a Proveedor"
+                          : "No",
+                      ],
+                      ["Plazo objetivo", summary.deadline],
+                      ["Evaluación de conformidad", summary.conformity],
+                      ["EIDF / FRIA (Art. 27)", summary.fria],
+                    ],
+                  },
+                  {
+                    name: "Hoja de Ruta",
+                    headers: ["Paso", "Acción recomendada"],
+                    columnWidths: [10, 68],
+                    rows: summary.actions.map((act, idx) => [idx + 1, act]),
+                  },
+                ]}
                 gitPath="docs/compliance/diagnostico-ria.md"
                 gitHint="Guarda este veredicto en tu repo como portada del expediente técnico (Anexo IV) y revísalo en cada PR que cambie la finalidad o arquitectura del modelo."
                 jiraHint="Crea una épica 'EU AI Act — Conformidad' y pega los pasos recomendados como subtareas asignadas a Legal, Producto e Ingeniería."

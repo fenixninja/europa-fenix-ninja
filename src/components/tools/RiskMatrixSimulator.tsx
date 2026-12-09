@@ -4,6 +4,7 @@ import riskData from "../../data/generated/risk_example.json";
 import DownloadGate from "../DownloadGate";
 import FenixMicroViz from "../FenixMicroViz";
 import ToolDeliverableHelper from "../ToolDeliverableHelper";
+import type { ExcelSheetSpec } from "../../lib/excelExport";
 import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 
 interface RiskItem {
@@ -162,6 +163,63 @@ export default function RiskMatrixSimulator() {
         title="Matriz de Riesgos Art. 9 lista para integrar"
         getMarkdown={buildMarkdown}
         filename={`matriz-riesgos-${activeCase.id}.md`}
+        getExcelSheets={(): ExcelSheetSpec[] => [
+          {
+            name: "Resumen Art 9",
+            headers: ["Campo", "Valor"],
+            columnWidths: [30, 48],
+            rows: [
+              ["Caso simulado", activeCase.name],
+              ["Clasificación RIA", activeCase.ria_classification],
+              ["Umbral apetito al riesgo", `<= ${activeCase.appetite_threshold}`],
+              ["Riesgos totales", activeCase.risks.length],
+              [
+                "Sobre umbral (Inherente)",
+                activeCase.risks.filter((r) => r.inherent_impact * r.inherent_prob > activeCase.appetite_threshold).length,
+              ],
+              [
+                "Sobre umbral (Residual)",
+                activeCase.risks.filter((r) => r.residual_impact * r.residual_prob > activeCase.appetite_threshold).length,
+              ],
+            ],
+          },
+          {
+            name: "Matriz 5x5",
+            headers: [
+              "ID",
+              "Componente",
+              "Categoría",
+              "Amenaza",
+              "Control aplicado",
+              "Imp. Inh",
+              "Prob. Inh",
+              "Score Inh",
+              "Imp. Res",
+              "Prob. Res",
+              "Score Res",
+              "Estado Residual",
+            ],
+            columnWidths: [10, 20, 18, 38, 38, 10, 10, 11, 10, 10, 11, 16],
+            rows: activeCase.risks.map((r) => {
+              const inh = r.inherent_impact * r.inherent_prob;
+              const res = r.residual_impact * r.residual_prob;
+              return [
+                r.id,
+                r.component,
+                r.category,
+                r.threat,
+                r.control,
+                r.inherent_impact,
+                r.inherent_prob,
+                inh,
+                r.residual_impact,
+                r.residual_prob,
+                res,
+                res <= activeCase.appetite_threshold ? "Aceptable" : "Sobre umbral",
+              ];
+            }),
+          },
+        ]}
         gitPath={`docs/compliance/riesgos-art9-${activeCase.id}.md`}
         gitHint="Incluye esta tabla en tu repositorio de ingeniería como evidencia viva del Art. 9 y actualízala antes de cada release mayor o cambio de modelo."
         jiraHint="Convierte cada fila marcada como 'Sobre umbral' en un ticket de mitigación bloqueante para salida a producción."

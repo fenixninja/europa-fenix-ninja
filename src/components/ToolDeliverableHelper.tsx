@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Download, Copy, Check, GitBranch, ListTodo, FileText, Terminal } from "lucide-react";
+import { Download, Copy, Check, GitBranch, ListTodo, FileText, Terminal, FileSpreadsheet } from "lucide-react";
+import { downloadExcelWorkbook, type ExcelSheetSpec } from "../lib/excelExport";
 
 type TargetSystem = "git" | "jira" | "notion";
 
@@ -7,6 +8,8 @@ interface Props {
   title?: string;
   getMarkdown: () => string;
   filename: string;
+  getExcelSheets?: () => ExcelSheetSpec[];
+  excelFilename?: string;
   gitPath: string;
   gitHint: string;
   jiraHint: string;
@@ -23,6 +26,8 @@ export default function ToolDeliverableHelper({
   title = "Entregable e integración en tu sistema",
   getMarkdown,
   filename,
+  getExcelSheets,
+  excelFilename,
   gitPath,
   gitHint,
   jiraHint,
@@ -30,7 +35,20 @@ export default function ToolDeliverableHelper({
 }: Props) {
   const [copied, setCopied] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
+  const [excelDone, setExcelDone] = useState(false);
   const [activeTarget, setActiveTarget] = useState<TargetSystem>("git");
+
+  const handleExcelDownload = async () => {
+    if (!getExcelSheets) return;
+    try {
+      const targetName = excelFilename || filename.replace(/\.md$/i, ".xlsx");
+      await downloadExcelWorkbook(targetName, getExcelSheets());
+      setExcelDone(true);
+      window.setTimeout(() => setExcelDone(false), 1800);
+    } catch {
+      // Ignore export error
+    }
+  };
 
   const handleDownload = () => {
     const md = getMarkdown();
@@ -78,6 +96,16 @@ export default function ToolDeliverableHelper({
             {downloaded ? <Check className="w-3.5 h-3.5" /> : <Download className="w-3.5 h-3.5" />}
             {downloaded ? "Descargado" : "Descargar .MD"}
           </button>
+          {getExcelSheets && (
+            <button
+              type="button"
+              onClick={handleExcelDownload}
+              className="inline-flex items-center gap-1.5 border border-green-600/60 bg-green-600/15 hover:bg-green-600 px-3.5 py-1.5 text-[11px] font-mono uppercase font-bold text-green-400 hover:text-white transition-colors cursor-pointer"
+            >
+              {excelDone ? <Check className="w-3.5 h-3.5" /> : <FileSpreadsheet className="w-3.5 h-3.5" />}
+              {excelDone ? "Excel generado" : "Descargar Excel (.xlsx)"}
+            </button>
+          )}
           <button
             type="button"
             onClick={handleCopy}

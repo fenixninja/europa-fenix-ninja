@@ -1,5 +1,8 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.2.0 — 2026-12-09
+- Exportación real a **Excel (`.xlsx`) 100% en el navegador** (`src/lib/excelExport.ts` con carga diferida de `write-excel-file/browser`) integrada en `ToolDeliverableHelper.tsx` y conectada en las 4 herramientas (`ChecklistEvaluator.tsx`, `RiskMatrixSimulator.tsx`, `RIAClassifier.tsx` y `DeadlinesCalculator.tsx`) con libros multi-hoja ya rellenos con las respuestas del usuario.
+
 ## v2.1.1 — 2026-12-09
 - Generado el audio `public/audio/descargas.mp3` (`eleven_v4`, voz `Fenix`) e integrado `<GuideAudioPlayer />` en modo `COPILOTO FENIX // CENTRO DE DESCARGAS` en `src/pages/descargas.astro` (28 archivos MP3 activos).
 

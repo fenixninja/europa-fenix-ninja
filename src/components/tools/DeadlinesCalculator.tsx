@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Clock, AlertOctagon, Archive, ShieldAlert } from "lucide-react";
 import FenixMicroViz from "../FenixMicroViz";
 import ToolDeliverableHelper from "../ToolDeliverableHelper";
+import type { ExcelSheetSpec } from "../../lib/excelExport";
 import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 
 type Severity = "critical" | "death" | "standard";
@@ -203,6 +204,39 @@ export default function DeadlinesCalculator() {
           title="Calendario Legal Art. 73 y Retención listo para integrar"
           getMarkdown={buildMarkdown}
           filename="plazos-incidentes-eu-ai-act.md"
+          getExcelSheets={(): ExcelSheetSpec[] => [
+            {
+              name: "Plazos y Retención",
+              headers: ["Obligación", "Base Legal", "Fecha Base", "Plazo", "Fecha Límite", "Notas Críticas"],
+              columnWidths: [28, 18, 14, 16, 26, 46],
+              rows: [
+                [
+                  `Notificación incidente: ${info.title}`,
+                  info.legalRef,
+                  incidentDate,
+                  `${info.days} días naturales`,
+                  incidentDeadline,
+                  "No alterar ni reentrenar el sistema sin avisar a AESIA/ENISA.",
+                ],
+                [
+                  "Retención de logs automáticos",
+                  "Arts. 12, 19 y 26.6",
+                  launchDate,
+                  "Mínimo 6 meses",
+                  logsUntil,
+                  "Coordinar pseudonimización con derecho de supresión RGPD (Art. 17).",
+                ],
+                [
+                  "Documentación técnica Anexo IV y Declaración UE",
+                  "Art. 18",
+                  launchDate,
+                  "10 años",
+                  techDocUntil,
+                  "Incluye Anexo IV, SGC y decisiones de Organismos Notificados.",
+                ],
+              ],
+            },
+          ]}
           gitPath="docs/runbooks/incidentes-art73-ria.md"
           gitHint="Incrusta este calendario en tu runbook de respuesta a incidentes (DevOps/SRE) para activar automáticamente alertas de notificación 2/10/15 días."
           jiraHint="Crea un ticket de guardia o incidente P0 con las fechas límite exactas de notificación ante AESIA/ENISA y el bloqueo de alteración forense."

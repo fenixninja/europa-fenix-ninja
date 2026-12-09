@@ -5,6 +5,7 @@ import DownloadGate from "../DownloadGate";
 import ComplianceRadar from "../ComplianceRadar";
 import FenixMicroViz from "../FenixMicroViz";
 import ToolDeliverableHelper from "../ToolDeliverableHelper";
+import type { ExcelSheetSpec } from "../../lib/excelExport";
 import { formatFocusTime, useFocusTimer } from "../../lib/useFocusTimer";
 
 interface RowState {
@@ -272,6 +273,40 @@ export default function ChecklistEvaluator() {
           title={`Plan de Adaptación — ${current.article}`}
           getMarkdown={buildMarkdown}
           filename={`autoeval-${current.id}.md`}
+          getExcelSheets={(): ExcelSheetSpec[] => [
+            {
+              name: "Resumen Plan",
+              headers: ["Métrica", "Valor"],
+              columnWidths: [34, 24],
+              rows: [
+                ["Ámbito", `${current.title} (${current.article})`],
+                ["Progreso", `${stats.answered}/${stats.total} (${stats.pct}%)`],
+                ["Madurez media (aplicables)", `${stats.avgScore}%`],
+                ["01. Documentar e implementar", stats.buckets["01"]],
+                ["02. Implementar", stats.buckets["02"]],
+                ["03. Adaptación completa", stats.buckets["03"]],
+                ["04. Documentar", stats.buckets["04"]],
+                ["05. No necesaria", stats.buckets["05"]],
+              ],
+            },
+            {
+              name: "Autoeval MG",
+              headers: ["Apartado", "MG", "Medida", "Dificultad", "Madurez", "Plan de Adaptación"],
+              columnWidths: [14, 12, 56, 14, 12, 28],
+              rows: current.rows.map((row) => {
+                const st = answers[row.row_id];
+                const lvl = st?.maturity ? maturityMap[st.maturity] : null;
+                return [
+                  row.apartado,
+                  row.mg_id,
+                  row.mg_desc,
+                  st?.difficulty || "-",
+                  lvl ? lvl.code : "Pdte",
+                  lvl ? lvl.plan : "00. Pdte diagnóstico",
+                ];
+              }),
+            },
+          ]}
           gitPath={`docs/compliance/checklists/autoeval-${current.id}.md`}
           gitHint="Versiona la tabla L1–L9 en Git junto al código para auditar la evolución de madurez sprint a sprint y adjuntarla a tu SGC (Art. 17)."
           jiraHint="Filtra las filas marcadas como '01. Documentar e implementar' o '02. Implementar' y pégalas en Jira/Linear para crear tu backlog de cumplimiento."
