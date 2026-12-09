@@ -1,5 +1,10 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v1.5.1 — 2026-12-09
+- Nuevo componente reutilizable `FenixFlashcardDeck.tsx` con tipografía reforzada (`16–17 px`), escuadras técnicas, barrido `fenix-scan-line`, elevación en hover y giro 3D fluido (documentado en `docs/SISTEMA_VISUAL.md`, Sección 8).
+- Metadatos oficiales de las guías replegados en el botón `ⓘ Ficha` junto a `PDF`/`XLSX` en `GuideViewer.tsx` para iniciar la lectura sin desplazamiento vertical innecesario.
+- Badges inclinados estilo Fenix (`-skew-x-12` + glow carmesí) para indicadores interactivos en `GuideFlashcards.tsx` y `GuideQuiz.tsx`.
+
 ## v1.5.0 — 2026-12-09
 - Motor compartido de progreso y Radar (`src/lib/radarProgress.ts`) conectando Home (`ComplianceRadar.tsx`), los 16 módulos (`GuideViewer.tsx`) y los 12 checklists en `localStorage`.
 - Test Express de 60 segundos integrado en `ComplianceRadar.tsx` con CTA claro en `Mi Estado`, 6 preguntas prácticas (1 por pilar) y polígono SVG animándose en vivo al responder.
