@@ -1,5 +1,10 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v1.7.0 — 2026-12-09
+- Nuevo componente reutilizable `src/components/FenixAlertBoard.tsx` (Escáner de Puntos Ciegos a ancho completo en 2 columnas, chips técnicos automáticos, filtros por tipo/estado, triaje `⚠ Me afecta` / `✓ Cubierto` guardado en `localStorage`, medidor de exposición y botón `Copiar .MD`).
+- Aplicado a la pestaña `04 P. Ciegos` de las 16 guías (`GuideViewer.tsx`) y a la página global `/puntos-ciegos` (`src/pages/puntos-ciegos.astro`), eliminando el espacio vacío de media columna y las listas estáticas.
+- Documentado en `docs/SISTEMA_VISUAL.md` (Sección 10) y `docs/ARQUITECTURA.md`.
+
 ## v1.6.0 — 2026-12-09
 - Nuevo hook reutilizable `src/lib/useFocusTimer.ts`: cronómetro de foco por pestaña/sección con pausa automática (`visibilitychange` / `blur`), contador total minimalista y persistencia en `localStorage`.
 - Barra sticky de `GuideViewer.tsx` rediseñada como HUD táctico en 2 zonas: 4 pasos numerados (`01 Legal`, `02 Ingeniería`, `03 Práctica`, `04 P. Ciegos`) con reloj individual y atajos de teclado `1`–`4`, cápsula minimalista `FOCUS MM:SS`, micro-barra de exploración de `2px` y panel desplegable `↓ Recursos ▾`.

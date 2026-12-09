@@ -1,30 +1,54 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GuideAudioPlayer from "../components/GuideAudioPlayer";
+import FenixAlertBoard, { type AlertBoardItem } from "../components/FenixAlertBoard";
 import { SITE_AUDIO_BRIEFS } from "../data/guideInteractions";
 import masterGuide from "../data/generated/master_guide.json";
+
+function extractChips(text: string): string[] {
+  const matches = text.match(/\b(?:Art\.?\s*\d+(?:\.\d+)?|Anexo\s+[IVX]+|RGPD|ISO\s*\d+|prEN\s*\d+|AESIA|EIDF|FRIA|LLMs?|RAG|GPAI)\b/g) || [];
+  return Array.from(new Set(matches)).slice(0, 4);
+}
+
+const alertItems: AlertBoardItem[] = [
+  ...masterGuide.not_in_checklists.map((item, idx) => ({
+    id: `global-omission-${idx + 1}`,
+    kind: "omission" as const,
+    title: item.title,
+    detail: item.detail,
+    chips: extractChips(`${item.title} ${item.detail}`),
+  })),
+  ...masterGuide.blind_spots.map((item, idx) => ({
+    id: `global-blindspot-${idx + 1}`,
+    kind: "blindspot" as const,
+    title: item.title,
+    detail: item.detail,
+    chips: extractChips(`${item.title} ${item.detail}`),
+  })),
+];
 ---
 
 <BaseLayout
-  title="Puntos Ciegos del EU AI Act — Lo que NO está en los Checklists"
-  description="Análisis crítico de las 7 obligaciones ausentes en los checklists oficiales de AESIA y los 7 grandes puntos ciegos del Reglamento de IA en LLMs, RAG, APIs de terceros y RGPD."
+  title="Puntos Ciegos del EU AI Act — Escáner Interactivo de Riesgos Ocultos"
+  description="Evalúa qué obligaciones ausentes en los 12 checklists oficiales y qué lagunas reales de LLMs, RAG, APIs de terceros y RGPD afectan a tu sistema de IA."
 >
-  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 space-y-14">
-    <header class="max-w-3xl">
-      <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">
-        Criterio técnico-legal // Valor diferencial
-      </span>
-      <h1 class="font-display font-bold text-2xl sm:text-4xl text-white uppercase tracking-tight mt-2">
-        Puntos Ciegos del <span class="text-gradient-crimson">EU AI Act</span>
-      </h1>
-      <p class="text-sm sm:text-base text-neutral-400 mt-3 leading-relaxed">
-        Rellenar los 12 Excel oficiales es un gran punto de partida, pero <strong class="text-white">no garantiza el cumplimiento real</strong>.
-        Aquí resumo las obligaciones críticas que están en las guías pero faltan en los checklists, y las lagunas
-        reales que ni las guías ni los Excel resuelven todavía.
+  <section class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-neutral-900 pb-5">
+      <div class="max-w-3xl">
+        <span class="text-xs font-mono uppercase tracking-widest text-crimson-500">
+          Escáner de Exposición // Lo que NO está en los 12 Checklists
+        </span>
+        <h1 class="font-display font-bold text-2xl sm:text-4xl text-white uppercase tracking-tight mt-2">
+          Puntos Ciegos del <span class="text-gradient-crimson">EU AI Act</span>
+        </h1>
+      </div>
+      <p class="text-xs sm:text-sm text-neutral-400 max-w-md lg:text-right leading-relaxed">
+        Marca qué omisiones y lagunas <strong class="text-crimson-500">afectan a tu sistema</strong> y copia tu informe
+        Markdown listo para equipo técnico y legal.
       </p>
     </header>
 
-    <!-- Audio Manifiesto Puntos Ciegos (ElevenLabs v4) -->
+    <!-- Audio Manifiesto Puntos Ciegos (ElevenLabs v4 + Reel Captions) -->
     <GuideAudioPlayer
       client:load
       audioUrl={SITE_AUDIO_BRIEFS.puntosCiegos.audioUrl}
@@ -32,49 +56,21 @@ import masterGuide from "../data/generated/master_guide.json";
       script={SITE_AUDIO_BRIEFS.puntosCiegos.audioScript}
     />
 
-    <!-- Bloque 1: En guías pero NO en checklists -->
-    <div>
-      <h2 class="font-display font-bold text-lg sm:text-xl text-white uppercase tracking-tight mb-5 border-b border-neutral-800 pb-2">
-        1. Lo que SÍ está en las guías y <span class="text-crimson-500">NO aparece en los 12 checklists</span>
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {masterGuide.not_in_checklists.map((item, idx) => (
-          <div class="card-cyber p-6">
-            <div class="text-xs font-mono text-crimson-500 mb-2">OMISIÓN 0{idx + 1}</div>
-            <h3 class="text-base font-bold text-white mb-2">{item.title}</h3>
-            <p class="text-sm text-neutral-400 leading-relaxed">{item.detail}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <!-- Bloque 2: Puntos ciegos reales -->
-    <div>
-      <h2 class="font-display font-bold text-lg sm:text-xl text-crimson-500 uppercase tracking-tight mb-5 border-b border-neutral-800 pb-2">
-        2. Lagunas y riesgos ocultos (lo que NO resuelven las guías)
-      </h2>
-      <div class="space-y-4">
-        {masterGuide.blind_spots.map((item, idx) => (
-          <div class="border border-crimson-900/70 hover:border-crimson-600 bg-gradient-to-r from-crimson-900/20 to-void-800 p-6 transition-colors">
-            <div class="flex flex-wrap items-center gap-3 mb-2">
-              <span class="font-mono text-xs px-2.5 py-0.5 bg-crimson-600/20 border border-crimson-600/40 text-crimson-500 font-bold">
-                LAGUNA 0{idx + 1}
-              </span>
-              <h3 class="text-base sm:text-lg font-bold text-white">{item.title}</h3>
-            </div>
-            <p class="text-sm text-neutral-300 leading-relaxed">{item.detail}</p>
-          </div>
-        ))}
-      </div>
-    </div>
+    <!-- Interactive Triage Board (14 global items: 7 omissions + 7 blind spots) -->
+    <FenixAlertBoard
+      client:load
+      storageKey="europa_fenix_global_alerts_v1"
+      items={alertItems}
+      contextTitle="Puntos Ciegos Globales del EU AI Act"
+    />
 
     <!-- CTA contextual -->
-    <div class="card-cyber p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div class="card-cyber p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="max-w-2xl">
         <h3 class="font-display font-bold text-lg text-white uppercase">
           ¿Tu sistema usa LLMs, RAG o APIs de terceros?
         </h3>
-        <p class="text-sm text-neutral-400 mt-2">
+        <p class="text-sm text-neutral-400 mt-1.5">
           Empieza clasificando tu rol legal y nivel de riesgo en nuestro wizard interactivo, y después revisa cómo
           abordar el control determinista de sistemas de IA generativa.
         </p>

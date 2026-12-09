@@ -25,6 +25,7 @@ import DownloadGate from "./DownloadGate";
 import GuideAudioPlayer from "./GuideAudioPlayer";
 import GuideFlashcards from "./GuideFlashcards";
 import GuideQuiz from "./GuideQuiz";
+import FenixAlertBoard, { parseMarkdownAlerts } from "./FenixAlertBoard";
 import { GUIDE_INTERACTIONS } from "../data/guideInteractions";
 import {
   computeLiveRadarScores,
@@ -99,8 +100,11 @@ export default function GuideViewer({ guide, allGuides = [], impactTag, missions
 
   const legalHtml = useMemo(() => renderMd(guide.legal_md), [guide.legal_md]);
   const techHtml = useMemo(() => renderMd(guide.tech_md), [guide.tech_md]);
-  const notInHtml = useMemo(() => renderMd(guide.not_in_checklists_md), [guide.not_in_checklists_md]);
-  const blindHtml = useMemo(() => renderMd(guide.blind_spots_md), [guide.blind_spots_md]);
+  const alertItems = useMemo(() => {
+    const omissions = parseMarkdownAlerts(guide.not_in_checklists_md, "omission", `g${guide.number}`);
+    const blindspots = parseMarkdownAlerts(guide.blind_spots_md, "blindspot", `g${guide.number}`);
+    return [...omissions, ...blindspots];
+  }, [guide.not_in_checklists_md, guide.blind_spots_md, guide.number]);
 
   const currentIdx = allGuides.findIndex((g) => g.number === guide.number);
   const prevGuide = currentIdx > 0 ? allGuides[currentIdx - 1] : null;
@@ -641,33 +645,13 @@ export default function GuideViewer({ guide, allGuides = [], impactTag, missions
         </div>
       )}
 
-      {/* TAB 4: OMISIONES & PUNTOS CIEGOS */}
-      {(tab === "blindspots" || tab === "all") && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-fade-in-up">
-          {notInHtml && (
-            <section className="border border-crimson-600/40 bg-gradient-to-br from-crimson-900/15 to-void-800 p-6">
-              <div className="flex items-center gap-2 mb-3">
-                <AlertTriangle className="w-5 h-5 text-crimson-500" />
-                <h3 className="font-display font-bold text-xs sm:text-sm uppercase text-white">
-                  Lo que SÍ está aquí y NO en los checklists
-                </h3>
-              </div>
-              <div className="prose-ria text-sm" dangerouslySetInnerHTML={{ __html: notInHtml }} />
-            </section>
-          )}
-
-          {blindHtml && (
-            <section className="border border-crimson-600/60 bg-gradient-to-br from-crimson-900/25 to-void-800 p-6">
-              <div className="flex items-center gap-2 mb-3">
-                <EyeOff className="w-5 h-5 text-crimson-500" />
-                <h3 className="font-display font-bold text-xs sm:text-sm uppercase text-white">
-                  Puntos ciegos y lagunas reales
-                </h3>
-              </div>
-              <div className="prose-ria text-sm" dangerouslySetInnerHTML={{ __html: blindHtml }} />
-            </section>
-          )}
-        </div>
+      {/* TAB 4: OMISIONES & PUNTOS CIEGOS (Interactive Full-Width FenixAlertBoard) */}
+      {(tab === "blindspots" || tab === "all") && alertItems.length > 0 && (
+        <FenixAlertBoard
+          storageKey={`europa_fenix_alerts_g${guide.number}_v1`}
+          items={alertItems}
+          contextTitle={`Módulo ${guide.number} — Puntos Ciegos`}
+        />
       )}
 
       {/* RELATED MODULES IN SAME RADAR PILLAR */}

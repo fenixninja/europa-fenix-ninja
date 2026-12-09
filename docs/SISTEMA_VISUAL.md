@@ -128,3 +128,12 @@ Para medir atención real por sección y evitar barras llenas de botones con el 
 - **Cronómetro por sección (`01 Legal` · `02 Ingeniería` · `03 Práctica` · `04 P. Ciegos`):** solo avanza el reloj de la pestaña activa (con punto carmesí pulsante `●` y `tabular-nums`); al cambiar de pestaña, el contador anterior se congela y arranca el nuevo.
 - **Pausa automática real:** escucha `visibilitychange`, `blur` y `focus` del navegador para detenerse al salir de la pestaña, con persistencia local por módulo en `localStorage` (`europa_fenix_focus_time_v1`).
 - **Cápsula Total Minimalista (`● FOCUS 01:52`):** separador `:` pulsante en modo `LIVE`, micro-check verde `✓` tras `≥ 20s` de foco, barra de exploración de `2px`, atajos de teclado `1`–`4` y recursos (`Checklist Web`, `PDF`, `XLSX`) agrupados en un único botón `↓ Recursos ▾`.
+
+---
+
+## 10. Escáner Interactivo de Riesgos y Puntos Ciegos (`FenixAlertBoard`)
+
+Para convertir listas largas de riesgos u omisiones en una herramienta interactiva a ancho completo (`2` columnas en `lg+`), se ha creado el componente reutilizable [src/components/FenixAlertBoard.tsx](../src/components/FenixAlertBoard.tsx) (usado en la pestaña `04 P. Ciegos` de los 16 módulos y en `/puntos-ciegos`):
+- **Parseo inteligente (`parseMarkdownAlerts`):** transforma listas Markdown en tarjetas tácticas con chips técnicos extraídos automáticamente (`prEN 18286`, `ISO 42001`, `RGPD`, `Art. XX`).
+- **Triaje en 1 clic (`localStorage`):** botones `⚠ Me afecta` (ilumina en carmesí con glow + cuenta en barra de exposición) y `✓ Cubierto` (atenúa en verde para limpiar ruido).
+- **Filtros y exportación inmediata:** `Todos` · `Omisiones` · `Lagunas` · `⚠ Me afecta` · `Pendientes` + botón **`Copiar .MD`** listo para pegar en Jira, Notion o correo.
