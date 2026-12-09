@@ -233,22 +233,22 @@ export default function GuideAudioPlayer({
     <div className={`border border-crimson-600/50 bg-void-800 ${compact ? "p-4" : "p-5"} shadow-[0_0_24px_rgba(220,38,38,0.12)] animate-fade-in-up`}>
       <audio ref={audioRef} src={audioUrl} preload="metadata" />
 
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-4 min-w-0">
+      <div className={`flex flex-col ${compact ? "gap-3" : "md:flex-row md:items-center justify-between gap-4"}`}>
+        <div className="flex items-center gap-3.5 min-w-0">
           <button
             type="button"
             onClick={togglePlay}
             aria-label={playing ? "Pausar audio" : "Reproducir audio"}
-            className="h-12 w-12 shrink-0 bg-crimson-600 text-void-900 hover:bg-white transition-colors flex items-center justify-center shadow-[0_0_18px_rgba(220,38,38,0.45)] cursor-pointer"
+            className={`${compact ? "h-10 w-10" : "h-12 w-12"} shrink-0 bg-crimson-600 text-void-900 hover:bg-white transition-colors flex items-center justify-center shadow-[0_0_18px_rgba(220,38,38,0.45)] cursor-pointer`}
           >
             {playing ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current ml-0.5" />}
           </button>
 
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-crimson-500">
-              <Volume2 className="w-3.5 h-3.5" />
-              <span>VOZ FENIX // AUDIO INTERACTIVO</span>
-              <span className="inline-flex items-end gap-0.5 h-3 ml-1" aria-hidden="true">
+              <Volume2 className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">VOZ FENIX // AUDIO</span>
+              <span className="inline-flex items-end gap-0.5 h-3 ml-1 shrink-0" aria-hidden="true">
                 {[0, 1, 2, 3, 4].map((bar) => (
                   <span
                     key={bar}
@@ -260,13 +260,13 @@ export default function GuideAudioPlayer({
                 ))}
               </span>
             </div>
-            <div className="font-display font-bold text-sm text-white uppercase tracking-tight truncate mt-0.5">
+            <div className={`font-display font-bold ${compact ? "text-xs" : "text-sm"} text-white uppercase tracking-tight truncate mt-0.5`}>
               {title}
             </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className={`flex flex-wrap items-center gap-1.5 ${compact ? "w-full justify-between pt-2 border-t border-neutral-900" : "shrink-0"}`}>
           <button
             type="button"
             onClick={() => skip(-10)}
