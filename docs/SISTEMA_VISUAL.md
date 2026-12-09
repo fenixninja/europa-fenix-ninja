@@ -111,3 +111,11 @@ Para eliminar el scroll infinito dentro de los módulos y motivar al usuario a c
 - **Etiquetas clicables con deep-link:** `Categoría`, `impactTag` y `Misiones` enlazan a `/guias?cat=...`, `/guias?q=...` o `/guias?mission=...` prefiltrando el Cockpit automáticamente.
 - **3 Micro-hitos + Pilar del Radar en vivo:** `1. Audio` (auto-completado al escuchar ≥70%), `2. Marcar leído` y `3. Hacer Test`. Cada hito sube en tiempo real la barra del pilar del Radar asignado al módulo (`src/lib/radarProgress.ts`).
 - **Workspace enfocado en pestañas:** arranca en `Legal / Dirección` (con transiciones fluidas hacia `Ingeniería / ML`, `Flashcards & Test`, `Puntos Ciegos` y opción `Todo`), más módulos hermanos del mismo pilar del Radar al pie.
+
+---
+
+## 8. Flashcards 3D Reutilizables (`FenixFlashcardDeck`)
+
+El componente [src/components/FenixFlashcardDeck.tsx](../src/components/FenixFlashcardDeck.tsx) encapsula el patrón de tarjetas interactivas con giro 3D reutilizable en cualquier sección (auditoría, casos prácticos, puntos ciegos):
+- **Legibilidad reforzada:** tipografía `16–17px` (`font-semibold`, `leading-relaxed`) sobre fondo `void-800/900` y etiquetas `tag` en caja `crimson-600/10`.
+- **Animaciones estilo Fenix:** elevación en hover (`-translate-y-1`), escuadras técnicas en esquinas que iluminan en carmesí, barrido `fenix-scan-line`, giro 3D `cubic-bezier(0.22, 1, 0.36, 1)` y rotación `180°` del icono al pasar el ratón.

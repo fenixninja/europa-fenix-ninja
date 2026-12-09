@@ -299,16 +299,16 @@
 }
 
 .flip-card {
-  perspective: 1100px;
+  perspective: 1200px;
 }
 
 .flip-card-inner {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 210px;
+  min-height: 240px;
   transform-style: preserve-3d;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .flip-card-inner.is-flipped {
@@ -320,8 +320,20 @@
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  overflow: hidden;
 }
 
 .flip-card-back {
   transform: rotateY(180deg);
+}
+
+@keyframes fenix-scan {
+  0% { transform: translateY(-100%); opacity: 0; }
+  20% { opacity: 0.45; }
+  80% { opacity: 0.45; }
+  100% { transform: translateY(420%); opacity: 0; }
+}
+
+.group:hover .fenix-scan-line {
+  animation: fenix-scan 1.4s ease-in-out infinite;
 }
