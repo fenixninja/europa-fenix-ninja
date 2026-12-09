@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import DownloadGate from "../components/DownloadGate";
+import GuideAudioPlayer from "../components/GuideAudioPlayer";
 import { DOWNLOADS } from "../data/downloads";
+import { SITE_AUDIO_BRIEFS } from "../data/guideInteractions";
 
 const checklists = DOWNLOADS.filter((d) => d.kind === "checklist");
 const examples = DOWNLOADS.filter((d) => d.kind === "example");
@@ -27,6 +29,14 @@ const pdfs = DOWNLOADS.filter((d) => d.kind === "pdf");
         <a href="/herramientas/checklists" class="text-crimson-500 hover:underline">Autoevaluador Web</a>.
       </p>
     </header>
+
+    <GuideAudioPlayer
+      client:load
+      eyebrow="COPILOTO FENIX // CENTRO DE DESCARGAS"
+      audioUrl={SITE_AUDIO_BRIEFS.descargas.audioUrl}
+      title={SITE_AUDIO_BRIEFS.descargas.audioTitle}
+      script={SITE_AUDIO_BRIEFS.descargas.audioScript}
+    />
 
     <!-- Nota técnica Excel -->
     <div class="border border-crimson-600/40 bg-crimson-600/10 p-4 text-xs text-neutral-300 leading-relaxed">

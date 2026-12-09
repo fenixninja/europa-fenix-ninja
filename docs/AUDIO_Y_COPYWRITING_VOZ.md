@@ -55,10 +55,11 @@ ElevenLabs `eleven_v4` interpreta etiquetas entre corchetes `[ ]` como instrucci
 ## 4. Arquitectura Técnica del Audio y Subtítulos Reel
 
 ### Activos y carpetas
-- **`public/audio/` (27 archivos activos en producción):**
+- **`public/audio/` (28 archivos activos en producción):**
   - `home.mp3` — Bienvenida en `/` ([src/pages/index.astro](../src/pages/index.astro))
   - `puntos-ciegos.mp3` — Manifiesto en `/puntos-ciegos` ([src/pages/puntos-ciegos.astro](../src/pages/puntos-ciegos.astro))
   - `herramientas.mp3` — Arsenal interactivo en `/herramientas` ([src/pages/herramientas/index.astro](../src/pages/herramientas/index.astro))
+  - `descargas.mp3` — Copiloto del paquete oficial en `/descargas` ([src/pages/descargas.astro](../src/pages/descargas.astro))
   - `tool-clasificador.mp3`, `tool-checklists.mp3`, `tool-matriz.mp3`, `tool-plazos.mp3` — Cápsulas de escaparate (*porqué* y entregable) en la Consola de Inspección de `/herramientas` ([src/components/ToolsCommandCenter.tsx](../src/components/ToolsCommandCenter.tsx))
   - `tool-clasificador-uso.mp3`, `tool-checklists-uso.mp3`, `tool-matriz-uso.mp3`, `tool-plazos-uso.mp3` — Cápsulas **Modo Copiloto** (*cómo usar la pantalla paso a paso*) dentro de `/herramientas/*`
   - `guia-01.mp3` … `guia-16.mp3` — Cápsulas interactivas en `/guias/[slug]` ([src/components/GuideViewer.tsx](../src/components/GuideViewer.tsx))

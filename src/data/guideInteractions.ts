@@ -99,6 +99,13 @@ export const SITE_AUDIO_BRIEFS = {
     audioScript:
       "[serious] Esta pantalla está pensada para dos momentos muy distintos: apagar un fuego real o preparar tu calendario antes de lanzar. [confident] En la columna izquierda, mete la fecha en la que detectaste el incidente y elige si afecta a infraestructuras críticas, fallecimiento o el resto... la fecha roja es tu límite legal innegociable ante AESIA y ENISA. [dramatic] Y grábate esta regla: nunca toques ni reentrenes el modelo tras un incidente grave sin avisar antes a la autoridad, o podrías destruir evidencia forense. [softly] En la columna derecha fija tu fecha de lanzamiento para calcular los seis meses mínimos de logs y los diez años del Anexo 4, y llévate todo al runbook de tu equipo técnico.",
   },
+  descargas: {
+    id: "descargas",
+    audioUrl: "/audio/descargas.mp3",
+    audioTitle: "Centro de Descargas // 29 activos oficiales y cómo usarlos",
+    audioScript:
+      "[warmly] Aquí tienes reunidos en un solo sitio los veintinueve archivos oficiales de AESIA y SEDIA... sin tener que perder media mañana buscándolos por portales del Ministerio. [confident] Tienes los doce Excel de autoevaluación, el ejemplo real cero cinco cero uno de gestión de riesgos y los dieciséis documentos completos en PDF, todos con licencia abierta para usarlos libremente en tu empresa o con tus clientes. [serious] Un consejo rápido antes de abrir los Excel: trabaja siempre sobre la pestaña Autoeval MG y no toques nunca la hoja oculta Tablas Aux, o se romperán las fórmulas del plan de adaptación. [softly] Y si prefieres evitar peleas con versiones de Excel, recuerda que puedes rellenar todo desde el navegador en el autoevaluador web y llevarte después el Excel original como respaldo para auditoría.",
+  },
 } as const;
 
 export const GUIDE_INTERACTIONS: Record<string, GuideInteraction> = {

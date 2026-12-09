@@ -1,5 +1,8 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.1.1 — 2026-12-09
+- Generado el audio `public/audio/descargas.mp3` (`eleven_v4`, voz `Fenix`) e integrado `<GuideAudioPlayer />` en modo `COPILOTO FENIX // CENTRO DE DESCARGAS` en `src/pages/descargas.astro` (28 archivos MP3 activos).
+
 ## v2.1.0 — 2026-12-09
 - Separación entre audios de escaparate (`/herramientas`, el *porqué*) y 4 nuevos audios **Modo Copiloto** (`tool-clasificador-uso.mp3`, `tool-checklists-uso.mp3`, `tool-matriz-uso.mp3`, `tool-plazos-uso.mp3`, el *cómo* paso a paso dentro de cada herramienta; 27 archivos MP3 activos en `public/audio/`).
 - Prop `eyebrow` añadida a `GuideAudioPlayer.tsx` para mostrar `COPILOTO FENIX // CÓMO USAR ESTA PANTALLA` dentro de `/herramientas/*`.
