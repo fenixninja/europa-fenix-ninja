@@ -1,5 +1,8 @@
 # Changelog del Kernel (`europa.fenix.ninja`)
 
+## v2.5.0 — 2026-12-09
+- Nuevo panel interactivo **«Tu Caja Negra de Sesión»** (`src/components/VisitorTelemetryPanel.tsx`) integrado en `/sobre-mi`: muestra en tiempo real el tiempo total en foco, perfil detectado automáticamente, gráfico **Donut SVG** de distribución de atención, **Top 6 zonas por foco**, 4 micro-anillos de progreso real (`Módulos`, `Medidas L1–L9`, `Descargas`, `Puntos Ciegos`), descarga del **Informe Global .MD** y botón de borrado local (`100% localStorage`, 0 KB enviados a servidores).
+
 ## v2.4.0 — 2026-12-09
 - Ampliado `FenixMicroViz.tsx` a **19 micro-gráficos SVG únicos** (`sandbox-5`, `ce-seal`, `kill-switch`, `data-filter`, `transparency-eye`, `precision-curve`, `failsafe-dual`, `log-chain`, `fria-balance` + helper `getGuideMicroViz("01".."16")`) para que cada tarjeta de `/guias`, `/casos` y `/descargas` tenga su propia insignia visual temática (con pulso carmesí al sonar audio).
 - Diferenciación visual fuerte en `DownloadsVault.tsx` (`/descargas`): franja lateral de `3px` verde para `.XLSX` y carmesí para `.PDF`, insignia única por módulo y micro-barra proporcional al peso real (`size_kb`).

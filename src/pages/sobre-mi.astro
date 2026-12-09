@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FenixMicroViz from "../components/FenixMicroViz";
+import VisitorTelemetryPanel from "../components/VisitorTelemetryPanel";
 ---
 
 <BaseLayout
@@ -101,5 +102,7 @@ import FenixMicroViz from "../components/FenixMicroViz";
         </a>
       </div>
     </div>
+
+    <VisitorTelemetryPanel client:load />
   </section>
 </BaseLayout>
