@@ -240,9 +240,9 @@ export default function ToolsCommandCenter() {
         </div>
       </div>
 
-      {/* Main Split: Left 4 Interactive Tool Cards + Right Sticky Inspection Console */}
+      {/* Main Split: Left 6 Interactive Tool Cards + Right Sticky Inspection Console */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="lg:col-span-7 2xl:col-span-8 grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-4">
           {TOOLS.map((t) => {
             const isSelected = t.id === selectedId;
             const spentInside = toolSpentMap[t.scopeKey] || 0;
@@ -324,7 +324,7 @@ export default function ToolsCommandCenter() {
         </div>
 
         {/* Right Sticky Inspection Console (no key remount so audio element stays unlocked) */}
-        <aside className="lg:col-span-5 lg:sticky lg:top-20 border border-crimson-600/60 bg-void-800 p-6 space-y-5 shadow-[0_0_30px_rgba(220,38,38,0.14)]">
+        <aside className="lg:col-span-5 2xl:col-span-4 lg:sticky lg:top-20 border border-crimson-600/60 bg-void-800 p-6 space-y-5 shadow-[0_0_30px_rgba(220,38,38,0.14)]">
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-neutral-800">
             <div className="flex items-center gap-2">
               <span className="font-display font-bold text-xs px-2.5 py-1 bg-crimson-600 text-void-900">

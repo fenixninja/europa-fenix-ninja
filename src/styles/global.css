@@ -484,3 +484,26 @@
   background: #ef4444;
   box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
 }
+
+/* ===== CONTENEDOR FLUIDO TÁCTICO (.fenix-shell) ===== */
+.fenix-shell {
+  width: 100%;
+  max-width: min(1840px, 96vw);
+  margin-inline: auto;
+}
+
+@media (max-width: 639px) {
+  .fenix-shell {
+    max-width: 100%;
+  }
+
+  .glitch-btn,
+  .glitch-btn-outline {
+    transform: skewX(-6deg);
+  }
+
+  .glitch-btn > .glitch-label,
+  .glitch-btn-outline > .glitch-label {
+    transform: skewX(6deg);
+  }
+}

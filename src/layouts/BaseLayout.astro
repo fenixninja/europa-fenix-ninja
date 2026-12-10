@@ -73,9 +73,9 @@ function isActive(href: string, path: string): boolean {
 
     <!-- Navbar fija estilo cyber-industrial -->
     <header class="sticky top-0 z-40 border-b border-neutral-800 bg-void-900/95 backdrop-blur-md">
-      <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between gap-3">
-          <a href="/" class="flex items-center gap-3 group shrink-0">
+      <div class="fenix-shell px-4 sm:px-6 lg:px-8 2xl:px-10">
+        <div class="flex h-16 items-center justify-between gap-2 sm:gap-3">
+          <a href="/" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 min-w-0">
             <img
               src="/images/fenix-logo.png"
               alt="Logo fenix.ninja"
@@ -85,14 +85,14 @@ function isActive(href: string, path: string): boolean {
               <span class="font-display font-bold text-xs sm:text-sm tracking-wider text-white uppercase block">
                 EUROPA.<span class="text-crimson-600">FENIX</span>.NINJA
               </span>
-              <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-400 hidden sm:block">
+              <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-400 hidden 2xl:block">
                 EU AI Act // Ingeniería & Compliance
               </span>
             </div>
           </a>
 
           <!-- Desktop Nav (Border Beam + Binary Scramble) -->
-          <nav class="hidden lg:flex items-center gap-1 min-w-0" aria-label="Navegación principal">
+          <nav class="hidden xl:flex items-center gap-1 min-w-0" aria-label="Navegación principal">
             {navLinks.map((link) => {
               const active = isActive(link.href, currentPath);
               return (
@@ -116,17 +116,17 @@ function isActive(href: string, path: string): boolean {
             })}
           </nav>
 
-          <div class="flex items-center gap-2.5 shrink-0">
+          <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <GlobalFocusHud client:load currentPath={currentPath} />
-            <a href="/herramientas/clasificador" class="hidden md:inline-flex glitch-btn px-3.5 xl:px-4 py-2 text-[11px] whitespace-nowrap shrink-0">
+            <a href="/herramientas/clasificador" class="hidden xl:inline-flex glitch-btn px-3.5 2xl:px-4 py-2 text-[11px] whitespace-nowrap shrink-0 mr-1">
               <span class="glitch-label whitespace-nowrap">Diagnosticar IA</span>
             </a>
 
-            <!-- Mobile menu button -->
+            <!-- Mobile / Tablet menu button -->
             <button
               id="mobile-menu-btn"
               type="button"
-              class="lg:hidden inline-flex items-center justify-center border border-neutral-800 hover:border-crimson-600 p-2 text-white hover:bg-crimson-600/15 transition-colors shrink-0"
+              class="xl:hidden inline-flex items-center justify-center border border-neutral-800 hover:border-crimson-600 p-2 text-white hover:bg-crimson-600/15 transition-colors shrink-0"
               aria-label="Abrir menú"
               aria-expanded="false"
             >
@@ -138,8 +138,8 @@ function isActive(href: string, path: string): boolean {
         </div>
       </div>
 
-      <!-- Mobile Nav Drawer -->
-      <div id="mobile-menu" class="hidden lg:hidden border-t border-neutral-800 bg-void-900 px-4 py-3 space-y-1">
+      <!-- Mobile / Tablet Nav Drawer -->
+      <div id="mobile-menu" class="hidden xl:hidden border-t border-neutral-800 bg-void-900 px-4 py-3 space-y-1">
         {navLinks.map((link) => {
           const active = isActive(link.href, currentPath);
           return (
@@ -155,7 +155,7 @@ function isActive(href: string, path: string): boolean {
             </a>
           );
         })}
-        <div class="pt-2 px-1">
+        <div class="pt-2 px-3">
           <a href="/herramientas/clasificador" class="glitch-btn w-full py-2.5 text-xs">
             <span class="glitch-label">Diagnosticar mi sistema de IA</span>
           </a>
@@ -177,7 +177,7 @@ function isActive(href: string, path: string): boolean {
         id="fenix-hud-footer-drawer"
         class="pointer-events-none opacity-0 translate-y-2 group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0 group-data-[open=true]:pointer-events-auto group-data-[open=true]:opacity-100 group-data-[open=true]:translate-y-0 transition-all duration-200 border-t border-crimson-600/60 bg-void-800/95 backdrop-blur-md shadow-[0_-12px_30px_rgba(0,0,0,0.7)]"
       >
-        <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div class="fenix-shell px-4 sm:px-6 lg:px-8 2xl:px-10 py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           {/* Split-Channel Spotlight Dock (mismo estilo que GitHub en /sobre-mi) */}
           <div class="flex flex-wrap items-center gap-2">
             <div
